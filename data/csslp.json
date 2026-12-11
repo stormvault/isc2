@@ -1,0 +1,1936 @@
+{
+  "id": "csslp",
+  "name": "CSSLP",
+  "full_name": "Certified Secure Software Lifecycle Professional",
+  "tagline": "Embed security across every phase of the software lifecycle — from requirements and threat modeling to supply chain and disposal.",
+  "outline_effective": "September 15, 2023",
+  "official_sources": [
+    "ISC2 CSSLP Certification Exam Outline (Effective September 15, 2023) — https://www.isc2.org/certifications/csslp/csslp-certification-exam-outline",
+    "ISC2 Code of Ethics — https://www.isc2.org/ethics",
+    "NIST SP 800-218 — Secure Software Development Framework (SSDF)",
+    "OWASP Top 10, OWASP ASVS, and OWASP SAMM",
+    "ISO/IEC 27034 — Information Technology Security Techniques: Application Security",
+    "NIST SP 800-161 — Cybersecurity Supply Chain Risk Management Practices",
+    "NIST SP 800-53 and NIST SP 800-63 — Security Controls and Digital Identity Guidelines"
+  ],
+  "exam_info": {
+    "format": "Linear",
+    "min_questions": 125,
+    "max_questions": 125,
+    "pretest_items": 25,
+    "duration_minutes": 180,
+    "passing_score": 700,
+    "max_score": 1000,
+    "experience_requirement": "Minimum 4 years of cumulative paid full-time work experience in one or more of the 8 CSSLP domains (1-year waiver with a 4-year college degree leading to a Baccalaureate or regional equivalent in IT, CS, or a related field; or Associate of ISC2 with 5 years to accrue experience)."
+  },
+  "code_of_ethics": [
+    "Protect society, the common good, necessary public trust and confidence, and the infrastructure.",
+    "Act honorably, honestly, justly, responsibly, and legally.",
+    "Provide diligent and competent service to principals.",
+    "Advance and protect the profession."
+  ],
+  "exam_mindset": [
+    "Shift security left: addressing a flaw during requirements or design is orders of magnitude cheaper and more effective than patching in production.",
+    "Think as a lifecycle security advisor balancing business mission, compliance, and risk rather than relying solely on isolated code tweaks.",
+    "Apply the ISC2 Code of Ethics in strict priority order: protect society and public trust first, then act honorably and legally, then serve principals, then advance the profession.",
+    "Favor proven, centralized, declarative security mechanisms over custom cryptography or scattered imperative checks.",
+    "Verify across every trust boundary — user inputs, internal APIs, third-party dependencies, CI/CD pipelines, and vendor artifacts.",
+    "Treat non-functional security requirements, misuse cases, and the Security Requirements Traceability Matrix (SRTM) as mandatory engineering deliverables.",
+    "Manage software through its entire lifecycle, including secure release, continuous monitoring, patching, and formal decommissioning."
+  ],
+  "domains": [
+    {
+      "id": 1,
+      "code": "D1",
+      "name": "Secure Software Concepts",
+      "weight_percent": 12,
+      "gist": "Establishes the foundational security properties (CIA, AAA, non-repudiation) and timeless design principles that govern every architectural and coding decision across the SDLC. Mastery here anchors trade-offs between usability, resilience, and defense in depth.",
+      "key_concepts": [
+        {
+          "term": "Core Security Properties (CIA + AAA + Non-Repudiation)",
+          "gist": "Confidentiality protects secrecy, integrity prevents unauthorized alteration, and availability ensures reliable access, supported by authentication, authorization, accountability, and cryptographic non-repudiation.",
+          "exam_tip": "Non-repudiation requires asymmetric digital signatures bound to an identity, never plain hashing or symmetric MACs alone.",
+          "official_ref": "ISC2 CSSLP Exam Outline 1.1"
+        },
+        {
+          "term": "Least Privilege & Separation of Duties (SoD)",
+          "gist": "Least privilege restricts subjects and runtime processes to minimal required permissions; SoD splits sensitive workflows across multiple roles so no single actor can commit fraud or push unreviewed code to production.",
+          "exam_tip": "When a question shows one developer coding, approving, and deploying to production, SoD is the primary violation.",
+          "official_ref": "ISC2 CSSLP Exam Outline 1.2"
+        },
+        {
+          "term": "Fail-Safe vs. Fail-Secure Defaults",
+          "gist": "Fail-secure denies access on error to protect confidentiality and integrity; fail-safe (fail-open) prioritizes human life and safety when physical or safety-critical systems fail.",
+          "exam_tip": "Always check for life-safety context first — human safety overrides data confidentiality under both CSSLP principles and Ethics Canon 1.",
+          "official_ref": "ISC2 CSSLP Exam Outline 1.2; ISC2 Code of Ethics"
+        },
+        {
+          "term": "Saltzer & Schroeder Design Principles",
+          "gist": "Core axioms include Economy of Mechanism (keep designs simple), Complete Mediation (verify every access), Open Design (avoid security by obscurity), Least Common Mechanism (minimize shared state), and Psychological Acceptability.",
+          "exam_tip": "Caching authorization decisions without re-checking on each request violates Complete Mediation; hiding an algorithm violates Open Design.",
+          "official_ref": "ISC2 CSSLP Exam Outline 1.2"
+        },
+        {
+          "term": "Defense in Depth & Leveraging Existing Components",
+          "gist": "Defense in depth layers independent controls across network, application, and data tiers, while leveraging vetted frameworks reduces custom-code flaws.",
+          "exam_tip": "Never endorse writing bespoke encryption or custom auth parsers when a peer-reviewed standard library exists.",
+          "official_ref": "ISC2 CSSLP Exam Outline 1.2"
+        },
+        {
+          "term": "ISC2 Code of Ethics in Software Engineering",
+          "gist": "Four mandatory canons in strict precedence guide ethical dilemmas such as disclosing safety-critical bugs, handling licensing violations, or resisting pressure to ship insecure code.",
+          "exam_tip": "If canons conflict, Canon 1 (protect society, public trust, and infrastructure) always outranks loyalty to an employer (Canon 3).",
+          "official_ref": "ISC2 Code of Ethics; ISC2 CSSLP Exam Outline 1.4"
+        }
+      ],
+      "official_objectives": [
+        "1.1 Understand core concepts (confidentiality, integrity, availability, authentication, authorization, accountability, non-repudiation)",
+        "1.2 Understand security design principles (least privilege, separation of duties, defense in depth, resiliency, economy of mechanism, complete mediation, open design, least common mechanism, psychological acceptability, weakest link, leveraging existing components)",
+        "1.3 Understand foundational threat and risk concepts for software",
+        "1.4 Understand legal, regulatory, compliance, and ethical governance in secure software"
+      ],
+      "pitfalls": [
+        "Confusing authentication (proving identity) with authorization (enforcing permissions) or non-repudiation (cryptographic proof of origin).",
+        "Selecting fail-secure when a scenario involves physical life-safety systems where fail-safe/fail-open is required.",
+        "Treating obfuscation or proprietary algorithms as a valid primary confidentiality control instead of Open Design.",
+        "Putting employer confidentiality (Canon 3) above public safety and critical infrastructure protection (Canon 1)."
+      ]
+    },
+    {
+      "id": 2,
+      "code": "D2",
+      "name": "Secure Software Lifecycle Management",
+      "weight_percent": 11,
+      "gist": "Integrates governance, security standards, gates, metrics, risk management, and formal decommissioning into whatever development methodology the organization uses. Security must scale with delivery cadence rather than block it arbitrarily.",
+      "key_concepts": [
+        {
+          "term": "Security in SDLC Methodologies (Waterfall, Agile, DevSecOps)",
+          "gist": "Waterfall embeds formal phase-gate reviews, Agile integrates security user stories and sprint-level threat modeling, and DevSecOps automates continuous security checks inside CI/CD pipelines.",
+          "exam_tip": "In Agile, embed security champions and automated checks in every sprint rather than deferring security to a pre-release audit.",
+          "official_ref": "ISC2 CSSLP Exam Outline 2.1"
+        },
+        {
+          "term": "Security Maturity Models (OWASP SAMM & BSIMM)",
+          "gist": "OWASP SAMM is a prescriptive framework for building and measuring an application security program; BSIMM is a descriptive model benchmarking observed practices across organizations.",
+          "exam_tip": "Remember: SAMM is prescriptive (tells you what to do); BSIMM is descriptive (shows what peers actually do).",
+          "official_ref": "ISC2 CSSLP Exam Outline 2.2, 2.8"
+        },
+        {
+          "term": "NIST SP 800-218 (SSDF) & ISO/IEC 27034",
+          "gist": "NIST SSDF organizes secure development into Prepare, Protect Software, Produce Well-Secured Software, and Respond to Vulnerabilities; ISO/IEC 27034 defines organizational and application normative frameworks (ONF/ANF) with Application Security Controls (ASCs).",
+          "exam_tip": "Map ISO/IEC 27034's ONF (organization-wide library) to ANF (project-specific subset tailored by risk).",
+          "official_ref": "ISC2 CSSLP Exam Outline 2.2, 2.8; NIST SP 800-218; ISO/IEC 27034"
+        },
+        {
+          "term": "Security Control Gates & Break/Build Criteria",
+          "gist": "Control gates enforce objective security criteria before promoting code between phases or environments, ensuring critical flaws block release until remediated or formally accepted.",
+          "exam_tip": "Break/build rules must align with business risk tolerance so teams fix critical flaws without causing alert fatigue on low-risk noise.",
+          "official_ref": "ISC2 CSSLP Exam Outline 2.3"
+        },
+        {
+          "term": "Security Metrics (KPIs, OKRs & Remediation Velocity)",
+          "gist": "Actionable metrics such as mean time to remediate (MTTR), defect density by severity, and control gate pass rates link technical posture to executive risk reporting.",
+          "exam_tip": "Effective metrics drive decisions and track trends over time rather than simply counting raw scanner alerts.",
+          "official_ref": "ISC2 CSSLP Exam Outline 2.5, 2.7"
+        },
+        {
+          "term": "Application Decommissioning & Data Disposition",
+          "gist": "End-of-life (EOL) disposal formally revokes credentials and certificates, removes configurations, cancels licenses, handles legal retention/archival, and securely destroys residual data and dependencies.",
+          "exam_tip": "Never skip dependency analysis and legal retention checks before wiping a retired application's database.",
+          "official_ref": "ISC2 CSSLP Exam Outline 2.6"
+        }
+      ],
+      "official_objectives": [
+        "2.1 Manage security within a software development methodology (Agile, Waterfall, DevSecOps)",
+        "2.2 Identify and adopt security standards and promote security awareness",
+        "2.3 Outline strategy and roadmap (security milestones, control gates, break/build criteria)",
+        "2.4 Define and develop security documentation",
+        "2.5 Define security metrics (criticality, remediation time, complexity, KPIs, OKRs)",
+        "2.6 Decommission applications (EOL policies, credential removal, archival, data disposition)",
+        "2.7 Create security reporting mechanisms (reports, dashboards, feedback loops)",
+        "2.8 Incorporate integrated risk management methods (ISO, NIST, OWASP, SAMM, BSIMM)",
+        "2.9 Implement secure operation practices (change management, authorization, validation)"
+      ],
+      "pitfalls": [
+        "Swapping SAMM (prescriptive) and BSIMM (descriptive) on framework selection questions.",
+        "Treating software disposal as simply shutting down a server while leaving active API keys, DNS records, or archival gaps.",
+        "Measuring security solely by volume of findings found instead of remediation speed and risk reduction.",
+        "Imposing heavy Waterfall sign-off gates on high-velocity Agile/DevSecOps teams instead of automating guardrails."
+      ]
+    },
+    {
+      "id": 3,
+      "code": "D3",
+      "name": "Secure Software Requirements",
+      "weight_percent": 13,
+      "gist": "Translates business goals, regulatory mandates, data sensitivity, and attacker abuse scenarios into verifiable functional and non-functional requirements tracked end-to-end via an SRTM.",
+      "key_concepts": [
+        {
+          "term": "Functional vs. Non-Functional Security Requirements",
+          "gist": "Functional requirements define what the system must do (e.g., MFA login, role checks); non-functional requirements specify how securely, reliably, or resiliently it operates (e.g., encryption strength, availability SLAs).",
+          "exam_tip": "Security requirements must be specific, measurable, and testable — vague mandates like 'the app must be secure' are unusable.",
+          "official_ref": "ISC2 CSSLP Exam Outline 3.1"
+        },
+        {
+          "term": "Misuse and Abuse Cases",
+          "gist": "Misuse/abuse cases model how malicious actors or unintended workflows could subvert legitimate use cases, directly uncovering negative security requirements before design starts.",
+          "exam_tip": "Write misuse cases alongside regular user stories so developers know what the software must explicitly prevent.",
+          "official_ref": "ISC2 CSSLP Exam Outline 3.6"
+        },
+        {
+          "term": "Security Requirements Traceability Matrix (SRTM)",
+          "gist": "An SRTM maps every security requirement forward through architecture, code, and test cases so no mandate is dropped and auditors can verify compliance coverage.",
+          "exam_tip": "When asked how to prove all regulatory controls were built and tested, SRTM is the canonical CSSLP answer.",
+          "official_ref": "ISC2 CSSLP Exam Outline 3.7"
+        },
+        {
+          "term": "Data Classification & Ownership",
+          "gist": "Data owners classify information by sensitivity and business impact to dictate handling across generation, storage, retention, and disposal; custodians implement the technical controls.",
+          "exam_tip": "The business data owner decides classification and access approval — IT or developers are custodians, not owners.",
+          "official_ref": "ISC2 CSSLP Exam Outline 3.3"
+        },
+        {
+          "term": "Privacy Requirements (Minimization, Anonymization, Pseudonymization)",
+          "gist": "Privacy by design limits data collection to stated purposes, honors consent and deletion rights, and distinguishes irreversible anonymization from reversible pseudonymization.",
+          "exam_tip": "Pseudonymized data can still be re-identified with additional information and remains subject to privacy regulations.",
+          "official_ref": "ISC2 CSSLP Exam Outline 3.4"
+        },
+        {
+          "term": "Data Access Provisioning & Non-Person Entities (NPEs)",
+          "gist": "Requirements must define lifecycle provisioning, periodic reapproval, and de-provisioning for both human users and automated service accounts or API tokens (NPEs).",
+          "exam_tip": "Orphaned service accounts and unrotated NPE credentials are a frequent CSSLP exam blind spot.",
+          "official_ref": "ISC2 CSSLP Exam Outline 3.5"
+        }
+      ],
+      "official_objectives": [
+        "3.1 Define software security requirements (functional and non-functional)",
+        "3.2 Identify compliance requirements (regulatory, legal, industry-specific, company-wide)",
+        "3.3 Identify data classification requirements (ownership, labeling, structured/unstructured, lifecycle, PII)",
+        "3.4 Identify privacy requirements (minimization, anonymization, pseudonymization, user rights, retention)",
+        "3.5 Define data access provisioning (users, service accounts, NPEs, reapproval)",
+        "3.6 Develop misuse and abuse cases",
+        "3.7 Develop Security Requirements Traceability Matrix (SRTM)",
+        "3.8 Define third-party vendor security requirements"
+      ],
+      "pitfalls": [
+        "Assuming security requirements are only non-functional — authentication and audit logging are functional while latency/resiliency bounds are non-functional.",
+        "Assigning data classification authority to developers or system administrators instead of the business data owner.",
+        "Treating pseudonymization as equivalent to full anonymization under privacy regulations.",
+        "Skipping misuse cases until penetration testing rather than deriving security controls during requirements elicitation."
+      ]
+    },
+    {
+      "id": 4,
+      "code": "D4",
+      "name": "Secure Software Architecture and Design",
+      "weight_percent": 15,
+      "gist": "The highest-weighted CSSLP domain focuses on building resilient architectures, minimizing attack surfaces, modeling threats systematically, and enforcing strict trust boundaries before code is written.",
+      "key_concepts": [
+        {
+          "term": "Threat Modeling (STRIDE & PASTA)",
+          "gist": "STRIDE categorizes technical threats (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege); PASTA is a seven-stage risk-centric methodology aligning technical threats to business objectives.",
+          "exam_tip": "Choose STRIDE for developer-centric component/DFD analysis and PASTA when aligning threat modeling directly to business risk.",
+          "official_ref": "ISC2 CSSLP Exam Outline 4.4"
+        },
+        {
+          "term": "Attack Surface Analysis & Attack Trees",
+          "gist": "Attack surface analysis inventories all entry points, exit points, APIs, and data flows exposed to untrusted actors; attack trees map hierarchical paths an adversary could combine to reach a goal.",
+          "exam_tip": "Reducing the attack surface (removing unused ports, endpoints, and privileges) eliminates risk structurally rather than patching symptoms.",
+          "official_ref": "ISC2 CSSLP Exam Outline 4.4"
+        },
+        {
+          "term": "Trust Boundaries & Secure Interface Design",
+          "gist": "Every boundary where privilege level or data trust changes requires explicit authentication, authorization, validation, and isolated management/logging channels.",
+          "exam_tip": "Never place administrative or diagnostic interfaces on the same unauthenticated public plane as end-user traffic.",
+          "official_ref": "ISC2 CSSLP Exam Outline 4.2"
+        },
+        {
+          "term": "Distributed, SOA & Microservices Security",
+          "gist": "Distributed architectures require mutual authentication (mTLS), centralized identity/API gateways, circuit breakers, and zero-trust service-to-service authorization rather than perimeter-only trust.",
+          "exam_tip": "Microservices increase east-west network paths; avoid relying solely on external perimeter firewalls.",
+          "official_ref": "ISC2 CSSLP Exam Outline 4.1"
+        },
+        {
+          "term": "Reusable Security Controls & SABSA Patterns",
+          "gist": "Enterprise architecture frameworks like SABSA align security attributes to business drivers while reusable SSO, KMS, and proxy components enforce uniform policy.",
+          "exam_tip": "Prefer centralized, vetted identity and cryptographic services over per-application custom implementations.",
+          "official_ref": "ISC2 CSSLP Exam Outline 4.1, 4.3"
+        },
+        {
+          "term": "Architectural Risk Assessment & Design Reviews",
+          "gist": "Structured design reviews detect systemic flaws (missing isolation, broken trust models, single points of failure) that static code scanners cannot find.",
+          "exam_tip": "Code analysis finds implementation bugs; architectural design review finds structural design flaws.",
+          "official_ref": "ISC2 CSSLP Exam Outline 4.5"
+        },
+        {
+          "term": "Secure Operational Architecture",
+          "gist": "Design must account for deployment segmentation, environment separation (dev/test/prod), non-functional constraints (availability, safety, scalability), and secure CI/CD pipelines.",
+          "exam_tip": "Segregating production credentials and data from lower environments is an architectural requirement, not an afterthought.",
+          "official_ref": "ISC2 CSSLP Exam Outline 4.6, 4.7"
+        }
+      ],
+      "official_objectives": [
+        "4.1 Define the security architecture (patterns, SABSA, distributed systems, SOA, microservices)",
+        "4.2 Perform secure interface design (management/log interfaces, upstream/downstream trust, protocols, APIs)",
+        "4.3 Evaluate and select reusable technologies (credential management, proxies, virtualization, KMS, DLP)",
+        "4.4 Perform threat modeling (STRIDE, PASTA, attack surface analysis, threat intelligence)",
+        "4.5 Perform architectural risk assessment and design reviews",
+        "4.6 Model non-functional security properties and constraints (availability, scalability, safety)",
+        "4.7 Define secure operational architecture (segmentation, environments, CI/CD topology)"
+      ],
+      "pitfalls": [
+        "Waiting until implementation or testing to perform threat modeling instead of during architecture and design.",
+        "Confusing STRIDE's threat categories (e.g., attributing missing audit logs to Tampering instead of Repudiation).",
+        "Assuming internal service-to-service APIs behind a perimeter firewall do not need authentication or validation.",
+        "Relying on SAST alone to uncover architectural design flaws like broken trust boundaries."
+      ]
+    },
+    {
+      "id": 5,
+      "code": "D5",
+      "name": "Secure Software Implementation",
+      "weight_percent": 14,
+      "gist": "Translates secure architecture into resilient, defect-free code using strict input validation, context-aware output encoding, memory and concurrency safety, secure session management, and hardened build pipelines.",
+      "key_concepts": [
+        {
+          "term": "Input Validation & Context-Aware Output Encoding",
+          "gist": "Server-side allowlist validation rejects malformed input at trust boundaries, while parameterized queries and context-aware output encoding neutralize injection and cross-site scripting flaws.",
+          "exam_tip": "Client-side validation is for usability only; authoritative security validation MUST happen server-side using allowlists over blocklists.",
+          "official_ref": "ISC2 CSSLP Exam Outline 5.1; OWASP Top 10"
+        },
+        {
+          "term": "Declarative vs. Imperative Security",
+          "gist": "Declarative security defines access rules externally in configuration, annotations, or policy engines; imperative (programmatic) security embeds fine-grained conditional logic directly in application code.",
+          "exam_tip": "Use declarative security for broad role/route enforcement and imperative checks only for complex data-dependent business rules.",
+          "official_ref": "ISC2 CSSLP Exam Outline 5.1"
+        },
+        {
+          "term": "Memory Safety & Resource Management",
+          "gist": "Bounds checking, memory-safe runtimes, and strict resource quotas prevent buffer overflows, use-after-free defects, and resource exhaustion attacks.",
+          "exam_tip": "Compiler protections (ASLR, DEP/NX, stack canaries) are valuable defense-in-depth layers, not replacements for safe memory handling.",
+          "official_ref": "ISC2 CSSLP Exam Outline 5.1, 5.6"
+        },
+        {
+          "term": "Concurrency Control & Race Conditions (TOCTOU)",
+          "gist": "Time-of-Check to Time-of-Use (TOCTOU) and thread race conditions arise when shared state changes between validation and execution; atomic operations, locking, and database transactions prevent them.",
+          "exam_tip": "Whenever a scenario describes double-spending or bypassing file checks under parallel requests, look for atomic synchronization.",
+          "official_ref": "ISC2 CSSLP Exam Outline 5.1"
+        },
+        {
+          "term": "Secure Session Management",
+          "gist": "Sessions require high-entropy server-generated identifiers, secure cookie attributes (HttpOnly, Secure, SameSite), regeneration on privilege change, and strict idle/absolute timeouts.",
+          "exam_tip": "Regenerating the session ID immediately upon authentication prevents session fixation.",
+          "official_ref": "ISC2 CSSLP Exam Outline 5.1; OWASP ASVS"
+        },
+        {
+          "term": "Secure Error Handling & Privacy-Preserving Logging",
+          "gist": "Return generic user-facing errors without stack traces, fail closed on exceptions, and scrub PII, tokens, and secrets before writing tamper-evident logs.",
+          "exam_tip": "Detailed diagnostics belong in access-controlled internal logs — never in HTTP responses — and must never store raw credentials.",
+          "official_ref": "ISC2 CSSLP Exam Outline 5.1"
+        },
+        {
+          "term": "Secure Build Process & Code Analysis",
+          "gist": "Combine automated SAST, peer code reviews, hardened compiler flags, reproducible builds, and cryptographic artifact signing to catch flaws and prevent build tampering.",
+          "exam_tip": "Manual peer review complements SAST by detecting business-logic flaws and hidden backdoors automated tools miss.",
+          "official_ref": "ISC2 CSSLP Exam Outline 5.2, 5.6"
+        }
+      ],
+      "official_objectives": [
+        "5.1 Adhere to relevant secure coding practices (validation, encoding, concurrency, errors, logging, sessions, memory, cryptography, access control, isolation)",
+        "5.2 Analyze code for security risks (SAST, manual code review, OWASP/CWE classes, malicious code inspection)",
+        "5.3 Implement security controls (watchdogs, file integrity monitoring, anti-malware)",
+        "5.4 Address identified security risks via formal risk treatment strategy",
+        "5.5 Evaluate and integrate components (systems-of-systems, trust contracts)",
+        "5.6 Apply security during the build process (compiler hardening, build isolation, artifact signing)"
+      ],
+      "pitfalls": [
+        "Relying on blocklist filtering or client-side validation instead of server-side allowlists and parameterized queries.",
+        "Confusing output encoding (prevents script interpretation in the target context) with encryption (protects confidentiality).",
+        "Logging full request payloads that inadvertently expose passwords, session tokens, or regulated PII.",
+        "Assuming SAST eliminates the need for manual peer code reviews of business logic."
+      ]
+    },
+    {
+      "id": 6,
+      "code": "D6",
+      "name": "Secure Software Testing",
+      "weight_percent": 14,
+      "gist": "Verifies and validates that security requirements work as intended and that hidden flaws, undocumented behaviors, and runtime weaknesses are caught before release using layered static, dynamic, interactive, and fuzz testing.",
+      "key_concepts": [
+        {
+          "term": "SAST, DAST, IAST & SCA",
+          "gist": "SAST analyzes source/bytecode without execution; DAST probes running apps externally; IAST instruments the running app to observe internal execution; SCA identifies known vulnerabilities and license risks in third-party dependencies.",
+          "exam_tip": "Use SAST early in IDE/CI, DAST/IAST in staging against running behavior, and SCA continuously on dependencies.",
+          "official_ref": "ISC2 CSSLP Exam Outline 6.1, 6.2"
+        },
+        {
+          "term": "Fuzz Testing (Generation vs. Mutation)",
+          "gist": "Fuzzing feeds malformed, unexpected, or random inputs to uncover crashes, memory flaws, and unhandled exceptions; mutation fuzzing alters valid samples whereas generation fuzzing builds inputs from protocol specifications.",
+          "exam_tip": "Generation-based fuzzing reaches deeper parser logic when strict file or protocol formats reject simple random mutations.",
+          "official_ref": "ISC2 CSSLP Exam Outline 6.2"
+        },
+        {
+          "term": "Known vs. Unknown Environment Testing",
+          "gist": "Known-environment (white-box) testing provides source and architecture for thorough coverage; unknown-environment (black-box) simulates an external adversary; partially known (gray-box) balances realistic risk and efficiency.",
+          "exam_tip": "ISC2 prefers 'known/unknown environment testing' terminology over older color-box labels.",
+          "official_ref": "ISC2 CSSLP Exam Outline 6.1"
+        },
+        {
+          "term": "Undocumented Functionality & Documentation Verification",
+          "gist": "Testing must uncover hidden debug endpoints, hard-coded accounts, or logic bombs while verifying that manuals and error messages neither leak internals nor instruct insecure configurations.",
+          "exam_tip": "Reviewing release notes and installation guides for default-password instructions is an explicit CSSLP testing task.",
+          "official_ref": "ISC2 CSSLP Exam Outline 6.3, 6.4"
+        },
+        {
+          "term": "Securing Test Data (Sanitization & Synthetic Data)",
+          "gist": "Never copy live production PII into lower test environments; use synthetic datasets or irreversibly masked/sanitized data governed by production-equivalent controls if unavoidable.",
+          "exam_tip": "Synthetic test data completely eliminates production-data exposure risk while preserving structural edge cases.",
+          "official_ref": "ISC2 CSSLP Exam Outline 6.7"
+        },
+        {
+          "term": "Verification vs. Validation & Risk Triage",
+          "gist": "Verification checks whether the software was built right (meets design specs); validation checks whether the right software was built (meets business/user security needs), paired with risk-based defect triage.",
+          "exam_tip": "Tie test defect prioritization to business impact and exploitability rather than raw scanner severity labels alone.",
+          "official_ref": "ISC2 CSSLP Exam Outline 6.5, 6.6, 6.8"
+        }
+      ],
+      "official_objectives": [
+        "6.1 Develop security testing strategy and plan (standards, functional/nonfunctional, known/unknown environment, bug bounties)",
+        "6.2 Develop security test cases (attack surface, penetration testing, fuzzing, scanning, fault injection, cryptographic validation, regression)",
+        "6.3 Verify and validate documentation (install guides, error messages, release notes)",
+        "6.4 Identify undocumented functionality (debug paths, default credentials, backdoors)",
+        "6.5 Analyze security implications of test results (impact, risk scoring, remediation priority, break/build criteria)",
+        "6.6 Classify and track security errors",
+        "6.7 Secure test data (synthetic data, sanitization, isolation)",
+        "6.8 Perform verification and validation testing"
+      ],
+      "pitfalls": [
+        "Copying raw production databases into QA/staging environments for realistic testing.",
+        "Confusing verification ('built the system right') with validation ('built the right system').",
+        "Treating DAST as sufficient to discover vulnerable third-party libraries (that requires SCA) or dead/hidden code paths (SAST/review).",
+        "Ignoring regression security tests after applying bug fixes or dependency updates."
+      ]
+    },
+    {
+      "id": 7,
+      "code": "D7",
+      "name": "Secure Software Deployment, Operations and Maintenance",
+      "weight_percent": 11,
+      "gist": "Protects software once it moves from build to production through operational risk analysis, formal approval to operate, hardened CI/CD releases, secrets management, continuous monitoring, patching, and runtime defense.",
+      "key_concepts": [
+        {
+          "term": "Operational Risk Analysis & Approval to Operate (ATO)",
+          "gist": "Before production launch, evaluate deployment risks, environment readiness, and training gaps, then obtain formal risk acceptance and sign-off from authorized business leadership.",
+          "exam_tip": "Security teams advise and assess; designated management/system owners hold authority to accept residual risk and grant approval to operate.",
+          "official_ref": "ISC2 CSSLP Exam Outline 7.1, 7.6"
+        },
+        {
+          "term": "Secure CI/CD Release & Build Artifact Verification",
+          "gist": "Protect the deployment pipeline with least-privilege service identities, immutable infrastructure, and cryptographic hash/signature verification prior to installation.",
+          "exam_tip": "Verifying artifact signatures right before deployment detects tampering introduced anywhere between build and runtime.",
+          "official_ref": "ISC2 CSSLP Exam Outline 7.3, 7.5"
+        },
+        {
+          "term": "Secrets Management",
+          "gist": "Store API keys, certificates, and credentials in dedicated encrypted vaults with dynamic short-lived leases, automated rotation, and audit logging — never in source repositories or plain config files.",
+          "exam_tip": "If a secret is committed to Git, simply deleting it in a new commit is insufficient — revoke/rotate it immediately and purge history.",
+          "official_ref": "ISC2 CSSLP Exam Outline 7.4"
+        },
+        {
+          "term": "Continuous Monitoring (ISCM) & Configuration Drift",
+          "gist": "ISCM aggregates logs, telemetry, threat intelligence, and baseline checks in a SIEM to spot anomalies, unauthorized configuration drift, and emerging compliance gaps.",
+          "exam_tip": "Baseline configurations plus automated drift detection prevent gradual weakening of hardened production environments.",
+          "official_ref": "ISC2 CSSLP Exam Outline 7.2, 7.7"
+        },
+        {
+          "term": "Patch & Vulnerability Management",
+          "gist": "Continuously inventory assets, triage newly disclosed vulnerabilities by exploitability and asset criticality, test patches in staging for regressions, and apply compensating controls when immediate patching is impossible.",
+          "exam_tip": "Never push an untested patch directly to production unless emergency change procedures explicitly authorize compensating risk controls.",
+          "official_ref": "ISC2 CSSLP Exam Outline 7.9, 7.10"
+        },
+        {
+          "term": "Runtime Protection (WAF vs. RASP) & Continuity SLAs",
+          "gist": "WAF inspects inbound HTTP traffic at the perimeter while RASP operates inside the application runtime with execution context; both complement continuity plans and security SLAs/SLOs.",
+          "exam_tip": "WAF and RASP provide valuable virtual patching and runtime defense, but they do not replace fixing the root flaw in code.",
+          "official_ref": "ISC2 CSSLP Exam Outline 7.11, 7.12, 7.13"
+        }
+      ],
+      "official_objectives": [
+        "7.1 Perform operational risk analysis (environment, training, compliance, integration)",
+        "7.2 Secure configuration and version control (baselines, hardware, versioning)",
+        "7.3 Release software securely (CI/CD pipeline, toolchain, artifact verification)",
+        "7.4 Securely store and manage security data (secrets, keys, credentials, certificates)",
+        "7.5 Ensure secure installation (integrity verification, hardened setup)",
+        "7.6 Obtain security approval to operate (risk acceptance, governance sign-off)",
+        "7.7 Perform information security continuous monitoring (ISCM, SIEM, drift detection)",
+        "7.8 Support and execute the incident response plan (triage, forensics, root cause)",
+        "7.9 Perform patch management (testing, secure release)",
+        "7.10 Perform vulnerability management (scanning, tracking, triaging)",
+        "7.11 Implement runtime protection (WAF, RASP, runtime monitoring)",
+        "7.12 Support continuity of operations (resiliency, DR, availability)",
+        "7.13 Integrate Service Level Objectives (SLOs) and Service Level Agreements (SLAs)"
+      ],
+      "pitfalls": [
+        "Deploying to production without formal management sign-off/risk acceptance when residual vulnerabilities remain.",
+        "Treating WAF rules as a permanent substitute for remediating underlying application code defects.",
+        "Removing a leaked credential from a later commit without revoking and rotating the exposed secret.",
+        "Bypassing staging regression tests during routine patch rollouts."
+      ]
+    },
+    {
+      "id": 8,
+      "code": "D8",
+      "name": "Secure Software Supply Chain",
+      "weight_percent": 10,
+      "gist": "Governs risk across open-source packages, commercial components, build tooling, and vendors by enforcing SBOM visibility, provenance verification, supplier security due diligence, and enforceable contractual protections.",
+      "key_concepts": [
+        {
+          "term": "Software Supply Chain Risk Management (C-SCRM)",
+          "gist": "Guided by NIST SP 800-161, C-SCRM systematically selects, assesses, inventories, and continuously monitors third-party and open-source components throughout their lifecycle.",
+          "exam_tip": "Supply chain risk extends beyond direct dependencies to transitive (nested) libraries and external build tools.",
+          "official_ref": "ISC2 CSSLP Exam Outline 8.1; NIST SP 800-161"
+        },
+        {
+          "term": "Software Bill of Materials (SBOM)",
+          "gist": "A machine-readable inventory (e.g., CycloneDX, SPDX) cataloging direct and transitive components, versions, and licenses so teams can rapidly locate exposed assets when a new vulnerability drops.",
+          "exam_tip": "SBOM enables rapid impact triage during zero-day disclosures without manually hunting across repositories.",
+          "official_ref": "ISC2 CSSLP Exam Outline 8.1; NIST SP 800-218"
+        },
+        {
+          "term": "Pedigree, Provenance & Anti-Interdiction",
+          "gist": "Pedigree traces a component's origin and lineage; provenance attests how and by whom an artifact was built and transferred, verified via cryptographic hashes, digital signatures, and chain of custody.",
+          "exam_tip": "Cryptographically signed build attestations and trusted internal registries counter dependency confusion and interdiction.",
+          "official_ref": "ISC2 CSSLP Exam Outline 8.3"
+        },
+        {
+          "term": "Third-Party Security Analysis",
+          "gist": "Evaluate vendors and components using independent attestations (e.g., SOC 2, ISO 27001, CSA CCM), maintenance health, vulnerability history, and right-to-audit clauses.",
+          "exam_tip": "Prefer independent third-party audit reports over unverified vendor self-attestation questionnaires.",
+          "official_ref": "ISC2 CSSLP Exam Outline 8.2, 8.3"
+        },
+        {
+          "term": "Supplier Security Requirements in Acquisition",
+          "gist": "Bake secure SDLC compliance, vulnerability disclosure timelines, patch SLAs, and incident notification obligations directly into RFPs and procurement gates before contract signing.",
+          "exam_tip": "Security leverage is highest BEFORE procurement is finalized; retrofitting vendor obligations post-contract is far harder.",
+          "official_ref": "ISC2 CSSLP Exam Outline 8.4"
+        },
+        {
+          "term": "Contractual Protections & Source Code Escrow",
+          "gist": "Contracts codify IP ownership, liability, warranties, SLAs, EULAs, and source code escrow — placing verified source code with a neutral third party for release if a vendor goes bankrupt or abandons support.",
+          "exam_tip": "Code escrow protects business continuity for proprietary vendor software; verify deposits are periodically updated and buildable.",
+          "official_ref": "ISC2 CSSLP Exam Outline 8.5"
+        }
+      ],
+      "official_objectives": [
+        "8.1 Implement software supply chain risk management (selection, risk assessment, SBOM, vulnerability monitoring)",
+        "8.2 Analyze security of third-party software (certifications, assessment reports, origin and support)",
+        "8.3 Verify pedigree and provenance (chain of custody, repository and build security, signed components, right to audit)",
+        "8.4 Ensure and verify supplier security requirements in the acquisition process (SDLC compliance, incident notification, support structure)",
+        "8.5 Support contractual requirements (IP ownership, code escrow, liability, warranty, EULAs, SLAs)"
+      ],
+      "pitfalls": [
+        "Assuming open-source components are automatically safe or free of licensing and maintenance obligations.",
+        "Tracking only top-level dependencies while ignoring transitive packages in the SBOM.",
+        "Confusing pedigree/provenance (origin and build lineage) with mere transport encryption during download.",
+        "Purchasing critical proprietary software without code escrow or breach-notification SLA terms."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "csslp-d1-001",
+      "domain_id": 1,
+      "objective_ref": "1.1",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "A financial application must ensure a customer cannot later deny submitting a high-value wire transfer instruction. Which cryptographic mechanism BEST provides this assurance?",
+      "options": [
+        "Signing the transfer record with the customer's private key backed by a trusted PKI certificate",
+        "Encrypting the transfer payload with a shared symmetric session key",
+        "Computing an unkeyed cryptographic hash of the payload and storing it in the database",
+        "Requiring TLS encryption between the browser and the API gateway"
+      ],
+      "correct": 0,
+      "hint": "Non-repudiation requires proof of origin tied uniquely to one sender.",
+      "gist": "Non-repudiation relies on asymmetric digital signatures so only the holder of the private key could have signed the transaction.",
+      "mindset": "Match the exact core security property (non-repudiation) to its enabling cryptographic primitive rather than general encryption.",
+      "explanation": "Asymmetric digital signatures bind the message digest to a unique private key verified via PKI, proving origin and integrity so the signer cannot credibly deny the action.",
+      "option_rationales": [
+        "Correct: A private-key digital signature backed by PKI uniquely binds the transaction to the customer's identity, delivering non-repudiation.",
+        "Incorrect: Shared symmetric keys are known to both parties, so either side could have created the message.",
+        "Incorrect: An unkeyed hash verifies integrity only and does not prove who generated the record.",
+        "Incorrect: TLS protects confidentiality and integrity in transit, not long-term proof of sender identity."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 1.1; NIST SP 800-53",
+      "tags": [
+        "non-repudiation",
+        "core-concepts",
+        "digital-signatures"
+      ]
+    },
+    {
+      "id": "csslp-d1-002",
+      "domain_id": 1,
+      "objective_ref": "1.2",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "An online banking service caches a user's authorization privileges inside a long-lived session token and never re-evaluates permissions after an administrator revokes the user's wire-transfer role. Which secure design principle is MOST directly violated?",
+      "options": [
+        "Economy of Mechanism",
+        "Open Design",
+        "Complete Mediation",
+        "Psychological Acceptability"
+      ],
+      "correct": 2,
+      "hint": "Which Saltzer & Schroeder principle requires checking authority on every access attempt?",
+      "gist": "Complete Mediation mandates that every access request to every object be validated against current authorization state rather than stale cached permissions.",
+      "mindset": "Map implementation defects back to Saltzer & Schroeder's foundational security design principles.",
+      "explanation": "Complete Mediation requires every resource access to be checked against authoritative access policy; relying on unrefreshed cached privileges lets revoked users continue sensitive actions.",
+      "option_rationales": [
+        "Incorrect: Economy of Mechanism advocates keeping security designs simple and minimal.",
+        "Incorrect: Open Design states security should not depend on hiding the design or algorithm.",
+        "Correct: Complete Mediation requires re-verifying authorization on every access so revoked permissions take effect immediately.",
+        "Incorrect: Psychological Acceptability focuses on making security controls usable so users do not bypass them."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 1.2",
+      "tags": [
+        "design-principles",
+        "complete-mediation",
+        "authorization"
+      ]
+    },
+    {
+      "id": "csslp-d1-003",
+      "domain_id": 1,
+      "objective_ref": "1.2",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "You are advising on access-failure behavior for an electronic access-control application governing emergency exit doors in a hospital data center wing. If power or the authorization controller fails, how should the exit door mechanism behave?",
+      "options": [
+        "Fail-secure by keeping doors locked to prevent unauthorized physical intrusion",
+        "Fail-safe by releasing locks so personnel can evacuate without obstruction",
+        "Delay unlocking for five minutes while notifying the security operations center",
+        "Lock doors locally until two administrators authenticate via split knowledge"
+      ],
+      "correct": 1,
+      "hint": "Consider what takes absolute priority whenever physical safety is involved.",
+      "gist": "Life safety always overrides asset protection: emergency exits must fail-safe (fail-open) while pure data controls fail-secure (fail-closed).",
+      "mindset": "Apply resiliency and safety trade-offs through the ISC2 lens where human life always comes first.",
+      "explanation": "Emergency exit controls directly impact human life safety; failing safe (unlocked) ensures rapid evacuation during fire or power loss, whereas fail-secure could trap occupants.",
+      "option_rationales": [
+        "Incorrect: Fail-secure prioritizes asset containment over human life, creating a severe safety hazard on exits.",
+        "Correct: Fail-safe releases the lock on failure, protecting human life first in accordance with safety and ethical imperatives.",
+        "Incorrect: Artificial delays during an emergency endanger occupants.",
+        "Incorrect: Requiring multi-party authentication during a failure can prevent evacuation."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 1.2; ISC2 Code of Ethics Canon 1",
+      "tags": [
+        "fail-safe",
+        "fail-secure",
+        "resiliency"
+      ]
+    },
+    {
+      "id": "csslp-d1-004",
+      "domain_id": 1,
+      "objective_ref": "1.2",
+      "difficulty": 4,
+      "scenario_type": "review",
+      "stem": "During an audit of a fintech deployment pipeline, you discover senior developers can write payment logic, approve their own pull requests, and push signed builds directly to production. Which control MOST directly mitigates this risk?",
+      "options": [
+        "Adding a web application firewall in front of the payment service",
+        "Enforcing multi-factor authentication on developer workstations",
+        "Enabling obfuscation on compiled production binaries",
+        "Implementing Separation of Duties across coding, review, and production release roles"
+      ],
+      "correct": 3,
+      "hint": "Focus on preventing a single insider from completing an entire high-risk workflow unchecked.",
+      "gist": "Separation of Duties prevents fraud and accidental compromise by requiring independent roles to author, review, and deploy production code.",
+      "mindset": "Address governance and insider-threat gaps structurally through role separation rather than perimeter or cosmetic defenses.",
+      "explanation": "Allowing one actor to author, approve, and deploy code removes independent oversight; enforcing Separation of Duties ensures no individual can unilaterally introduce malicious or flawed code into production.",
+      "option_rationales": [
+        "Incorrect: A WAF inspects external HTTP traffic and cannot prevent malicious logic introduced inside the pipeline.",
+        "Incorrect: MFA strengthens identity verification but does not stop an authorized insider from abusing excessive workflow authority.",
+        "Incorrect: Code obfuscation does not prevent unauthorized code changes from reaching production.",
+        "Correct: Separation of Duties splits authoring, approval, and deployment across distinct roles to prevent unilateral abuse."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 1.2",
+      "tags": [
+        "separation-of-duties",
+        "insider-threat",
+        "governance"
+      ]
+    },
+    {
+      "id": "csslp-d1-005",
+      "domain_id": 1,
+      "objective_ref": "1.4",
+      "difficulty": 5,
+      "scenario_type": "ethics",
+      "stem": "A CSSLP working for a medical device software vendor discovers an unpatched flaw that could cause insulin pumps to miscalculate dosages. Senior executives instruct the CSSLP to stay silent until next quarter's release to protect stock value. Under the ISC2 Code of Ethics, what MUST guide the CSSLP's primary obligation?",
+      "options": [
+        "Canon 3: Provide diligent and competent service to principals by honoring executive release schedules",
+        "Canon 4: Advance and protect the profession by publishing a blog post about secure medical design",
+        "Canon 1: Protect society, the common good, necessary public trust and confidence, and the infrastructure",
+        "Canon 2: Wait until a formal regulatory subpoena compels disclosure before escalating"
+      ],
+      "correct": 2,
+      "hint": "Recall the strict priority order of the four ISC2 Code of Ethics canons.",
+      "gist": "The ISC2 Code of Ethics is ordered strictly by precedence, with protecting society and public safety (Canon 1) overriding employer preferences (Canon 3).",
+      "mindset": "Whenever an ethical conflict pits public safety against business or financial convenience, Canon 1 always wins.",
+      "explanation": "Because defective dosage logic threatens patient life and public trust, Canon 1 supersedes loyalty to the employer (Canon 3), requiring immediate escalation and appropriate safety-first action.",
+      "option_rationales": [
+        "Incorrect: Canon 3 is subordinate to Canon 1 and never justifies concealing a defect that endangers human life.",
+        "Incorrect: Canon 4 is the lowest-precedence canon and does not resolve an urgent patient safety hazard.",
+        "Correct: Canon 1 holds highest priority, mandating protection of society, the common good, and public trust above commercial interests.",
+        "Incorrect: Delaying action on a life-safety flaw until compelled legally fails both Canon 1 and Canon 2."
+      ],
+      "source_ref": "ISC2 Code of Ethics; ISC2 CSSLP Exam Outline 1.4",
+      "tags": [
+        "ethics",
+        "canons",
+        "safety-critical"
+      ]
+    },
+    {
+      "id": "csslp-d2-001",
+      "domain_id": 2,
+      "objective_ref": "2.2",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "An engineering leader wants a prescriptive maturity framework that outlines concrete steps to build and measure an application security program across governance, design, implementation, verification, and operations. Which model BEST fits?",
+      "options": [
+        "OWASP SAMM",
+        "BSIMM",
+        "STRIDE",
+        "CVSS"
+      ],
+      "correct": 0,
+      "hint": "Distinguish a prescriptive roadmap model from a descriptive industry benchmark.",
+      "gist": "OWASP SAMM is a prescriptive software assurance maturity model, whereas BSIMM is a descriptive benchmark of practices observed across firms.",
+      "mindset": "Know the exact purpose of official lifecycle frameworks referenced in CSSLP Domain 2.",
+      "explanation": "OWASP SAMM provides an actionable, prescriptive maturity roadmap organized across core business functions, enabling organizations to assess current state and plan incremental improvements.",
+      "option_rationales": [
+        "Correct: OWASP SAMM is a prescriptive maturity model designed specifically to plan, implement, and measure an application security program.",
+        "Incorrect: BSIMM is a descriptive study documenting what organizations do, not a prescriptive step-by-step framework.",
+        "Incorrect: STRIDE is a threat-modeling taxonomy, not a lifecycle maturity model.",
+        "Incorrect: CVSS scores vulnerability severity rather than organizational SDLC maturity."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 2.2, 2.8; OWASP SAMM",
+      "tags": [
+        "samm",
+        "bsimm",
+        "maturity-models"
+      ]
+    },
+    {
+      "id": "csslp-d2-002",
+      "domain_id": 2,
+      "objective_ref": "2.1",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "A product organization transitions from Waterfall to two-week Agile sprints, and its legacy pre-release manual security gate now bottlenecks releases. What is the BEST way to adapt security governance?",
+      "options": [
+        "Exempt minor sprint releases from security checks and review only annual releases",
+        "Delegate all security verification solely to an annual external penetration test",
+        "Require developers to revert to Waterfall documentation freezes before coding",
+        "Embed security champions, abuse stories, and automated CI/CD checks into every sprint"
+      ],
+      "correct": 3,
+      "hint": "Security governance should match delivery velocity by integrating continuously rather than pausing releases at the end.",
+      "gist": "In Agile and DevSecOps, continuous security integration (champions, sprint threat checks, automated pipeline gates) replaces monolithic end-of-cycle gates.",
+      "mindset": "Adapt security controls to support the chosen SDLC methodology rather than fighting business agility.",
+      "explanation": "Embedding security champions, security acceptance criteria, and automated pipeline testing into each sprint catches defects continuously without sacrificing release cadence.",
+      "option_rationales": [
+        "Incorrect: Exempting frequent releases allows critical flaws to ship unchecked into production.",
+        "Incorrect: Annual penetration testing is far too slow and reactive for two-week release cycles.",
+        "Incorrect: Forcing Waterfall freezes undermines Agile benefits and encourages shadow bypasses.",
+        "Correct: Integrating champions, security stories, and automated checks directly into sprints scales assurance with Agile cadence."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 2.1; NIST SP 800-218",
+      "tags": [
+        "agile",
+        "devsecops",
+        "sdlc"
+      ]
+    },
+    {
+      "id": "csslp-d2-003",
+      "domain_id": 2,
+      "objective_ref": "2.8",
+      "difficulty": 3,
+      "scenario_type": "concept",
+      "stem": "Under ISO/IEC 27034, how does an organization tailor its enterprise-wide catalog of application security standards for a specific new customer-facing payment application?",
+      "options": [
+        "By replacing the Organization Normative Framework with a single generic compliance checklist",
+        "By deriving a risk-tailored Application Normative Framework (ANF) from the Organization Normative Framework (ONF)",
+        "By copying the threat model from an unrelated internal HR system without modification",
+        "By deferring Application Security Controls until production incident response begins"
+      ],
+      "correct": 1,
+      "hint": "ISO/IEC 27034 defines a two-tier normative structure connecting enterprise standards to individual applications.",
+      "gist": "ISO/IEC 27034 maps an enterprise Organization Normative Framework (ONF) down to a risk-scoped Application Normative Framework (ANF) for each application.",
+      "mindset": "Connect standards terminology (ONF to ANF) directly to risk-based tailoring.",
+      "explanation": "The ONF holds all enterprise security standards, regulations, and Application Security Controls; each project creates a tailored ANF containing only the controls matching its specific business risk and context.",
+      "option_rationales": [
+        "Incorrect: A flat generic checklist ignores application-specific risk and regulatory scope.",
+        "Correct: ISO/IEC 27034 specifically derives a project-specific ANF from the broader enterprise ONF based on application risk.",
+        "Incorrect: Reusing an unrelated threat model fails to reflect payment-specific threats and compliance mandates.",
+        "Incorrect: Application Security Controls must be selected early in the lifecycle, not after an incident."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 2.2, 2.8; ISO/IEC 27034",
+      "tags": [
+        "iso-27034",
+        "onf",
+        "anf"
+      ]
+    },
+    {
+      "id": "csslp-d2-004",
+      "domain_id": 2,
+      "objective_ref": "2.5",
+      "difficulty": 4,
+      "scenario_type": "decision",
+      "stem": "Executive leadership asks for a quarterly software security metric that demonstrates whether the secure SDLC program is actually reducing production exposure rather than just generating scanner noise. Which metric is MOST valuable?",
+      "options": [
+        "Total lines of source code scanned per sprint",
+        "Raw count of unverified informational scanner warnings",
+        "Number of security policy documents stored in the company wiki",
+        "Mean time to remediate (MTTR) high-risk flaws alongside escaped production defect trend"
+      ],
+      "correct": 3,
+      "hint": "Good security metrics measure outcomes and risk reduction rather than raw activity volume.",
+      "gist": "Outcome-oriented KPIs such as remediation velocity (MTTR) and escaped-defect trends show real risk reduction to stakeholders.",
+      "mindset": "Evaluate security metrics by whether they drive actionable decisions and reflect actual risk posture.",
+      "explanation": "Tracking MTTR for high-risk issues alongside production escaped-defect rates directly measures both responsiveness and whether earlier SDLC controls prevent flaws from reaching production.",
+      "option_rationales": [
+        "Incorrect: Lines of code scanned measures activity volume, not security effectiveness or risk reduction.",
+        "Incorrect: Unverified informational alerts create noise and do not represent real exposure.",
+        "Incorrect: Document counts reflect paperwork rather than operational security improvement.",
+        "Correct: MTTR and escaped defect trends directly indicate remediation efficiency and decreasing production risk."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 2.5, 2.7",
+      "tags": [
+        "metrics",
+        "kpis",
+        "reporting"
+      ]
+    },
+    {
+      "id": "csslp-d2-005",
+      "domain_id": 2,
+      "objective_ref": "2.6",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "An enterprise is retiring a legacy payroll portal that shares a database replica with an analytics pipeline and holds seven-year tax records subject to statutory retention. What should be done FIRST during formal decommissioning?",
+      "options": [
+        "Immediately wipe all database tables and destroy backup tapes to eliminate residual risk",
+        "Map upstream/downstream dependencies, verify legal archival retention obligations, and establish a formal EOL plan",
+        "Unplug the application servers and revoke all SSL certificates before notifying downstream teams",
+        "Leave the portal running read-only indefinitely with unpatched software to preserve records"
+      ],
+      "correct": 1,
+      "hint": "Decommissioning requires planning for dependencies and legal retention before destroying data or cutting access.",
+      "gist": "Formal application decommissioning begins by mapping dependencies and legal retention requirements before archiving data, revoking credentials, and sanitizing assets.",
+      "mindset": "Follow structured EOL governance — never destroy regulated data or break dependent systems impulsively.",
+      "explanation": "Immediate wiping could violate statutory seven-year tax retention laws and break the analytics pipeline; mapping dependencies and legal archival rules first ensures compliant data disposition and safe credential/config removal.",
+      "option_rationales": [
+        "Incorrect: Destroying records prematurely violates mandatory statutory retention obligations and breaks dependent analytics.",
+        "Correct: Identifying dependencies and retention mandates in a formal EOL plan ensures lawful archival, safe decoupling, and complete credential/data disposal.",
+        "Incorrect: Abruptly disconnecting servers without dependency planning causes unplanned outages and omits data disposition.",
+        "Incorrect: Running unpatched legacy software indefinitely creates severe unmitigated attack surface."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 2.6",
+      "tags": [
+        "decommissioning",
+        "eol",
+        "data-disposition"
+      ]
+    },
+    {
+      "id": "csslp-d3-001",
+      "domain_id": 3,
+      "objective_ref": "3.1",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "During requirements gathering for a patient portal, which statement represents a well-formed, testable non-functional security requirement?",
+      "options": [
+        "All patient health data at rest must be encrypted using FIPS 140-3 validated AES-256 modules with annual key rotation",
+        "The application must follow industry best practices and be secure against hackers",
+        "Users shall be able to schedule clinic appointments online",
+        "Developers should try to avoid common coding mistakes whenever feasible"
+      ],
+      "correct": 0,
+      "hint": "Look for a measurable, verifiable constraint specifying how the system enforces security.",
+      "gist": "Effective security requirements are specific, unambiguous, and objectively testable against defined standards.",
+      "mindset": "Reject vague platitudes; CSSLP requirements must be verifiable in testing and traceable in an SRTM.",
+      "explanation": "Specifying FIPS-validated AES-256 encryption at rest and annual key rotation defines a concrete, auditable non-functional security constraint that testers can verify objectively.",
+      "option_rationales": [
+        "Correct: It states an exact, measurable cryptographic and lifecycle standard that can be tested and audited.",
+        "Incorrect: 'Be secure against hackers' is vague and impossible to verify objectively.",
+        "Incorrect: Scheduling appointments is a business functional requirement, not a security requirement.",
+        "Incorrect: 'Whenever feasible' is unenforceable and non-measurable."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 3.1",
+      "tags": [
+        "requirements",
+        "non-functional",
+        "testability"
+      ]
+    },
+    {
+      "id": "csslp-d3-002",
+      "domain_id": 3,
+      "objective_ref": "3.6",
+      "difficulty": 2,
+      "scenario_type": "concept",
+      "stem": "A product team documents legitimate checkout workflows as user stories and then drafts inverse scenarios showing how an attacker might manipulate item prices or replay discount codes. What are these inverse scenarios called?",
+      "options": [
+        "Service Level Objectives",
+        "Regression test harnesses",
+        "Misuse and abuse cases",
+        "Data dictionaries"
+      ],
+      "correct": 2,
+      "hint": "These artifacts model adversarial intent directly alongside normal functional use cases.",
+      "gist": "Misuse and abuse cases depict how adversaries exploit intended functionality, helping teams derive explicit negative security requirements.",
+      "mindset": "Think defensively from the attacker's perspective during requirements elicitation.",
+      "explanation": "Misuse and abuse cases complement standard use cases by illustrating malicious actions and business-logic abuse so engineers design explicit preventative controls from day one.",
+      "option_rationales": [
+        "Incorrect: SLOs specify target reliability or performance metrics, not adversarial scenarios.",
+        "Incorrect: Regression harnesses execute automated tests later in the lifecycle.",
+        "Correct: Misuse and abuse cases specifically capture unintended or malicious interactions against legitimate features.",
+        "Incorrect: Data dictionaries catalog field definitions and types rather than attack workflows."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 3.6",
+      "tags": [
+        "misuse-cases",
+        "abuse-cases",
+        "requirements"
+      ]
+    },
+    {
+      "id": "csslp-d3-003",
+      "domain_id": 3,
+      "objective_ref": "3.7",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "External compliance auditors demand proof that every mandated payment security requirement was carried from specification through architectural design, implementation, and verification testing. Which artifact BEST satisfies this request?",
+      "options": [
+        "A network topology diagram of the production DMZ",
+        "A Security Requirements Traceability Matrix (SRTM)",
+        "A list of developer IDE plugins installed on laptops",
+        "An informal sprint retrospective summary"
+      ],
+      "correct": 1,
+      "hint": "Which lifecycle artifact links requirements forward to design, code, and test evidence?",
+      "gist": "The SRTM provides bidirectional traceability linking every security requirement to its corresponding design controls, implementation, and test results.",
+      "mindset": "Use structured traceability artifacts to prove compliance rather than ad-hoc evidence.",
+      "explanation": "An SRTM explicitly maps each regulatory and security requirement to design specifications, implemented components, and passing test cases, giving auditors complete lifecycle accountability.",
+      "option_rationales": [
+        "Incorrect: A network diagram shows infrastructure layout but does not trace software requirements to tests.",
+        "Correct: The SRTM tracks each requirement end-to-end across design, code, and verification tests.",
+        "Incorrect: IDE plugins show developer tooling, not verified requirement coverage.",
+        "Incorrect: Sprint retrospectives summarize team process feedback rather than formal compliance traceability."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 3.7",
+      "tags": [
+        "srtm",
+        "compliance",
+        "traceability"
+      ]
+    },
+    {
+      "id": "csslp-d3-004",
+      "domain_id": 3,
+      "objective_ref": "3.3",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "A development squad builds a new analytics warehouse ingesting customer contracts and asks who holds authority to assign the official sensitivity classification label to those datasets. Who is accountable for this decision?",
+      "options": [
+        "The lead database administrator managing storage encryption",
+        "The QA engineer preparing test fixtures",
+        "The third-party cloud infrastructure provider",
+        "The designated business data owner"
+      ],
+      "correct": 3,
+      "hint": "Distinguish governance ownership of business data from technical custodianship.",
+      "gist": "Data owners determine data classification, retention, and access policy; technical administrators and developers act as custodians implementing those controls.",
+      "mindset": "Always assign classification and risk-acceptance authority to business owners, not IT custodians.",
+      "explanation": "Under ISC2 governance principles, the business data owner understands the regulatory and mission value of the data and is accountable for classifying it; DBAs and developers serve as custodians.",
+      "option_rationales": [
+        "Incorrect: The DBA is a data custodian responsible for enforcing controls, not setting classification policy.",
+        "Incorrect: QA engineers validate software quality and have no governance authority over data classification.",
+        "Incorrect: Cloud providers never assume ownership or classification responsibility for customer data.",
+        "Correct: The business data owner holds ultimate accountability for classifying data sensitivity and approving access."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 3.3",
+      "tags": [
+        "data-classification",
+        "data-owner",
+        "custodian"
+      ]
+    },
+    {
+      "id": "csslp-d3-005",
+      "domain_id": 3,
+      "objective_ref": "3.4",
+      "difficulty": 4,
+      "scenario_type": "review",
+      "stem": "An engineering team replaces customer names in an exported research dataset with deterministic token IDs while keeping a lookup table inside the main application database. Product leadership claims the dataset is now fully anonymized and exempt from privacy laws. How should a CSSLP advise them?",
+      "options": [
+        "Confirm the dataset is fully anonymized because raw names no longer appear",
+        "Recommend Base64 encoding the tokens to achieve full anonymization",
+        "Clarify that reversible token mapping is pseudonymization, so privacy obligations still apply",
+        "State that privacy rules apply only to structured relational databases, not exports"
+      ],
+      "correct": 2,
+      "hint": "Can the records still be linked back to natural individuals using the lookup table?",
+      "gist": "Pseudonymization is reversible with additional information and remains regulated personal data, whereas true anonymization irreversibly prevents re-identification.",
+      "mindset": "Protect the organization from regulatory exposure by accurately distinguishing reversible masking/pseudonymization from irreversible anonymization.",
+      "explanation": "Because the lookup table enables re-identification of individuals, the dataset is pseudonymized rather than anonymized and continues to require statutory privacy safeguards.",
+      "option_rationales": [
+        "Incorrect: Removing direct identifiers while retaining a re-linking key does not achieve true anonymization.",
+        "Incorrect: Base64 is trivial reversible encoding, not anonymization or encryption.",
+        "Correct: Reversible mapping constitutes pseudonymization, meaning the dataset still qualifies as regulated personal data.",
+        "Incorrect: Privacy laws govern personal data regardless of whether it is stored in structured databases or exported files."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 3.4",
+      "tags": [
+        "privacy",
+        "pseudonymization",
+        "anonymization"
+      ]
+    },
+    {
+      "id": "csslp-d3-006",
+      "domain_id": 3,
+      "objective_ref": "3.5",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "A multi-service enterprise platform introduces automated microservices, batch jobs, and webhook integrations alongside human administrators. Which access provisioning requirement BEST closes the highest-risk lifecycle gap?",
+      "options": [
+        "Require lifecycle provisioning, least-privilege scoping, periodic reapproval, and de-provisioning for both human users and non-person entities (NPEs)",
+        "Exempt non-person entities from credential rotation so automated jobs never fail",
+        "Share a single global service account across all microservices to simplify auditing",
+        "Permit developers to issue permanent static API keys directly from production terminals"
+      ],
+      "correct": 0,
+      "hint": "Machine identities require the same disciplined governance lifecycle as human accounts.",
+      "gist": "Access provisioning requirements must govern human accounts and Non-Person Entities (NPEs) alike with least privilege, rotation, periodic reapproval, and de-provisioning.",
+      "mindset": "Apply identity lifecycle rigor uniformly across people and service accounts to prevent orphaned privileged access.",
+      "explanation": "Service accounts and NPEs frequently accumulate excessive privileges and outlive retired features; enforcing full lifecycle provisioning, scoping, reapproval, and de-provisioning eliminates shadow machine access.",
+      "option_rationales": [
+        "Correct: Governing both human users and NPEs with least privilege, reapproval, and de-provisioning closes orphaned-identity risk.",
+        "Incorrect: Exempting NPEs from rotation leaves compromised machine credentials valid indefinitely.",
+        "Incorrect: Shared service accounts violate least privilege and destroy per-service accountability.",
+        "Incorrect: Permanent static keys created ad hoc bypass governance and create severe credential-leak exposure."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 3.5",
+      "tags": [
+        "npe",
+        "provisioning",
+        "identity-lifecycle"
+      ]
+    },
+    {
+      "id": "csslp-d4-001",
+      "domain_id": 4,
+      "objective_ref": "4.4",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "During a STRIDE threat-modeling workshop, an architect flags that an attacker could modify unencrypted order totals traveling over an internal network link. Which STRIDE category BEST describes this threat?",
+      "options": [
+        "Tampering",
+        "Spoofing",
+        "Repudiation",
+        "Denial of Service"
+      ],
+      "correct": 0,
+      "hint": "Match the STRIDE category directly to the affected CIA property (integrity).",
+      "gist": "In STRIDE, Tampering represents unauthorized modification of data in transit or at rest, violating Integrity.",
+      "mindset": "Map each STRIDE threat cleanly to its security property: Spoofing→Authentication, Tampering→Integrity, Repudiation→Non-repudiation, Information Disclosure→Confidentiality, DoS→Availability, Elevation of Privilege→Authorization.",
+      "explanation": "Altering order totals in transit directly compromises data integrity, which maps to Tampering in the STRIDE model.",
+      "option_rationales": [
+        "Correct: Tampering specifically addresses unauthorized modification of data or code (integrity).",
+        "Incorrect: Spoofing involves impersonating another user or system identity (authentication).",
+        "Incorrect: Repudiation refers to denying an action due to weak logging or missing signatures.",
+        "Incorrect: Denial of Service degrades availability rather than altering payload values."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 4.4",
+      "tags": [
+        "stride",
+        "threat-modeling",
+        "integrity"
+      ]
+    },
+    {
+      "id": "csslp-d4-002",
+      "domain_id": 4,
+      "objective_ref": "4.4",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "When in the SDLC does conducting threat modeling deliver the HIGHEST return on security investment?",
+      "options": [
+        "After production launch once live intrusion logs exist",
+        "Only during final user acceptance testing right before go-live",
+        "During architecture and design before major implementation begins, then iteratively as changes occur",
+        "Exclusively after a penetration test identifies critical flaws"
+      ],
+      "correct": 2,
+      "hint": "Consider when architectural flaws are easiest and least expensive to correct.",
+      "gist": "Threat modeling yields maximum value during architecture and design — before flawed trust boundaries are cemented in code — and should be updated iteratively.",
+      "mindset": "Shift security left: fixing structural flaws on a whiteboard is vastly cheaper than refactoring shipped systems.",
+      "explanation": "Performing threat modeling during architecture and design identifies systemic trust-boundary and attack-surface flaws early while design revisions remain inexpensive, and revisiting it keeps coverage aligned with evolving features.",
+      "option_rationales": [
+        "Incorrect: Waiting until production turns preventative architecture work into costly reactive incident response.",
+        "Incorrect: Catching architectural flaws during UAT triggers expensive last-minute rework or risky waivers.",
+        "Correct: Architecture and design is the optimal point to catch structural flaws cheaply, updated as the system evolves.",
+        "Incorrect: Penetration testing validates running systems and cannot substitute for early design-phase threat modeling."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 4.4",
+      "tags": [
+        "threat-modeling",
+        "shift-left",
+        "design"
+      ]
+    },
+    {
+      "id": "csslp-d4-003",
+      "domain_id": 4,
+      "objective_ref": "4.2",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "An application exposes both a customer storefront API and an administrative diagnostics interface on the same public hostname without network isolation. What is the BEST architectural remediation?",
+      "options": [
+        "Hide the administrative URL path using an obscure string so attackers cannot guess it",
+        "Separate administrative and logging interfaces onto a dedicated out-of-band management plane with strong authentication and authorization",
+        "Disable logging on the administrative interface to reduce attack surface",
+        "Allow public access to the diagnostics endpoint only during business hours"
+      ],
+      "correct": 1,
+      "hint": "Apply secure interface design principles and avoid security through obscurity.",
+      "gist": "Management and logging interfaces must be segmented from public user planes and protected by strong authentication and least-privilege controls.",
+      "mindset": "Eliminate shared exposure across trust boundaries rather than hiding endpoints.",
+      "explanation": "Placing administrative interfaces on a segmented management plane with strict access control reduces public attack surface and enforces Open Design rather than relying on secret URLs.",
+      "option_rationales": [
+        "Incorrect: Obscure URLs rely on security through obscurity and fail against discovery or log leaks.",
+        "Correct: Segregating management interfaces onto an isolated plane with strong authentication enforces secure interface design.",
+        "Incorrect: Disabling logging destroys auditability and accountability for privileged operations.",
+        "Incorrect: Time-window restrictions still leave an administrative plane exposed to the public internet."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 4.2",
+      "tags": [
+        "interface-design",
+        "trust-boundaries",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "csslp-d4-004",
+      "domain_id": 4,
+      "objective_ref": "4.4",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "A Chief Information Security Officer wants a risk-centric threat modeling methodology that explicitly connects business impact objectives, technical architecture decomposition, threat intelligence, and countermeasure prioritization. Which methodology BEST aligns with this goal?",
+      "options": [
+        "Static code linting",
+        "Simple vulnerability port scanning",
+        "Ad-hoc developer brainstorming without data flow diagrams",
+        "PASTA (Process for Attack Simulation and Threat Analysis)"
+      ],
+      "correct": 3,
+      "hint": "Which seven-stage methodology ties threat modeling directly to business risk objectives?",
+      "gist": "PASTA is a seven-stage, risk-centric threat-modeling methodology connecting business objectives and threat intelligence to architectural countermeasures.",
+      "mindset": "Match the threat-modeling framework to organizational scope — STRIDE for component threats, PASTA for end-to-end business risk alignment.",
+      "explanation": "PASTA starts by defining business and compliance objectives before decomposing architecture, analyzing threats and attack simulations, and prioritizing risk-weighted mitigations.",
+      "option_rationales": [
+        "Incorrect: Static linting checks code syntax/patterns and cannot model business-aligned architectural threats.",
+        "Incorrect: Port scanning inspects deployed network exposure, not architectural threat modeling.",
+        "Incorrect: Unstructured brainstorming misses systematic trust-boundary and business-risk alignment.",
+        "Correct: PASTA explicitly links business impact objectives to architectural decomposition and risk-prioritized countermeasures."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 4.4",
+      "tags": [
+        "pasta",
+        "threat-modeling",
+        "risk-centric"
+      ]
+    },
+    {
+      "id": "csslp-d4-005",
+      "domain_id": 4,
+      "objective_ref": "4.1",
+      "difficulty": 4,
+      "scenario_type": "review",
+      "stem": "A retail platform decomposes its monolith into 25 internal microservices behind a single perimeter firewall. Internal services currently trust any HTTP request arriving on the private subnet without credentials. What architectural weakness poses the GREATEST risk?",
+      "options": [
+        "Perimeter firewalls cannot inspect encrypted HTTPS traffic from browsers",
+        "Microservices always have lower availability than monolithic applications",
+        "Implicit east-west trust enables lateral movement if any single service or container is compromised",
+        "REST APIs cannot enforce role-based authorization"
+      ],
+      "correct": 2,
+      "hint": "Evaluate what happens after a single boundary breach when internal trust boundaries lack verification.",
+      "gist": "Distributed microservices require zero-trust service-to-service authentication (such as mTLS and scoped tokens) rather than relying solely on perimeter firewalls.",
+      "mindset": "Enforce Complete Mediation and Defense in Depth across internal east-west trust boundaries.",
+      "explanation": "Trusting unauthenticated internal traffic turns a single compromised microservice into full internal compromise; enforcing mutual authentication and per-service authorization contains blast radius.",
+      "option_rationales": [
+        "Incorrect: Perimeter TLS termination is unrelated to missing internal service-to-service authentication.",
+        "Incorrect: Well-architected microservices can improve resiliency through isolation and scaling.",
+        "Correct: Unauthenticated east-west traffic allows an attacker who breaches one service to invoke any internal API freely.",
+        "Incorrect: REST APIs routinely enforce fine-grained token-based authorization."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 4.1, 4.2",
+      "tags": [
+        "microservices",
+        "zero-trust",
+        "mtls"
+      ]
+    },
+    {
+      "id": "csslp-d4-006",
+      "domain_id": 4,
+      "objective_ref": "4.5",
+      "difficulty": 4,
+      "scenario_type": "troubleshoot",
+      "stem": "An e-commerce app passed automated SAST scans with zero critical issues, yet attackers still bypassed multi-step checkout approval by invoking the final confirmation endpoint directly. Why did SAST miss this flaw, and what architectural practice prevents it?",
+      "options": [
+        "SAST detects code-level patterns, not business-logic state-machine defects; architectural design review and threat modeling address missing state enforcement",
+        "SAST cannot run on compiled languages; dynamic fuzzing alone solves workflow logic flaws",
+        "The team needed stronger TLS ciphers between the browser and load balancer",
+        "Code obfuscation would have hidden the endpoint name from attackers"
+      ],
+      "correct": 0,
+      "hint": "Separate implementation-level syntax bugs from architectural design and workflow state flaws.",
+      "gist": "Automated static code scanners rarely detect broken business-logic or missing state-machine enforcement — architectural design reviews and threat modeling are essential.",
+      "mindset": "Combine design-level assurance with code-level tooling; tools alone never guarantee secure architecture.",
+      "explanation": "Skipping a workflow step is a design-level authorization and state-validation flaw invisible to pattern-based SAST; architectural design review enforces server-side state transitions across endpoints.",
+      "option_rationales": [
+        "Correct: Business-logic state-machine flaws are design defects caught through architectural design reviews, threat modeling, and server-side workflow checks.",
+        "Incorrect: Many SAST tools analyze bytecode/binaries, and fuzzing primarily finds crashes rather than multi-step business logic bypasses.",
+        "Incorrect: Transport encryption does not prevent an authorized client from calling endpoints out of sequence.",
+        "Incorrect: Obfuscating endpoint names fails Open Design and is trivially observed in client traffic."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 4.5, 5.2",
+      "tags": [
+        "design-review",
+        "business-logic",
+        "architecture"
+      ]
+    },
+    {
+      "id": "csslp-d4-007",
+      "domain_id": 4,
+      "objective_ref": "4.3",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "Three product teams in a global enterprise each propose building custom authentication and key-storage modules for their new SaaS services. As the lead CSSLP architect, which recommendation BEST upholds Domain 4 reusable-technology and enterprise architecture principles?",
+      "options": [
+        "Approve independent custom modules so each squad optimizes for its preferred programming language",
+        "Store shared symmetric keys inside each service's container image for rapid lookup",
+        "Allow custom authentication code provided each team runs a linter before release",
+        "Standardize on a centralized, vetted identity provider (federated SSO) and enterprise key management service reused across all services"
+      ],
+      "correct": 3,
+      "hint": "Consider leveraging existing vetted components, consistency, and centralized lifecycle management.",
+      "gist": "Evaluating and standardizing reusable security services (federated SSO, KMS) eliminates duplicated flaws and enforces uniform enterprise policy.",
+      "mindset": "Never reinvent high-risk security primitives when centralized, peer-reviewed reusable technologies exist.",
+      "explanation": "Centralizing authentication via federated identity and key custody via an enterprise KMS enforces uniform policies, simplifies rotation and revocation, and prevents divergent custom-implementation flaws.",
+      "option_rationales": [
+        "Incorrect: Bespoke security modules multiply defect surface, maintenance burden, and inconsistent policy enforcement.",
+        "Incorrect: Embedding keys in container images exposes credentials to anyone able to pull or inspect the image.",
+        "Incorrect: Linting catches basic syntax flaws, not cryptographic or identity-protocol design errors.",
+        "Correct: Reusing centralized, vetted SSO and KMS services upholds CSSLP reusable-technology and economy-of-mechanism principles."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 4.1, 4.3",
+      "tags": [
+        "reusable-controls",
+        "sso",
+        "kms"
+      ]
+    },
+    {
+      "id": "csslp-d5-001",
+      "domain_id": 5,
+      "objective_ref": "5.1",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "Which secure coding practice is the PRIMARY defense against database injection flaws when constructing queries from untrusted user input?",
+      "options": [
+        "Filtering input with a blocklist of common SQL keywords",
+        "Using parameterized queries (prepared statements) that strictly separate code from data",
+        "Validating form fields solely in client-side browser scripts",
+        "Hiding database error messages in the browser UI"
+      ],
+      "correct": 1,
+      "hint": "Think about the root cause of injection: mixing untrusted data directly into command syntax.",
+      "gist": "Parameterized queries enforce structural separation between SQL commands and user-supplied data, neutralizing injection at the root.",
+      "mindset": "Always choose structural root-cause elimination over brittle filtering or cosmetic hiding.",
+      "explanation": "Prepared statements compile query structure separately from bound parameters so user input is always treated strictly as data, never executable syntax.",
+      "option_rationales": [
+        "Incorrect: Blocklists are easily bypassed via encoding, alternate syntax, or unexpected keywords.",
+        "Correct: Parameterized queries structurally separate code from data, preventing untrusted input from altering query logic.",
+        "Incorrect: Client-side checks are easily bypassed by intercepting or crafting direct HTTP requests.",
+        "Incorrect: Suppressing error messages is good defense in depth against information disclosure, but does not stop blind injection."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 5.1; OWASP Top 10",
+      "tags": [
+        "injection",
+        "parameterized-queries",
+        "secure-coding"
+      ]
+    },
+    {
+      "id": "csslp-d5-002",
+      "domain_id": 5,
+      "objective_ref": "5.1",
+      "difficulty": 2,
+      "scenario_type": "concept",
+      "stem": "When should an engineering team favor declarative security over imperative (programmatic) security?",
+      "options": [
+        "When disabling centralized logging to maximize throughput",
+        "When enforcing highly complex transaction limits that depend on dynamic account history",
+        "When developers want to hide authorization logic inside deeply nested helper functions",
+        "When applying standardized, role-based access rules across application routes via external configuration or framework policies"
+      ],
+      "correct": 3,
+      "hint": "Declarative security decouples standard policy from application source code.",
+      "gist": "Declarative security externalizes uniform policy (roles, route rules) into configuration for easier auditing, while imperative security handles fine-grained dynamic business logic.",
+      "mindset": "Choose declarative controls for consistency and maintainability, reserving imperative checks for context-dependent rules.",
+      "explanation": "Declarative security lets frameworks enforce consistent role and endpoint rules externally without duplicating boilerplate checks across code, easing maintenance and security review.",
+      "option_rationales": [
+        "Incorrect: Neither declarative nor imperative security should disable audit logging.",
+        "Incorrect: Complex data-dependent conditions require imperative (programmatic) security logic.",
+        "Incorrect: Burying authorization in scattered functions increases inconsistency and audit difficulty.",
+        "Correct: Standardized role and route enforcement is the ideal use case for externalized declarative security."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 5.1",
+      "tags": [
+        "declarative-security",
+        "imperative-security",
+        "access-control"
+      ]
+    },
+    {
+      "id": "csslp-d5-003",
+      "domain_id": 5,
+      "objective_ref": "5.1",
+      "difficulty": 3,
+      "scenario_type": "troubleshoot",
+      "stem": "Users report that when an authentication session starts before login and keeps the exact same session identifier after login, an attacker who supplied the initial session link can hijack the authenticated account. Which fix directly eliminates this vulnerability?",
+      "options": [
+        "Encode the session identifier in Base64",
+        "Regenerate and issue a fresh high-entropy session identifier immediately upon authentication",
+        "Extend the idle session timeout to 24 hours",
+        "Store the user's plaintext password inside the browser cookie"
+      ],
+      "correct": 1,
+      "hint": "Identify the classic session fixation flaw and how authentication state transitions must handle tokens.",
+      "gist": "Regenerating the session identifier on authentication or privilege elevation prevents session fixation attacks.",
+      "mindset": "Protect session lifecycle transitions by invalidating pre-authentication tokens.",
+      "explanation": "Reusing a pre-login session ID allows session fixation; generating a new random session identifier upon login invalidates any token previously known to an attacker.",
+      "option_rationales": [
+        "Incorrect: Encoding does not prevent reuse of an attacker-known token.",
+        "Correct: Issuing a fresh, unpredictable session identifier upon login directly breaks session fixation.",
+        "Incorrect: Longer idle timeouts increase exposure window rather than stopping fixation.",
+        "Incorrect: Storing credentials in cookies creates severe credential-theft exposure."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 5.1; OWASP ASVS",
+      "tags": [
+        "session-management",
+        "session-fixation",
+        "authentication"
+      ]
+    },
+    {
+      "id": "csslp-d5-004",
+      "domain_id": 5,
+      "objective_ref": "5.1",
+      "difficulty": 3,
+      "scenario_type": "troubleshoot",
+      "stem": "A gift-card redemption service checks a card's remaining balance, processes the discount, and then updates the balance in a separate non-transactional call. Concurrent requests allow users to redeem the same card multiple times. What class of flaw is this, and how should it be fixed?",
+      "options": [
+        "A Time-of-Check to Time-of-Use (TOCTOU) race condition fixed by atomic database transactions and proper locking",
+        "A cross-site scripting flaw fixed by HTML output encoding",
+        "A cryptographic entropy flaw fixed by upgrading TLS versions",
+        "A buffer overflow fixed by enabling stack canaries"
+      ],
+      "correct": 0,
+      "hint": "Notice the gap between checking state and updating state under parallel execution.",
+      "gist": "TOCTOU race conditions occur when shared state changes between check and use; enforce atomic transactions or synchronization locks.",
+      "mindset": "Guard every check-then-act sequence on shared resources with atomicity and concurrency controls.",
+      "explanation": "Because multiple threads read the unspent balance before any update commits, concurrent requests bypass the limit; wrapping the read-verify-deduct sequence in an atomic database transaction with locking eliminates the race window.",
+      "option_rationales": [
+        "Correct: This is a classic TOCTOU concurrency flaw mitigated by atomic transactions and row-level locking.",
+        "Incorrect: Output encoding mitigates browser script injection, not backend concurrency defects.",
+        "Incorrect: Transport encryption does not synchronize concurrent server-side state updates.",
+        "Incorrect: Stack canaries defend native memory stacks, not logical database race conditions."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 5.1",
+      "tags": [
+        "concurrency",
+        "toctou",
+        "race-condition"
+      ]
+    },
+    {
+      "id": "csslp-d5-005",
+      "domain_id": 5,
+      "objective_ref": "5.1",
+      "difficulty": 4,
+      "scenario_type": "review",
+      "stem": "During code review, you see a web API catching unhandled exceptions by returning full stack traces to the caller while writing full HTTP headers—including Authorization bearer tokens and customer SSNs—into centralized application logs. What MUST be changed?",
+      "options": [
+        "Keep stack traces in responses so users can submit detailed support tickets, but compress the logs",
+        "Remove exception handling completely so errors crash the service faster",
+        "Return generic error messages with correlation IDs externally, fail closed, and scrub secrets and sensitive PII before logging",
+        "Log everything in plaintext so forensic analysts never miss credentials"
+      ],
+      "correct": 2,
+      "hint": "Balance operational diagnosability against information disclosure and log privacy.",
+      "gist": "Secure error handling returns opaque correlation IDs externally while writing sanitized, privacy-preserving diagnostic details to protected internal logs.",
+      "mindset": "Prevent information leakage both in external responses and in internal telemetry stores.",
+      "explanation": "Stack traces leak internal libraries and paths to attackers, while logging bearer tokens and SSNs turns log aggregators into high-value breach targets; opaque external errors paired with redacted internal logs resolve both risks.",
+      "option_rationales": [
+        "Incorrect: Exposing stack traces aids attackers and compression does not protect sensitive data in logs.",
+        "Incorrect: Unhandled crashes degrade availability and often leak raw runtime traces.",
+        "Correct: Returning generic errors with correlation IDs stops reconnaissance while scrubbing tokens/PII preserves privacy and log safety.",
+        "Incorrect: Logging raw credentials and regulated PII violates least privilege and privacy laws."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 5.1",
+      "tags": [
+        "error-handling",
+        "secure-logging",
+        "privacy"
+      ]
+    },
+    {
+      "id": "csslp-d5-006",
+      "domain_id": 5,
+      "objective_ref": "5.6",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "A safety-critical embedded firmware team writes legacy C modules that cannot yet be rewritten in a memory-safe language. Alongside rigorous bounds checking and code review, which build-phase hardening combination provides the STRONGEST defense in depth?",
+      "options": [
+        "Disabling compiler warnings to accelerate builds and stripping digital signatures",
+        "Enabling compiler memory mitigations (stack protection, ASLR/PIE, non-executable memory), static analysis gates, and isolated reproducible signed builds",
+        "Compiling binaries on individual developer laptops with debug symbols enabled for production",
+        "Relying exclusively on runtime antivirus scans on end-user workstations"
+      ],
+      "correct": 1,
+      "hint": "Look for layered build-time compiler protections plus build-environment integrity.",
+      "gist": "Secure build practices layer compiler memory mitigations, static analysis, isolated build environments, and cryptographic signing when maintaining native code.",
+      "mindset": "Pair safe coding practices with hardened build flags and verified build pipelines for defense in depth.",
+      "explanation": "Compiler flags like stack protectors, PIE/ASLR, and DEP/NX raise exploitation difficulty for residual memory bugs, while isolated reproducible builds with signing protect build artifact integrity.",
+      "option_rationales": [
+        "Incorrect: Suppressing warnings hides defects and stripping signatures destroys artifact integrity.",
+        "Correct: Compiler memory protections, automated SAST gates, and isolated signed builds deliver comprehensive build-phase security.",
+        "Incorrect: Developer-laptop builds with debug symbols undermine reproducibility and leak internal structure.",
+        "Incorrect: Workstation antivirus cannot secure embedded firmware or prevent memory-corruption defects."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 5.1, 5.6; NIST SP 800-218",
+      "tags": [
+        "build-security",
+        "memory-safety",
+        "compiler-hardening"
+      ]
+    },
+    {
+      "id": "csslp-d6-001",
+      "domain_id": 6,
+      "objective_ref": "6.1",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "Which application security testing method analyzes source code or compiled bytecode WITHOUT executing the application, making it well suited for early IDE and pull-request checks?",
+      "options": [
+        "Dynamic Application Security Testing (DAST)",
+        "Unknown-environment penetration testing",
+        "Production chaos engineering",
+        "Static Application Security Testing (SAST)"
+      ],
+      "correct": 3,
+      "hint": "Static analysis examines code structure at rest rather than runtime behavior.",
+      "gist": "SAST inspects source or bytecode without executing the app, enabling fast feedback early in development.",
+      "mindset": "Know the exact strengths and lifecycle placement of SAST, DAST, IAST, and SCA.",
+      "explanation": "SAST parses source or bytecode statically to flag insecure coding patterns right in the IDE or CI pipeline before a runnable build even deploys.",
+      "option_rationales": [
+        "Incorrect: DAST tests a running application externally from HTTP/network interfaces.",
+        "Incorrect: Unknown-environment penetration testing targets deployed running systems.",
+        "Incorrect: Chaos engineering injects live runtime faults to verify resilience.",
+        "Correct: SAST analyzes non-running source or bytecode, ideal for early shift-left developer feedback."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 6.1, 5.2",
+      "tags": [
+        "sast",
+        "testing",
+        "shift-left"
+      ]
+    },
+    {
+      "id": "csslp-d6-002",
+      "domain_id": 6,
+      "objective_ref": "6.2",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "A team tests a custom binary protocol parser that validates strict header checksums before parsing deeper message fields. Basic random byte mutation repeatedly fails at the header check. Which testing technique will reach deeper parser code paths?",
+      "options": [
+        "Running a generic web crawler over port 80",
+        "Manual review of marketing documentation",
+        "Generation-based fuzzing guided by the protocol grammar specification",
+        "Checking software license headers with SCA"
+      ],
+      "correct": 2,
+      "hint": "Compare mutation fuzzing (altering existing samples) with specification-aware input creation.",
+      "gist": "Generation-based fuzzing constructs malformed inputs from protocol or format grammars so tests pass initial structural checks and exercise deep parser logic.",
+      "mindset": "Select testing techniques tailored to how the target processes input.",
+      "explanation": "Because random mutation breaks header checksums immediately, generation-based fuzzing uses the protocol schema to craft valid headers paired with malformed inner fields, exposing deeper parsing bugs.",
+      "option_rationales": [
+        "Incorrect: Web crawlers test HTTP endpoints, not custom binary protocols.",
+        "Incorrect: Marketing docs cannot test runtime parser stability.",
+        "Correct: Generation-based fuzzing understands the protocol grammar and reaches deep parsing routines past checksum validation.",
+        "Incorrect: SCA evaluates third-party library inventories, not custom parser input handling."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 6.2",
+      "tags": [
+        "fuzzing",
+        "generation-fuzzing",
+        "testing"
+      ]
+    },
+    {
+      "id": "csslp-d6-003",
+      "domain_id": 6,
+      "objective_ref": "6.7",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "QA engineers request a full snapshot of the production customer database containing regulated PII so performance and security tests reflect realistic data volume. What is the BEST response?",
+      "options": [
+        "Generate realistic synthetic test data (or irreversibly sanitized data) so no live PII enters lower environments",
+        "Copy the production database into QA after asking testers to sign an informal email promise",
+        "Grant QA engineers direct read-write access to production during off-peak hours",
+        "Skip realistic volume testing altogether to avoid handling data"
+      ],
+      "correct": 0,
+      "hint": "Lower environments almost always have weaker access controls and wider exposure than production.",
+      "gist": "Protect test data by using synthetic or irreversibly sanitized datasets rather than copying sensitive production PII into non-production environments.",
+      "mindset": "Never expand the blast radius of regulated production data into staging or QA.",
+      "explanation": "Synthetic data replicates data distributions and edge cases for thorough testing without exposing real customer PII to lower-trust QA environments or violating privacy regulations.",
+      "option_rationales": [
+        "Correct: Synthetic or irreversibly sanitized datasets enable realistic testing while eliminating live PII exposure.",
+        "Incorrect: Informal promises do not prevent breaches or compliance violations when production PII sits in lower environments.",
+        "Incorrect: Testing directly against production endangers availability, integrity, and confidentiality.",
+        "Incorrect: Skipping testing leaves scalability and security defects undetected."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 6.7",
+      "tags": [
+        "test-data",
+        "synthetic-data",
+        "privacy"
+      ]
+    },
+    {
+      "id": "csslp-d6-004",
+      "domain_id": 6,
+      "objective_ref": "6.4",
+      "difficulty": 4,
+      "scenario_type": "review",
+      "stem": "While reviewing a pre-release build against formal requirements, a security tester discovers an undocumented administrative maintenance endpoint embedded by a developer to speed up troubleshooting. What should happen next?",
+      "options": [
+        "Flag it as undocumented functionality, require removal before release, and review code-review controls",
+        "Document it in the user manual so customers can troubleshoot issues themselves",
+        "Leave the endpoint enabled because only internal engineers know its name",
+        "Accept it as a harmless productivity feature if it requires a shared static password"
+      ],
+      "correct": 0,
+      "hint": "Undocumented code paths bypass threat modeling, authorization reviews, and compliance checks.",
+      "gist": "Testing must identify and eliminate undocumented functionality (debug hooks, hidden endpoints, default accounts) before release.",
+      "mindset": "Treat unauthorized hidden paths as high-risk backdoor exposures and strengthen the process that allowed them.",
+      "explanation": "Undocumented maintenance paths expand attack surface outside approved requirements and frequently act as backdoors; they must be removed prior to shipping, with peer-review gaps remediated.",
+      "option_rationales": [
+        "Correct: Undocumented functionality must be tracked, removed prior to release, and traced back to strengthen review controls.",
+        "Incorrect: Documenting an unauthorized debug path does not make it safe or approved.",
+        "Incorrect: Relying on secrecy violates Open Design and leaves a hidden backdoor in production.",
+        "Incorrect: Shared static passwords create severe credential-compromise and non-repudiation failures."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 6.3, 6.4",
+      "tags": [
+        "undocumented-functionality",
+        "backdoors",
+        "verification"
+      ]
+    },
+    {
+      "id": "csslp-d6-005",
+      "domain_id": 6,
+      "objective_ref": "6.1",
+      "difficulty": 4,
+      "scenario_type": "decision",
+      "stem": "A CI pipeline runs SAST on source code and DAST in staging, yet high false-positive rates in SAST and limited internal visibility in DAST slow down triage. Which testing approach complements both by instrumenting the running application during functional tests to pinpoint exact vulnerable code lines?",
+      "options": [
+        "Annual policy tabletop exercises",
+        "Physical penetration testing",
+        "Interactive Application Security Testing (IAST)",
+        "Network port scanning"
+      ],
+      "correct": 2,
+      "hint": "Which method places sensors inside the running runtime to observe actual data flows during execution?",
+      "gist": "IAST instruments a running application to combine runtime execution context with code-level visibility, lowering false positives.",
+      "mindset": "Layer complementary testing modalities (SAST, DAST, IAST, SCA) to cover blind spots efficiently.",
+      "explanation": "IAST agents inside the application runtime monitor real data flow during automated QA tests, confirming exploitable paths and pinpointing exact source locations with fewer false positives than standalone SAST or DAST.",
+      "option_rationales": [
+        "Incorrect: Tabletop exercises validate incident response coordination, not code-level defects.",
+        "Incorrect: Physical testing evaluates facility controls, not application code flows.",
+        "Correct: IAST instruments the executing application to correlate runtime behavior directly with exact code lines and reduce false positives.",
+        "Incorrect: Port scanning maps exposed network services without internal application visibility."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 6.1, 6.2",
+      "tags": [
+        "iast",
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "csslp-d6-006",
+      "domain_id": 6,
+      "objective_ref": "6.8",
+      "difficulty": 5,
+      "scenario_type": "concept",
+      "stem": "A healthcare application passes every unit and integration test proving its encryption library matches the engineering design specification, yet clinical users discover the workflow fails to satisfy a statutory consent requirement. How do Verification and Validation distinguish these outcomes?",
+      "options": [
+        "Validation succeeded because code compiled cleanly, while Verification failed due to missing unit tests",
+        "Verification succeeded (the software was built according to spec), while Validation failed (the software did not satisfy stakeholder and regulatory needs)",
+        "Both Verification and Validation refer strictly to automated vulnerability scanning",
+        "Verification occurs only after production deployment, whereas Validation occurs only during coding"
+      ],
+      "correct": 1,
+      "hint": "Remember the classic distinction: 'building the product right' versus 'building the right product'.",
+      "gist": "Verification confirms adherence to technical design specifications; Validation confirms the delivered system fulfills actual stakeholder and regulatory needs.",
+      "mindset": "Ensure testing covers both technical correctness (verification) and real-world business/compliance fitness (validation).",
+      "explanation": "Passing design-spec tests proves Verification ('built the product right'), whereas failing to meet actual statutory clinical consent needs shows a Validation gap ('built the right product').",
+      "option_rationales": [
+        "Incorrect: This reverses the definitions of Verification and Validation.",
+        "Correct: Verification confirmed conformance to engineering specs, while Validation uncovered the gap against real statutory user needs.",
+        "Incorrect: Verification and Validation span requirements, design, and acceptance far beyond automated scanning.",
+        "Incorrect: Both activities span the lifecycle rather than being confined to single isolated phases."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 6.8",
+      "tags": [
+        "verification",
+        "validation",
+        "acceptance-testing"
+      ]
+    },
+    {
+      "id": "csslp-d7-001",
+      "domain_id": 7,
+      "objective_ref": "7.4",
+      "difficulty": 1,
+      "scenario_type": "troubleshoot",
+      "stem": "A developer accidentally commits a production cloud API key into a public source repository and immediately removes it in a second commit. What MUST the team do next?",
+      "options": [
+        "Consider the issue resolved because the latest branch tip no longer shows the key",
+        "Move the key into a plaintext environment file committed to a private branch",
+        "Rename the repository to make it harder to find",
+        "Immediately revoke and rotate the exposed API key, audit its usage logs, and purge it from repository history"
+      ],
+      "correct": 3,
+      "hint": "Once a secret hits version control history, treat it as permanently compromised.",
+      "gist": "Secrets exposed in version control must be revoked and rotated immediately, audited for unauthorized use, and replaced with vault-backed secrets management.",
+      "mindset": "Assume instant automated scraping of leaked secrets — rotation and auditing take precedence over merely editing commits.",
+      "explanation": "Deleting a line in a follow-up commit leaves the secret readable in Git history and any clones; immediate revocation, rotation, log investigation, and secrets-vault adoption are required.",
+      "option_rationales": [
+        "Incorrect: Git commit history preserves the leaked secret, and automated bots harvest public commits within seconds.",
+        "Incorrect: Secrets never belong in plaintext inside version control, even in private repositories.",
+        "Incorrect: Renaming a repository does not invalidate an already exposed credential.",
+        "Correct: Revoking and rotating the key neutralizes misuse, log audits verify impact, and purging history removes residual exposure."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 7.4",
+      "tags": [
+        "secrets-management",
+        "incident-response",
+        "git"
+      ]
+    },
+    {
+      "id": "csslp-d7-002",
+      "domain_id": 7,
+      "objective_ref": "7.6",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "Before launching a major software release with two documented moderate-risk residual findings that have compensating controls in place, what step is REQUIRED to obtain formal approval to operate?",
+      "options": [
+        "Have the lead developer close the findings silently in the issue tracker",
+        "Launch immediately and review residual risks during next year's audit",
+        "Present the operational risk assessment and compensating controls to authorized business management for formal risk acceptance and sign-off",
+        "Ask the QA tester to assume personal legal liability for the findings"
+      ],
+      "correct": 2,
+      "hint": "Who holds governance authority to accept residual operational risk?",
+      "gist": "Security approval to operate requires presenting residual risk and compensating controls to authorized management for formal risk acceptance and sign-off.",
+      "mindset": "Security advises and documents risk; business leadership owns formal risk acceptance.",
+      "explanation": "Formal governance demands that authorized management—not developers or security analysts—review residual exposure and sign off on risk acceptance prior to production operation.",
+      "option_rationales": [
+        "Incorrect: Developers lack authority to suppress or accept organizational business risk.",
+        "Incorrect: Deploying unaccepted risk bypasses operational governance.",
+        "Correct: Formal approval to operate requires documented management risk acceptance backed by operational risk analysis.",
+        "Incorrect: QA personnel evaluate quality and cannot assume organizational risk ownership."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 7.1, 7.6",
+      "tags": [
+        "approval-to-operate",
+        "risk-acceptance",
+        "governance"
+      ]
+    },
+    {
+      "id": "csslp-d7-003",
+      "domain_id": 7,
+      "objective_ref": "7.3",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "An organization wants to guarantee that production Kubernetes nodes only deploy container images produced by its hardened CI/CD pipeline and unaltered during storage or transfer. Which control BEST enforces this?",
+      "options": [
+        "Cryptographically signing build artifacts in CI and enforcing admission-time signature and digest verification prior to deployment",
+        "Relying on image version tags such as 'latest' during deployment",
+        "Emailing image checksums manually between build and operations teams",
+        "Running periodic antivirus scans inside running containers once a month"
+      ],
+      "correct": 0,
+      "hint": "Automated cryptographic verification at deployment enforces end-to-end build integrity.",
+      "gist": "Signing artifacts in a hardened CI pipeline and verifying signatures/hashes automatically before deployment prevents tampered builds from running.",
+      "mindset": "Automate cryptographic integrity gates across the release boundary.",
+      "explanation": "Digitally signing immutable digest-pinned images in CI and verifying signatures at cluster admission ensures only authentic, unaltered pipeline artifacts execute in production.",
+      "option_rationales": [
+        "Correct: Cryptographic signing plus automated pre-deployment signature and digest verification guarantees release integrity.",
+        "Incorrect: Mutable tags like 'latest' can be overwritten silently without integrity assurance.",
+        "Incorrect: Manual email checksums are error-prone and do not scale or enforce automated admission blocks.",
+        "Incorrect: Monthly scans are reactive and fail to stop tampered deployments at launch."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 7.3, 7.5",
+      "tags": [
+        "ci-cd",
+        "code-signing",
+        "artifact-verification"
+      ]
+    },
+    {
+      "id": "csslp-d7-004",
+      "domain_id": 7,
+      "objective_ref": "7.7",
+      "difficulty": 4,
+      "scenario_type": "troubleshoot",
+      "stem": "Six months after a hardened release went live, an audit reveals several production servers have relaxed firewall rules and debugging flags turned on after emergency troubleshooting. Which Domain 7 capability BEST prevents and detects this condition continuously?",
+      "options": [
+        "Replacing production servers with manual ad-hoc deployments",
+        "Increasing the length of user password complexity requirements",
+        "Performing threat modeling once at initial project kickoff",
+        "Information Security Continuous Monitoring (ISCM) with automated baseline configuration drift detection"
+      ],
+      "correct": 3,
+      "hint": "How do operations teams catch unauthorized divergence from approved hardened baselines over time?",
+      "gist": "Continuous monitoring (ISCM) paired with hardened baselines and drift detection promptly identifies unauthorized operational configuration changes.",
+      "mindset": "Security posture decays over time unless monitored continuously against approved baselines.",
+      "explanation": "Ad-hoc troubleshooting introduces configuration drift that erodes hardening; ISCM continuously compares live state against version-controlled baselines and alerts or remediates unauthorized drift.",
+      "option_rationales": [
+        "Incorrect: Manual ad-hoc deployments worsen configuration drift rather than preventing it.",
+        "Incorrect: Password rules do not detect modified server configurations or debug flags.",
+        "Incorrect: Kickoff threat modeling does not monitor ongoing operational changes.",
+        "Correct: ISCM with automated configuration drift detection continuously enforces baseline compliance in production."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 7.2, 7.7",
+      "tags": [
+        "iscm",
+        "configuration-drift",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "csslp-d7-005",
+      "domain_id": 7,
+      "objective_ref": "7.11",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "A critical injection vulnerability is disclosed in a customer-facing web application, but the permanent code patch requires 72 hours of regression testing before safe deployment. What is the BEST interim operational strategy?",
+      "options": [
+        "Deploy the untested code patch straight to production immediately regardless of outage risk",
+        "Deploy targeted runtime protection (WAF virtual patching and/or RASP) with heightened SIEM alerting while expediting tested remediation in code",
+        "Disable all logging so attackers cannot fill disk space",
+        "Keep the WAF rule permanently and cancel the code fix to save engineering time"
+      ],
+      "correct": 1,
+      "hint": "Combine timely compensating runtime protection with disciplined tested root-cause remediation.",
+      "gist": "WAF virtual patching and RASP provide crucial interim runtime mitigation while a proper tested code fix completes patch validation.",
+      "mindset": "Use runtime protections as temporary compensating controls — never as permanent excuses to leave vulnerable code unfixed.",
+      "explanation": "Deploying WAF/RASP rules and active monitoring reduces immediate exploitation risk without bypassing regression safety, while ensuring the permanent root-cause patch ships cleanly after testing.",
+      "option_rationales": [
+        "Incorrect: Untested emergency pushes can trigger severe outages or introduce new regressions.",
+        "Correct: Runtime WAF/RASP compensating controls plus monitoring buy safe time to validate and deploy the permanent code fix.",
+        "Incorrect: Disabling logs blinds defenders during active exploitation risk.",
+        "Incorrect: Runtime rules can be bypassed and never replace fixing the underlying code vulnerability."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 7.9, 7.11",
+      "tags": [
+        "waf",
+        "rasp",
+        "patch-management"
+      ]
+    },
+    {
+      "id": "csslp-d8-001",
+      "domain_id": 8,
+      "objective_ref": "8.1",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "A critical zero-day vulnerability is announced in a widely used open-source logging library. Which supply-chain artifact allows an engineering organization to rapidly determine EVERY application containing that library — including nested transitive dependencies?",
+      "options": [
+        "A manual spreadsheet of top-level commercial vendors only",
+        "An End-User License Agreement (EULA)",
+        "A physical facility badge access log",
+        "An up-to-date Software Bill of Materials (SBOM) maintained for every build"
+      ],
+      "correct": 3,
+      "hint": "Think of the machine-readable ingredient list generated per software build.",
+      "gist": "An SBOM inventories direct and transitive third-party components, versions, and origins so teams can triage newly disclosed vulnerabilities rapidly.",
+      "mindset": "You cannot patch or defend third-party dependencies you cannot see — SBOMs provide supply-chain visibility.",
+      "explanation": "Automated SBOMs (such as CycloneDX or SPDX) enumerate both direct and transitive dependencies across all builds, enabling immediate impact identification when a vulnerability drops.",
+      "option_rationales": [
+        "Incorrect: Tracking only top-level commercial vendors misses open-source and nested transitive libraries.",
+        "Incorrect: A EULA defines end-user legal terms, not technical component inventories.",
+        "Incorrect: Physical badge logs are unrelated to software component composition.",
+        "Correct: A build-generated SBOM catalogs direct and transitive dependencies for rapid zero-day impact assessment."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 8.1; NIST SP 800-161",
+      "tags": [
+        "sbom",
+        "supply-chain",
+        "vulnerability-triage"
+      ]
+    },
+    {
+      "id": "csslp-d8-002",
+      "domain_id": 8,
+      "objective_ref": "8.5",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "An enterprise licenses mission-critical proprietary underwriting software from a small startup. Leadership worries the startup could go bankrupt and leave the enterprise unable to patch future security flaws. Which contractual control BEST mitigates this risk?",
+      "options": [
+        "Increasing the frequency of external port scans on the vendor's website",
+        "A source code escrow agreement with periodic deposit verification and buildability testing",
+        "A verbal promise from the startup's sales director",
+        "Requiring the startup to use Agile sprints"
+      ],
+      "correct": 1,
+      "hint": "Which legal mechanism holds proprietary source code with a neutral agent for release under defined trigger events?",
+      "gist": "Source code escrow protects business continuity and maintainability if a proprietary software vendor becomes insolvent or abandons support.",
+      "mindset": "Use enforceable contractual controls (escrow, SLAs, right to audit) to manage supplier continuity risk.",
+      "explanation": "A verified source code escrow agreement ensures an independent custodian releases current, buildable source code and documentation to the customer if trigger conditions like vendor insolvency occur.",
+      "option_rationales": [
+        "Incorrect: Port scanning does not ensure software maintainability after vendor bankruptcy.",
+        "Correct: Verified source code escrow gives the customer legal access to maintainable source code if the vendor ceases support.",
+        "Incorrect: Verbal assurances are legally unenforceable during insolvency proceedings.",
+        "Incorrect: The vendor's internal methodology does not grant customer access to proprietary source code."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 8.5",
+      "tags": [
+        "code-escrow",
+        "contracts",
+        "supply-chain"
+      ]
+    },
+    {
+      "id": "csslp-d8-003",
+      "domain_id": 8,
+      "objective_ref": "8.2",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "While evaluating two third-party SaaS SDK vendors prior to procurement, Vendor A provides only a self-filled marketing brochure while Vendor B supplies a recent independent SOC 2 Type II report, ISO 27001 certificate, and transparent vulnerability disclosure policy. Why is Vendor B's evidence superior?",
+      "options": [
+        "Independent third-party attestations verify operating effectiveness of controls over time rather than relying on unverified vendor self-claims",
+        "Marketing brochures are always longer than audit reports",
+        "SOC 2 reports eliminate the customer's need to perform any internal security testing",
+        "ISO 27001 automatically transfers legal liability for customer data breaches to the vendor"
+      ],
+      "correct": 0,
+      "hint": "Compare independent assurance over time against self-attestation.",
+      "gist": "Third-party software analysis prioritizes independent audit reports, certifications, and proven vulnerability handling over unverified vendor self-claims.",
+      "mindset": "Demand independent objective evidence when assessing supplier security maturity.",
+      "explanation": "Independent Type II audit reports and recognized certifications confirm that security controls actually operated effectively across an assessment period, giving far stronger assurance than self-asserted brochures.",
+      "option_rationales": [
+        "Correct: Independent third-party assessments and certifications provide objective proof of control effectiveness over time.",
+        "Incorrect: Document length has no bearing on assurance quality.",
+        "Incorrect: Vendor attestations complement — never replace — customer-side integration testing and risk management.",
+        "Incorrect: Certifications demonstrate governance alignment; they do not automatically shift legal accountability."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 8.2, 8.4",
+      "tags": [
+        "third-party-risk",
+        "vendor-assessment",
+        "attestation"
+      ]
+    },
+    {
+      "id": "csslp-d8-004",
+      "domain_id": 8,
+      "objective_ref": "8.3",
+      "difficulty": 4,
+      "scenario_type": "troubleshoot",
+      "stem": "An internal build pipeline pulls packages from both a private registry and public package repositories without scoped namespaces or checksum pinning. Attackers register a higher-version public package matching an internal package name, causing CI to pull the rogue code. Which combination of provenance controls BEST prevents this supply-chain attack?",
+      "options": [
+        "Disabling HTTPS certificate checks so private mirrors resolve faster",
+        "Asking developers to manually inspect every downloaded package line by line before each build",
+        "Enforcing private scoped namespaces, curated internal proxy registries, lockfile hash pinning, and signed provenance verification",
+        "Switching all builds to run directly on production servers"
+      ],
+      "correct": 2,
+      "hint": "Prevent dependency confusion by controlling package resolution order, cryptographic hashes, and origin verification.",
+      "gist": "Verifying pedigree and provenance via curated private registries, lockfile hash pinning, and cryptographic signatures defeats dependency confusion and tampering.",
+      "mindset": "Lock down package resolution and verify artifact provenance automatically inside build environments.",
+      "explanation": "Scoping internal namespaces inside a controlled proxy registry stops public shadowing, while lockfile hashes and cryptographic signatures verify exact artifact integrity and provenance before builds execute.",
+      "option_rationales": [
+        "Incorrect: Disabling TLS validation worsens interdiction and man-in-the-middle risk.",
+        "Incorrect: Manual line-by-line review of all transitive packages on every build is infeasible and error-prone.",
+        "Correct: Scoped namespaces, curated internal registries, hash-pinned lockfiles, and signature verification block untrusted package substitution.",
+        "Incorrect: Building on production servers violates environment separation and drastically widens compromise impact."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 8.3; NIST SP 800-161",
+      "tags": [
+        "provenance",
+        "pedigree",
+        "dependency-security"
+      ]
+    },
+    {
+      "id": "csslp-d8-005",
+      "domain_id": 8,
+      "objective_ref": "8.4",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "A company plans to acquire a custom healthcare software platform from an external development supplier. At which stage should secure SDLC compliance, vulnerability notification SLAs, SBOM delivery, and right-to-audit clauses be mandated?",
+      "options": [
+        "After production deployment when the first vulnerability is discovered",
+        "During the acquisition RFP and contract negotiation phase before supplier selection and signing",
+        "Only if the vendor volunteers to add them in an optional addendum after launch",
+        "During application decommissioning at the end of the contract"
+      ],
+      "correct": 1,
+      "hint": "When does the acquiring organization hold maximum contractual leverage over supplier security practices?",
+      "gist": "Supplier security requirements — secure SDLC adherence, SBOMs, incident notification SLAs, and right-to-audit — must be established upfront during acquisition and contracting.",
+      "mindset": "Treat supplier security obligations as enforceable acquisition criteria, not post-deployment wishes.",
+      "explanation": "Embedding secure SDLC verification, SBOM delivery, incident-notification timelines, and audit rights into the RFP and master agreement makes them legally binding before funds or access are committed.",
+      "option_rationales": [
+        "Incorrect: Waiting until a breach or vulnerability occurs leaves the customer with no enforceable remedies or timelines.",
+        "Correct: Establishing supplier security clauses during RFP and contract negotiation ensures binding accountability before acquisition.",
+        "Incorrect: Optional post-launch addenda rarely carry meaningful vendor commitment or remediation teeth.",
+        "Incorrect: Decommissioning is far too late to enforce lifecycle development and disclosure security."
+      ],
+      "source_ref": "ISC2 CSSLP Exam Outline 8.4, 8.5; NIST SP 800-161",
+      "tags": [
+        "acquisition",
+        "supplier-security",
+        "slas"
+      ]
+    }
+  ]
+}

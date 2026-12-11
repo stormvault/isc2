@@ -1,0 +1,1782 @@
+{
+  "id": "sscp",
+  "name": "SSCP",
+  "full_name": "Systems Security Certified Practitioner",
+  "tagline": "Execute hands-on technical security operations across access controls, monitoring, incident response, cryptography, networks, and systems.",
+  "outline_effective": "October 1, 2025",
+  "official_sources": [
+    "ISC2 SSCP Certification Exam Outline (Effective October 1, 2025; CAT Format) — https://www.isc2.org/certifications/sscp/sscp-certification-exam-outline",
+    "ISC2 Code of Ethics — https://www.isc2.org/ethics",
+    "NIST SP 800-53 — Security and Privacy Controls for Information Systems and Organizations",
+    "NIST SP 800-61 — Computer Security Incident Handling Guide",
+    "NIST SP 800-63 — Digital Identity Guidelines",
+    "NIST SP 800-82 — Guide to Operational Technology (OT) Security",
+    "ISO/IEC 27001 and ISO/IEC 27002 — Information Security Management"
+  ],
+  "exam_info": {
+    "format": "CAT",
+    "min_questions": 100,
+    "max_questions": 125,
+    "pretest_items": 25,
+    "duration_minutes": 120,
+    "passing_score": 700,
+    "max_score": 1000,
+    "experience_requirement": "Minimum 1 year of cumulative paid full-time work experience in one or more of the 7 SSCP domains (waived with a bachelor's or master's degree in cybersecurity, IT, or a related field; or Associate of ISC2 with 2 years to earn experience)."
+  },
+  "code_of_ethics": [
+    "Protect society, the common good, necessary public trust and confidence, and the infrastructure.",
+    "Act honorably, honestly, justly, responsibly, and legally.",
+    "Provide diligent and competent service to principals.",
+    "Advance and protect the profession."
+  ],
+  "exam_mindset": [
+    "Think like a hands-on security practitioner: unlike CISSP's executive governance lens, SSCP tests how you implement, operate, and troubleshoot controls accurately within approved policy.",
+    "Always respect change management and authorization boundaries — never alter production systems unilaterally outside documented standard or emergency procedures.",
+    "Protect human life and safety first, and apply the four ISC2 Code of Ethics canons in strict priority order whenever duties collide.",
+    "In CAT exams, submitted answers cannot be revisited: eliminate distractors systematically and pace steadily across the 2-hour window.",
+    "During active incidents, isolate and preserve forensic integrity (order of volatility and chain of custody) rather than prematurely wiping or rebooting affected hosts.",
+    "Distinguish control categories (technical, administrative, physical) and functions (preventative, detective, corrective, deterrent, compensating) cleanly.",
+    "Match cryptographic algorithms, access models, and network protocols to the exact operational security property requested."
+  ],
+  "domains": [
+    {
+      "id": 1,
+      "code": "D1",
+      "name": "Security Concepts and Practices",
+      "weight_percent": 16,
+      "gist": "Establishes ethical obligations, core security principles (CIA, least privilege, SoD), layered control classification, asset lifecycle handling, change management discipline, and human-layer awareness training.",
+      "key_concepts": [
+        {
+          "term": "ISC2 Code of Ethics (Canonical Priority Order)",
+          "gist": "Four mandatory canons in strict precedence: (1) protect society, common good, public trust, and infrastructure; (2) act honorably, honestly, justly, responsibly, and legally; (3) provide diligent/competent service to principals; (4) advance and protect the profession.",
+          "exam_tip": "When employer instructions conflict with public safety or the law, Canons 1 and 2 always outrank Canon 3.",
+          "official_ref": "ISC2 SSCP Exam Outline 1.1; ISC2 Code of Ethics"
+        },
+        {
+          "term": "Core Security Concepts (CIA, Accountability, Least Privilege, SoD)",
+          "gist": "Confidentiality, Integrity, and Availability form the foundational triad, enforced operationally through accountability, non-repudiation, least privilege, and segregation of duties (SoD).",
+          "exam_tip": "Least privilege limits what one account can access; SoD splits critical multi-step tasks across separate people.",
+          "official_ref": "ISC2 SSCP Exam Outline 1.2"
+        },
+        {
+          "term": "Control Categories & Functional Types",
+          "gist": "Controls span three categories (Technical, Physical, Administrative) and five functional roles: Deterrent, Preventative, Detective, Corrective, and Compensating.",
+          "exam_tip": "A warning sign is deterrent; a firewall or lock is preventative; an IDS or log alert is detective; patching or restoring backups is corrective.",
+          "official_ref": "ISC2 SSCP Exam Outline 1.3, 1.4; NIST SP 800-53"
+        },
+        {
+          "term": "Asset Management Lifecycle & Disposal",
+          "gist": "Governs hardware, software, and data from planning and acquisition through inventory, licensing, maintenance, archival retention, and secure sanitization or physical destruction at end-of-life.",
+          "exam_tip": "Match disposal to media sensitivity: clearing permits reuse, purging resists lab recovery, and physical destruction eliminates reuse.",
+          "official_ref": "ISC2 SSCP Exam Outline 1.5"
+        },
+        {
+          "term": "Change Management Lifecycle",
+          "gist": "Structured request, security impact analysis, approval, testing, implementation, and configuration-management tracking prevent outages and unintended security regressions.",
+          "exam_tip": "Even urgent fixes follow documented emergency change procedures and retroactive review rather than undocumented ad-hoc tweaks.",
+          "official_ref": "ISC2 SSCP Exam Outline 1.6"
+        },
+        {
+          "term": "Security Awareness & Training",
+          "gist": "Role-appropriate training, phishing simulations, and tabletop exercises reduce social engineering success and reinforce operational security habits.",
+          "exam_tip": "Awareness changes general user behavior across the workforce; training teaches role-specific operational skills.",
+          "official_ref": "ISC2 SSCP Exam Outline 1.7"
+        }
+      ],
+      "official_objectives": [
+        "1.1 Comply with codes of ethics (ISC2 Code of Ethics, organizational code of ethics)",
+        "1.2 Understand security concepts (CIA triad, accountability, non-repudiation, least privilege, segregation of duties)",
+        "1.3 Identify and implement security controls (technical, physical, administrative, compliance, periodic audit)",
+        "1.4 Document and maintain functional security controls (deterrent, preventative, detective, corrective, compensating)",
+        "1.5 Support and implement asset management lifecycle (planning, acquisition, inventory, licensing, EOL, archival, disposal)",
+        "1.6 Support and/or implement change management lifecycle (roles, impact analysis, configuration management)",
+        "1.7 Support and/or implement security awareness and training (phishing simulations, tabletop exercises)"
+      ],
+      "pitfalls": [
+        "Applying a CISSP-style 'write a new board policy' answer when an SSCP question asks for a concrete operational control implementation.",
+        "Confusing detective controls (IDS, CCTV logs) with preventative controls (IPS, mantraps).",
+        "Bypassing change management to apply a non-emergency configuration fix directly in production.",
+        "Assuming standard file deletion sanitizes sensitive storage media prior to disposal."
+      ]
+    },
+    {
+      "id": 2,
+      "code": "D2",
+      "name": "Access Controls",
+      "weight_percent": 15,
+      "gist": "Covers authentication mechanisms, federation protocols, AAA services, internetwork trust architectures, identity lifecycle administration, and enforcing DAC, MAC, RBAC, and ABAC access models.",
+      "key_concepts": [
+        {
+          "term": "Access Control Models (DAC, MAC, RBAC, ABAC)",
+          "gist": "DAC lets resource owners grant permissions; MAC enforces mandatory system labels/clearances; RBAC maps permissions to job roles; ABAC evaluates dynamic attributes (user, resource, time, location).",
+          "exam_tip": "When a scenario mentions job titles/onboarding efficiency, choose RBAC; when context like geolocation or device posture drives access, choose ABAC.",
+          "official_ref": "ISC2 SSCP Exam Outline 2.4"
+        },
+        {
+          "term": "Authentication Factors & MFA (NIST SP 800-63)",
+          "gist": "True MFA combines at least two distinct factor categories: knowledge (password/PIN), possession (hardware token/smart card), or inherence (biometrics), with phishing-resistant FIDO2/hardware keys offering top assurance.",
+          "exam_tip": "A password plus a security question is NOT MFA — both are knowledge factors.",
+          "official_ref": "ISC2 SSCP Exam Outline 2.1; NIST SP 800-63"
+        },
+        {
+          "term": "AAA Protocols (RADIUS, TACACS+, Kerberos)",
+          "gist": "RADIUS uses UDP and encrypts only passwords (combining authentication/authorization); TACACS+ uses TCP, encrypts the full payload, and separates A-A-A for network device admin; Kerberos uses symmetric-key tickets via a KDC for SSO.",
+          "exam_tip": "Choose TACACS+ for granular router/switch command authorization and full packet encryption; Kerberos relies strictly on synchronized clocks (NTP).",
+          "official_ref": "ISC2 SSCP Exam Outline 2.1, 6.3"
+        },
+        {
+          "term": "SSO & Federated Identity (SAML, OAuth 2.0, OIDC)",
+          "gist": "SAML exchanges XML assertions for enterprise SSO; OAuth 2.0 handles delegated authorization via scoped tokens; OpenID Connect (OIDC) layers JSON-based authentication on top of OAuth 2.0.",
+          "exam_tip": "OAuth 2.0 alone is for authorization (access delegation), NOT authentication — OIDC adds the identity/authentication layer.",
+          "official_ref": "ISC2 SSCP Exam Outline 2.1"
+        },
+        {
+          "term": "Identity Management Lifecycle",
+          "gist": "Spans identity proofing, least-privilege provisioning, entitlement tracking, periodic access recertification reviews, role-change updates, and immediate de-provisioning on departure.",
+          "exam_tip": "Privilege creep happens when role changes add new permissions without removing old ones — periodic access reviews catch it.",
+          "official_ref": "ISC2 SSCP Exam Outline 2.3"
+        },
+        {
+          "term": "Internetwork Trust Architectures & DMZ",
+          "gist": "Controls trust boundaries across internet, extranet, intranet, and DMZ zones using directional trusts (1-way, 2-way, non-transitive) or Zero Trust verification on every connection.",
+          "exam_tip": "Public-facing web servers belong in a DMZ so a compromised front end cannot directly reach internal database subnets.",
+          "official_ref": "ISC2 SSCP Exam Outline 2.2"
+        }
+      ],
+      "official_objectives": [
+        "2.1 Implement and maintain authentication methods (MFA, SSO, device authentication, SAML, OAuth 2.0, OIDC)",
+        "2.2 Understand and support internetwork trust architectures (trust relationships, DMZ, extranet, third-party APIs)",
+        "2.3 Support and/or implement the identity management lifecycle (proofing, provisioning, de-provisioning, entitlement reviews, IAM)",
+        "2.4 Understand and apply access control models (DAC, MAC, RBAC, ABAC)"
+      ],
+      "pitfalls": [
+        "Calling two items from the same factor category (e.g., password + PIN) multi-factor authentication.",
+        "Confusing OAuth 2.0 (delegated authorization) with SAML or OIDC (authentication/SSO).",
+        "Confusing RADIUS (UDP, password-only encryption) with TACACS+ (TCP, full payload encryption, granular command authorization).",
+        "Forgetting to disable or de-provision accounts immediately upon employee termination or role transfer."
+      ]
+    },
+    {
+      "id": 3,
+      "code": "D3",
+      "name": "Risk Identification, Monitoring and Analysis",
+      "weight_percent": 15,
+      "gist": "Operationalizes risk management, vulnerability scanning and remediation validation, continuous SIEM/SOAR security monitoring, threat intelligence analysis, and legal/privacy guardrails during monitoring.",
+      "key_concepts": [
+        {
+          "term": "Risk Management Process & Treatment Options",
+          "gist": "Identifies assets, threats, vulnerabilities, and impacts to compare exposure against organizational risk appetite, selecting treatment: mitigate, transfer, avoid, or accept.",
+          "exam_tip": "Residual risk always remains after mitigation — only authorized management can formally accept residual risk.",
+          "official_ref": "ISC2 SSCP Exam Outline 3.1"
+        },
+        {
+          "term": "Business Impact Analysis (BIA) & Threat Modeling",
+          "gist": "BIA identifies mission-critical processes, dependencies, and outage tolerances to drive recovery priorities, while threat modeling proactively maps likely adversarial paths.",
+          "exam_tip": "BIA determines criticality and recovery targets (RTO/RPO/MTD) BEFORE designing technical DR infrastructure.",
+          "official_ref": "ISC2 SSCP Exam Outline 3.1, 4.3"
+        },
+        {
+          "term": "Vulnerability Management Lifecycle (CVE & CVSS)",
+          "gist": "Continuous discovery, authenticated scanning, contextual prioritization (combining base severity concepts with asset criticality and exploitability), remediation, and verification re-scanning.",
+          "exam_tip": "Always validate remediation with a follow-up scan — applying a patch does not close a finding until verified.",
+          "official_ref": "ISC2 SSCP Exam Outline 3.1, 3.3"
+        },
+        {
+          "term": "Security Monitoring Platforms (SIEM & SOAR)",
+          "gist": "SIEM centralizes, normalizes, and correlates logs from hosts, networks, and applications to detect anomalies; SOAR automates repeatable triage and containment playbooks.",
+          "exam_tip": "Centralized write-once or remote log forwarding prevents attackers from erasing tracks on a compromised local host.",
+          "official_ref": "ISC2 SSCP Exam Outline 3.4"
+        },
+        {
+          "term": "Threat Intelligence, IOCs & Adversary Framing",
+          "gist": "Indicators of Compromise (IOCs) flag known bad artifacts while high-level frameworks like MITRE ATT&CK help analysts organize adversary tactics (e.g., initial access, persistence, lateral movement) and tune detections.",
+          "exam_tip": "Behavioral detection against attacker tactics catches novel campaigns better than static file hashes alone.",
+          "official_ref": "ISC2 SSCP Exam Outline 3.1, 3.4"
+        },
+        {
+          "term": "Legal & Privacy Constraints in Monitoring",
+          "gist": "Monitoring programs must respect jurisdictional privacy statutes, employee notification banners, minimization principles, and legal authorization before inspecting personal communications.",
+          "exam_tip": "Consult legal/HR and verify consent banners before initiating targeted monitoring of user activity.",
+          "official_ref": "ISC2 SSCP Exam Outline 3.2, 3.4"
+        }
+      ],
+      "official_objectives": [
+        "3.1 Understand the risk management process (risk visibility, registers, threat intelligence, IOCs, CVSS, ATT&CK, BIA, treatment)",
+        "3.2 Understand legal and regulatory concerns (jurisdiction, limitations, privacy)",
+        "3.3 Perform security assessment and vulnerability management activities (scanning, reporting, remediation validation, audits)",
+        "3.4 Operate and maintain monitoring systems (SIEM, source logs, anomalies, baselines, metrics, dashboards)"
+      ],
+      "pitfalls": [
+        "Prioritizing remediation strictly by raw scanner severity score while ignoring whether the asset is internet-exposed or business-critical.",
+        "Confusing vulnerability scanning (non-intrusive detection of known weaknesses) with penetration testing (authorized active exploitation).",
+        "Deploying unannounced covert employee monitoring without legal review or consent banners.",
+        "Closing vulnerability tickets immediately after patching without running a validation re-scan."
+      ]
+    },
+    {
+      "id": 4,
+      "code": "D4",
+      "name": "Incident Response and Recovery",
+      "weight_percent": 14,
+      "gist": "Equips practitioners to execute the structured incident response lifecycle, preserve admissible forensic evidence, and maintain resilient business continuity, disaster recovery, and backup operations.",
+      "key_concepts": [
+        {
+          "term": "Incident Response Lifecycle (NIST SP 800-61 / PICERL)",
+          "gist": "Follows structured phases: Preparation, Detection & Analysis (Identification), Containment, Eradication, Recovery, and Post-Incident Lessons Learned.",
+          "exam_tip": "Contain to stop spread BEFORE eradicating root cause and restoring production — never skip lessons learned.",
+          "official_ref": "ISC2 SSCP Exam Outline 4.1; NIST SP 800-61"
+        },
+        {
+          "term": "Forensic Evidence Handling (Order of Volatility & Chain of Custody)",
+          "gist": "Capture the most volatile artifacts first (CPU registers/RAM/network state before disk/logs), work on verified bit-stream copies using cryptographic hashes, and maintain unbroken chain-of-custody logs.",
+          "exam_tip": "Unplugging or rebooting a compromised live system wipes volatile memory (RAM) containing crucial evidence.",
+          "official_ref": "ISC2 SSCP Exam Outline 4.2"
+        },
+        {
+          "term": "Containment, Eradication & Recovery Execution",
+          "gist": "Short-term containment isolates affected hosts via network segmentation/EDR; eradication removes malware, persistence, and root vulnerabilities; recovery rebuilds from clean media and validates integrity.",
+          "exam_tip": "Restoring a backup before eradicating the entry vulnerability invites immediate reinfection.",
+          "official_ref": "ISC2 SSCP Exam Outline 4.1"
+        },
+        {
+          "term": "Business Continuity (BCP) vs. Disaster Recovery (DRP)",
+          "gist": "BCP maintains essential business operations during a disruption; DRP is the IT-focused subset restoring technology systems and data to normal operation.",
+          "exam_tip": "BCP is broad business survival (people, facilities, workflows); DRP is technical IT restoration.",
+          "official_ref": "ISC2 SSCP Exam Outline 4.3"
+        },
+        {
+          "term": "Recovery Metrics (RPO, RTO, MTD)",
+          "gist": "RPO defines maximum acceptable data loss (driving backup frequency); RTO defines maximum acceptable IT recovery duration; MTD (MTPD) is total downtime before business viability suffers (RTO + WRT <= MTD).",
+          "exam_tip": "RPO looks backward in time (how much data can we lose?); RTO looks forward (how fast must we be back up?).",
+          "official_ref": "ISC2 SSCP Exam Outline 4.3"
+        },
+        {
+          "term": "Backup Strategies & Recovery Testing",
+          "gist": "Full backups copy everything (fastest restore); incremental backs up changes since last backup (fastest backup, longest restore chain); differential backs up changes since last full backup. Test via tabletop, simulation, and full-scale drills.",
+          "exam_tip": "Keep immutable/offsite backups air-gapped or isolated from production credentials to survive ransomware.",
+          "official_ref": "ISC2 SSCP Exam Outline 4.3"
+        }
+      ],
+      "official_objectives": [
+        "4.1 Understand and support incident response lifecycle (preparation, detection/analysis, containment, eradication, recovery, post-incident)",
+        "4.2 Understand and support forensic investigations (legal/ethical rules, first responder duties, chain of custody, reporting)",
+        "4.3 Understand and support business continuity plan (BCP) and disaster recovery plan (DRP) (RTO/RPO/MTD, backups, alternate sites, drills)"
+      ],
+      "pitfalls": [
+        "Powering off a compromised host immediately instead of isolating it on the network and capturing volatile memory first.",
+        "Confusing RPO (data loss tolerance / backup interval) with RTO (service restoration time target).",
+        "Confusing differential backups (full + latest differential to restore) with incremental backups (full + every incremental since full).",
+        "Restoring systems straight to production before identifying and removing the root-cause vulnerability."
+      ]
+    },
+    {
+      "id": 5,
+      "code": "D5",
+      "name": "Cryptography",
+      "weight_percent": 9,
+      "gist": "Applies symmetric and asymmetric encryption, cryptographic hashing, PKI key management, and secure communication protocols to guarantee confidentiality, integrity, authenticity, and non-repudiation.",
+      "key_concepts": [
+        {
+          "term": "Symmetric vs. Asymmetric Encryption & Hybrid Crypto",
+          "gist": "Symmetric algorithms (e.g., AES) are fast for bulk data but need secure key exchange; asymmetric algorithms (e.g., RSA, ECC) solve key distribution and enable digital signatures. Hybrid systems (like TLS) exchange a symmetric session key using asymmetric cryptography.",
+          "exam_tip": "ECC delivers equivalent cryptographic strength to RSA at far smaller key sizes, making it ideal for mobile and constrained devices.",
+          "official_ref": "ISC2 SSCP Exam Outline 5.2"
+        },
+        {
+          "term": "Hashing, Salting & HMAC",
+          "gist": "One-way cryptographic hashes (e.g., SHA-256) verify integrity; unique per-user salts plus slow key-derivation functions thwart rainbow-table password cracking; HMAC combines a secret key with hashing for integrity and authenticity.",
+          "exam_tip": "Hashing never provides confidentiality — it is irreversible and verifies integrity.",
+          "official_ref": "ISC2 SSCP Exam Outline 5.2"
+        },
+        {
+          "term": "Digital Signatures & Non-Repudiation",
+          "gist": "The sender hashes a message and signs the digest with their private key; any recipient verifies integrity, authenticity, and non-repudiation using the sender's public key certificate.",
+          "exam_tip": "Remember: Encrypt for confidentiality with the RECIPIENT'S public key; sign for integrity/non-repudiation with the SENDER'S private key.",
+          "official_ref": "ISC2 SSCP Exam Outline 5.2"
+        },
+        {
+          "term": "Public Key Infrastructure (PKI) & Revocation",
+          "gist": "Certificate Authorities (CAs) issue and sign X.509 certificates binding public keys to identities; Registration Authorities (RAs) vet identities; CRLs and real-time OCSP/OCSP stapling communicate revoked certificates.",
+          "exam_tip": "OCSP checks revocation status in real time without downloading a bulky CRL list; OCSP stapling adds privacy and speed.",
+          "official_ref": "ISC2 SSCP Exam Outline 5.4"
+        },
+        {
+          "term": "Secure Protocols (TLS, IPsec, S/MIME, DKIM)",
+          "gist": "TLS secures transport/application sessions; IPsec secures Layer 3 traffic (AH for integrity/auth, ESP for confidentiality + integrity in tunnel or transport mode); S/MIME encrypts/signs email; DKIM signs outbound domain mail headers.",
+          "exam_tip": "IPsec AH does NOT encrypt payloads — choose ESP when confidentiality is required.",
+          "official_ref": "ISC2 SSCP Exam Outline 5.3"
+        },
+        {
+          "term": "Key Management Lifecycle & Post-Quantum Readiness",
+          "gist": "Covers secure generation with high entropy, protected storage (HSM/TPM), distribution, rotation, archival/escrow, revocation, destruction, and preparing crypto-agility for quantum threats.",
+          "exam_tip": "Never reuse encryption keys indefinitely or hard-code keys into code; crypto-agility enables smooth algorithm upgrades.",
+          "official_ref": "ISC2 SSCP Exam Outline 5.1, 5.4"
+        }
+      ],
+      "official_objectives": [
+        "5.1 Understand reasons and requirements for cryptography (confidentiality, integrity, authenticity, compliance, entropy, quantum concepts)",
+        "5.2 Apply cryptography concepts (hashing, salting, symmetric/asymmetric, ECC, non-repudiation, algorithm strength, cryptanalysis)",
+        "5.3 Understand and implement secure protocols (IPsec, TLS, S/MIME, DKIM, limitations)",
+        "5.4 Understand Public Key Infrastructure (PKI) (key lifecycle, CA/RA, revocation, escrow, Web of Trust)"
+      ],
+      "pitfalls": [
+        "Mixing up whose key is used: confidentiality uses the recipient's public key, whereas digital signatures use the sender's private key.",
+        "Believing IPsec Authentication Header (AH) provides confidentiality (only ESP encrypts traffic).",
+        "Using plain fast hashes (MD5/SHA-1) without salts and slow KDFs for password storage.",
+        "Thinking symmetric MACs provide legal non-repudiation (both parties share the secret key)."
+      ]
+    },
+    {
+      "id": 6,
+      "code": "D6",
+      "name": "Network and Communications Security",
+      "weight_percent": 16,
+      "gist": "Secures data in transit and network infrastructure across OSI/TCP-IP layers through segmentation, NAC/802.1X, hardened firewalls and IDPS appliances, encrypted remote access VPNs, and modern wireless protections.",
+      "key_concepts": [
+        {
+          "term": "OSI & TCP/IP Models & Secure Protocols",
+          "gist": "Maps protocols and controls to layers: Layer 2 (switching, ARP, 802.1X, VLANs), Layer 3 (IP, routing, IPsec), Layer 4 (TCP/UDP, stateful filtering), and Layer 7 (HTTPS, DNS, SSH, WAF). Replace cleartext protocols (Telnet, FTP, HTTP) with encrypted equivalents.",
+          "exam_tip": "Know which layer each control operates at — ARP spoofing is Layer 2, IPsec operates at Layer 3, TLS secures transport/application sessions.",
+          "official_ref": "ISC2 SSCP Exam Outline 6.1"
+        },
+        {
+          "term": "Network Attacks & Countermeasures",
+          "gist": "Defend against DDoS (CDNs, rate limiting, scrubbing), MitM (mutual TLS, DNSSEC, Dynamic ARP Inspection), and DNS cache poisoning (DNSSEC cryptographic validation and randomized query ports).",
+          "exam_tip": "DNSSEC ensures integrity and authenticity of DNS responses (stopping cache poisoning), whereas DoH/DoT encrypts DNS queries for confidentiality.",
+          "official_ref": "ISC2 SSCP Exam Outline 6.2"
+        },
+        {
+          "term": "Network Access Control (NAC), IEEE 802.1X & VPNs",
+          "gist": "IEEE 802.1X enforces port-based authentication (Supplicant -> Authenticator switch/AP -> Authentication Server RADIUS) while NAC validates endpoint health and quarantines non-compliant devices; IPsec and TLS VPNs encrypt remote access.",
+          "exam_tip": "802.1X blocks unauthorized physical/wireless devices at the switch or AP port before they receive network access.",
+          "official_ref": "ISC2 SSCP Exam Outline 6.3"
+        },
+        {
+          "term": "Network Segmentation & SDN",
+          "gist": "Isolates sensitive zones (e.g., finance, OT/ICS, guest Wi-Fi, DMZ) via VLANs, ACLs, firewall zones, micro-segmentation, and SDN separation of control and data planes.",
+          "exam_tip": "VLAN hopping and misconfigured trunks show why Layer 2 segmentation should be reinforced with Layer 3 firewall ACLs.",
+          "official_ref": "ISC2 SSCP Exam Outline 6.1, 6.4; NIST SP 800-82"
+        },
+        {
+          "term": "Firewalls, Proxies & IDS/IPS Placement",
+          "gist": "Stateful and next-gen firewalls inspect connection state and application layers; reverse proxies/WAFs shield servers; passive IDS monitors mirrored traffic (SPAN/TAP) without blocking while inline IPS actively drops malicious flows.",
+          "exam_tip": "An IDS placed on a switch SPAN port detects and alerts only; an inline IPS can actively drop malicious traffic in real time.",
+          "official_ref": "ISC2 SSCP Exam Outline 6.4, 6.5"
+        },
+        {
+          "term": "Wireless Security (WPA3 & Enterprise 802.1X)",
+          "gist": "WPA3 replaces legacy WEP/WPA/WPA2-PSK weaknesses using SAE (Simultaneous Authentication of Equals) for forward secrecy and strong enterprise 802.1X/EAP authentication; disable WPS and secure Bluetooth/NFC exposure.",
+          "exam_tip": "Hiding an SSID or filtering MAC addresses provides minimal security — rely on WPA3-Enterprise with 802.1X/EAP-TLS.",
+          "official_ref": "ISC2 SSCP Exam Outline 6.6"
+        }
+      ],
+      "official_objectives": [
+        "6.1 Understand and apply fundamental concepts of networking (OSI, TCP/IP, topologies, media, SDN, ports and protocols)",
+        "6.2 Understand network attacks (DDoS, MitM, DNS poisoning) and countermeasures (CDNs, firewalls, NAC, IDPS)",
+        "6.3 Manage network access controls (NAC, IEEE 802.1X, RADIUS, TACACS+, VPNs, VDI)",
+        "6.4 Manage network security (device placement, segmentation, VLANs, ACLs, micro-segmentation, device hardening)",
+        "6.5 Operate and configure network-based security devices (firewalls, proxies, WAF, IDS/IPS, routers, switches, load balancers)",
+        "6.6 Operate and configure wireless technologies (WPA3, 802.1X/EAP, Bluetooth, NFC, cellular)"
+      ],
+      "pitfalls": [
+        "Confusing DNSSEC (authenticity/integrity against poisoning) with DNS-over-HTTPS/TLS (query confidentiality).",
+        "Expecting a passive IDS connected to a SPAN port to actively block an ongoing intrusion.",
+        "Treating SSID hiding or MAC address filtering as robust Wi-Fi security controls.",
+        "Deploying split-tunnel VPNs on high-security corporate laptops where all traffic must pass corporate inspection."
+      ]
+    },
+    {
+      "id": 7,
+      "code": "D7",
+      "name": "Systems and Application Security",
+      "weight_percent": 15,
+      "gist": "Hardens endpoints, mobile fleets, cloud workloads, and virtualized hypervisors while defending hosts and applications against malware, social engineering, and misconfigurations.",
+      "key_concepts": [
+        {
+          "term": "Malware Analysis, Social Engineering & Behavior Analytics",
+          "gist": "Distinguishes malware behaviors (ransomware, rootkits, trojans, worms, fileless threats) and social engineering lures, pairing user training with behavior analytics (AI/ML) to catch novel threats beyond static signatures.",
+          "exam_tip": "Fileless malware runs in memory without dropping traditional executables on disk, making EDR behavioral monitoring critical.",
+          "official_ref": "ISC2 SSCP Exam Outline 7.1"
+        },
+        {
+          "term": "Endpoint Security (EDR, Allowlisting, FDE & TPM)",
+          "gist": "Layers host firewalls, HIPS, application allowlisting (blocking unauthorized executables by default), EDR behavioral telemetry, full-disk encryption (FDE), and hardware TPM root-of-trust protection.",
+          "exam_tip": "Application allowlisting (deny-by-default) prevents unknown zero-day binaries more reliably than signature-only denylists.",
+          "official_ref": "ISC2 SSCP Exam Outline 7.2"
+        },
+        {
+          "term": "Mobile Device Management (BYOD, COPE, MDM & Containerization)",
+          "gist": "MDM enforces device-wide encryption, passcodes, and remote wipe; MAM and containerization isolate corporate apps/data on BYOD devices so IT can selectively wipe work data without deleting personal photos.",
+          "exam_tip": "Use containerization/MAM selective wipe on BYOD phones to protect corporate data while respecting employee privacy.",
+          "official_ref": "ISC2 SSCP Exam Outline 7.3"
+        },
+        {
+          "term": "Cloud Security & Shared Responsibility (IaaS, PaaS, SaaS)",
+          "gist": "Responsibility shifts by service model: the provider secures underlying physical infrastructure, while the customer ALWAYS remains accountable for its data, identity access, and tenant configurations.",
+          "exam_tip": "Regardless of IaaS, PaaS, or SaaS, the cloud customer NEVER transfers accountability for data classification, IAM, or compliance.",
+          "official_ref": "ISC2 SSCP Exam Outline 7.4"
+        },
+        {
+          "term": "Virtualization & Hypervisor Security",
+          "gist": "Type 1 (bare-metal) hypervisors provide stronger isolation than Type 2 (hosted); harden management planes, patch hypervisors promptly, isolate virtual switches, and restrict VM snapshots to mitigate VM escape and sprawl.",
+          "exam_tip": "Uncontrolled VM snapshots and dormant VMs ('VM sprawl') reintroduce stale unpatched software when restored.",
+          "official_ref": "ISC2 SSCP Exam Outline 7.5"
+        },
+        {
+          "term": "System Hardening & OT/Embedded Resilience",
+          "gist": "Remove unnecessary services/ports, change default credentials, enforce baselines, and isolate legacy operational technology (OT/ICS) systems where aggressive patching or active scanning can disrupt physical safety.",
+          "exam_tip": "In OT/ICS environments, availability and physical safety come first — prefer network segmentation and passive monitoring over disruptive active scans.",
+          "official_ref": "ISC2 SSCP Exam Outline 7.2; NIST SP 800-82"
+        }
+      ],
+      "official_objectives": [
+        "7.1 Identify and analyze malicious code and activity (malware, countermeasures, social engineering, behavior analytics)",
+        "7.2 Implement and operate endpoint device security (HIDS/HIPS, host firewall, allowlisting, EDR, FDE, TPM, secure browsing)",
+        "7.3 Administer and manage mobile devices (BYOD, COPE, MDM, MAM, containerization, encryption)",
+        "7.4 Understand and configure cloud security (deployment models, IaaS/PaaS/SaaS, data lifecycle, legal/outsourcing concerns)",
+        "7.5 Operate and maintain secure virtual environments (Type 1/2 hypervisors, virtual networks, VM isolation and continuity)"
+      ],
+      "pitfalls": [
+        "Assuming moving workloads to SaaS eliminates the customer's responsibility for user access controls and data protection.",
+        "Performing full factory wipes on employee-owned BYOD devices instead of containerized selective corporate wipes.",
+        "Relying solely on signature-based antivirus to detect fileless or zero-day endpoint threats.",
+        "Running aggressive active vulnerability scanners against fragile legacy OT/ICS controllers."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "sscp-d1-001",
+      "domain_id": 1,
+      "objective_ref": "1.1",
+      "difficulty": 1,
+      "scenario_type": "ethics",
+      "stem": "An SSCP-certified system administrator is ordered by a department manager to disable mandatory security audit logs on a public utility control portal to hide recurring operational errors before a state inspection. Under the ISC2 Code of Ethics, which canon holds the HIGHEST priority in resolving this dilemma?",
+      "options": [
+        "Protect society, the common good, necessary public trust and confidence, and the infrastructure",
+        "Provide diligent and competent service to principals",
+        "Advance and protect the profession",
+        "Follow internal departmental instructions unless a court intervenes"
+      ],
+      "correct": 0,
+      "hint": "Recall the strict precedence hierarchy of the four ISC2 Code of Ethics canons.",
+      "gist": "Canon 1 (protect society, public trust, and infrastructure) stands first in priority and overrides improper requests from a supervisor.",
+      "mindset": "Whenever an unethical or unsafe directive threatens public trust or critical infrastructure, Canon 1 takes immediate precedence.",
+      "explanation": "Falsifying or suppressing logs on a public utility system undermines public trust and critical infrastructure safety; Canon 1 outranks Canon 3 (service to principals), and Canon 2 further bars dishonest or unlawful conduct.",
+      "option_rationales": [
+        "Correct: Canon 1 has highest precedence, requiring protection of society, public trust, and infrastructure above supervisor orders.",
+        "Incorrect: Service to principals is Canon 3 and never justifies violating Canons 1 or 2.",
+        "Incorrect: Advancing the profession is Canon 4, the lowest in precedence order.",
+        "Incorrect: Ethical duties apply proactively and never permit hiding misconduct until court intervention."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 1.1; ISC2 Code of Ethics",
+      "tags": [
+        "ethics",
+        "canons",
+        "critical-infrastructure"
+      ]
+    },
+    {
+      "id": "sscp-d1-002",
+      "domain_id": 1,
+      "objective_ref": "1.4",
+      "difficulty": 2,
+      "scenario_type": "concept",
+      "stem": "A data center posts visible security warning signs at its perimeter fence, enforces badge-controlled mantraps at the entrance, and monitors door-forced alarms in the SOC. How are these three physical controls classified by FUNCTION, respectively?",
+      "options": [
+        "Preventative, Detective, Deterrent",
+        "Corrective, Compensating, Deterrent",
+        "Deterrent, Preventative, Detective",
+        "Detective, Corrective, Preventative"
+      ],
+      "correct": 2,
+      "hint": "Match each control's timing: discourage before attempt, block entry, and alert on occurrence.",
+      "gist": "Warning signs deter attempts, mantraps prevent unauthorized entry, and forced-door alarms detect violations.",
+      "mindset": "Classify controls cleanly by functional intent: deterrent discourages, preventative blocks, detective alerts, corrective repairs.",
+      "explanation": "Visible warning signs act as a deterrent control, mantraps physically block tailgating as a preventative control, and SOC door-forced alarms identify breaches as a detective control.",
+      "option_rationales": [
+        "Incorrect: Warning signs do not physically prevent entry, and mantraps prevent rather than merely detect.",
+        "Incorrect: None of these three controls restores a system after damage (corrective).",
+        "Correct: Signs deter, mantraps prevent unauthorized physical entry, and alarms detect breaches.",
+        "Incorrect: Warning signs are deterrent rather than detective, and mantraps are preventative rather than corrective."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 1.3, 1.4",
+      "tags": [
+        "security-controls",
+        "physical-security",
+        "control-functions"
+      ]
+    },
+    {
+      "id": "sscp-d1-003",
+      "domain_id": 1,
+      "objective_ref": "1.2",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "A small finance team allows the same clerk to create new vendor records and approve wire disbursements to those vendors. Which foundational principle should be applied to stop potential internal fraud?",
+      "options": [
+        "Security through obscurity",
+        "Segregation of Duties (SoD)",
+        "Non-repudiation",
+        "Single sign-on"
+      ],
+      "correct": 1,
+      "hint": "Prevent any single individual from controlling both initiation and approval of a high-risk transaction.",
+      "gist": "Segregation of Duties divides critical tasks across multiple individuals so collusion is required to commit fraud or error.",
+      "mindset": "Split conflicting responsibilities operationally whenever one account holds end-to-end sensitive authority.",
+      "explanation": "Requiring one person to create vendor records and a different authorized individual to approve payments enforces Segregation of Duties and blocks unilateral fictitious-vendor fraud.",
+      "option_rationales": [
+        "Incorrect: Hiding process details does not restrict insider authority.",
+        "Correct: Segregation of Duties splits vendor creation and payment approval across separate roles.",
+        "Incorrect: Non-repudiation proves who executed a transaction after the fact, not preventing unilateral approval.",
+        "Incorrect: SSO streamlines authentication without dividing conflicting financial permissions."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 1.2",
+      "tags": [
+        "segregation-of-duties",
+        "fraud-prevention",
+        "core-concepts"
+      ]
+    },
+    {
+      "id": "sscp-d1-004",
+      "domain_id": 1,
+      "objective_ref": "1.6",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "During routine maintenance, a systems engineer notices an unused legacy port open on a production database firewall and wants to close it immediately to improve security. What should the engineer do FIRST?",
+      "options": [
+        "Close the port immediately on production and mention it at next week's stand-up",
+        "Leave the port open indefinitely to avoid filling out paperwork",
+        "Reboot the firewall without saving the configuration to clear stale rules",
+        "Submit a formal change request with security impact analysis and test/rollback steps through the Change Advisory Board (CAB)"
+      ],
+      "correct": 3,
+      "hint": "As an SSCP practitioner, what governance workflow governs every non-emergency production change?",
+      "gist": "Change management requires submitting a change request, assessing impact and rollback steps, and obtaining approval before modifying production systems.",
+      "mindset": "Disciplined change management protects availability and prevents accidental outages from well-intentioned ad-hoc edits.",
+      "explanation": "Even security improvements can break hidden production dependencies; submitting a formal change request with impact analysis, approval, and rollback planning keeps production stable and auditable.",
+      "option_rationales": [
+        "Incorrect: Unapproved ad-hoc production edits bypass impact analysis and risk unexpected outages.",
+        "Incorrect: Ignoring an exposed port leaves unnecessary attack surface unresolved.",
+        "Incorrect: Rebooting a production firewall without authorization causes immediate downtime.",
+        "Correct: Following formal change management ensures impact assessment, stakeholder approval, testing, and clean rollback."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 1.6",
+      "tags": [
+        "change-management",
+        "operations",
+        "configuration-management"
+      ]
+    },
+    {
+      "id": "sscp-d1-005",
+      "domain_id": 1,
+      "objective_ref": "1.5",
+      "difficulty": 4,
+      "scenario_type": "decision",
+      "stem": "A healthcare clinic is retiring failed solid-state drives (SSDs) that previously stored regulated patient records and cannot be repaired or reused internally. Which media disposition method provides the HIGHEST assurance against data recovery?",
+      "options": [
+        "Quick-formatting the file system partition table",
+        "Deleting patient folders and emptying the OS recycle bin",
+        "Physical destruction (shredding or pulverizing the NAND flash chips) with documented certificates of destruction",
+        "Degaussing the SSDs with a magnetic coil"
+      ],
+      "correct": 2,
+      "hint": "Remember how SSD flash memory differs physically from spinning magnetic hard drives.",
+      "gist": "Failed SSDs storing sensitive data that leave organizational control require physical destruction with documented verification; magnetic degaussing is ineffective on flash media.",
+      "mindset": "Match media sanitization to the physical storage medium — never apply magnetic degaussing to solid-state NAND flash.",
+      "explanation": "Failed SSDs cannot reliably run cryptographic erase or overwrite commands, and degaussing only affects magnetic media; physical shredding/pulverizing with certificates of destruction guarantees zero recovery.",
+      "option_rationales": [
+        "Incorrect: Quick formatting only removes filesystem metadata while leaving raw patient data intact.",
+        "Incorrect: Standard deletion leaves data recoverable in unallocated blocks.",
+        "Correct: Physical destruction of flash chips with documented verification prevents any forensic recovery from failed SSDs.",
+        "Incorrect: Degaussing works on magnetic disks/tapes, NOT solid-state flash memory."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 1.5; NIST SP 800-88",
+      "tags": [
+        "media-disposal",
+        "asset-lifecycle",
+        "ssd"
+      ]
+    },
+    {
+      "id": "sscp-d1-006",
+      "domain_id": 1,
+      "objective_ref": "1.4",
+      "difficulty": 4,
+      "scenario_type": "decision",
+      "stem": "A legacy manufacturing controller cannot support modern TLS encryption due to vendor hardware limits, yet compliance policy requires protecting its administrative traffic. Placing the controller on an isolated VLAN reachable only via an encrypted jump host with strict ACLs and continuous monitoring is an example of what type of control?",
+      "options": [
+        "A compensating control",
+        "A deterrent control",
+        "A recovery control",
+        "A directive control"
+      ],
+      "correct": 0,
+      "hint": "What control type substitutes an alternative layered safeguard when the primary control cannot be implemented directly?",
+      "gist": "A compensating control provides alternative equivalent risk reduction when technical or business constraints block the primary required control.",
+      "mindset": "When legacy constraints prevent ideal controls, engineer documented compensating controls that satisfy the underlying security objective.",
+      "explanation": "Because hardware constraints prevent native TLS on the controller, isolating it with encrypted jump-host access, strict ACLs, and monitoring satisfies the confidentiality/access objective as a compensating control.",
+      "option_rationales": [
+        "Correct: A compensating control fulfills the security intent via alternative mechanisms when the primary control is infeasible.",
+        "Incorrect: Deterrent controls discourage attackers psychologically rather than offsetting a missing primary safeguard.",
+        "Incorrect: Recovery controls restore normal operations after an incident occurs.",
+        "Incorrect: Directive controls specify behavioral rules via policy rather than technical substitution."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 1.4; NIST SP 800-82",
+      "tags": [
+        "compensating-controls",
+        "legacy-systems",
+        "ot"
+      ]
+    },
+    {
+      "id": "sscp-d1-007",
+      "domain_id": 1,
+      "objective_ref": "1.7",
+      "difficulty": 5,
+      "scenario_type": "review",
+      "stem": "After deploying a one-size-fits-all annual compliance slide deck, an organization sees no drop in phishing click rates among finance staff or configuration errors among cloud admins. What adjustment BEST improves its Domain 1 awareness and training program?",
+      "options": [
+        "Double the length of the generic annual slide deck and require faster completion",
+        "Eliminate user training and rely exclusively on spam filters",
+        "Publicly shame employees who click phishing links on the company intranet",
+        "Implement ongoing simulated phishing with just-in-time coaching for all staff alongside role-specific hands-on security training and tabletop drills"
+      ],
+      "correct": 3,
+      "hint": "Distinguish general behavioral reinforcement from targeted, role-based skill training.",
+      "gist": "Effective programs combine recurring awareness (such as phishing simulations with constructive feedback) and role-specific operational training.",
+      "mindset": "Tailor human-layer security to job roles and measure real behavioral change rather than slide completion.",
+      "explanation": "Finance staff need realistic phishing simulation and constructive coaching, while cloud administrators need technical role-based hardening training and tabletop practice to cut operational errors.",
+      "option_rationales": [
+        "Incorrect: Longer generic slide decks cause fatigue without improving operational skills or phishing resilience.",
+        "Incorrect: Technical spam filters cannot catch every tailored lure and do not address admin misconfiguration skills.",
+        "Incorrect: Public shaming damages security culture and discourages employees from reporting real incidents.",
+        "Correct: Continuous phishing simulations with supportive coaching plus role-specific hands-on training directly target both failure modes."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 1.7",
+      "tags": [
+        "security-awareness",
+        "training",
+        "phishing-simulation"
+      ]
+    },
+    {
+      "id": "sscp-d2-001",
+      "domain_id": 2,
+      "objective_ref": "2.1",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "A web portal prompts users for a password and then asks for the answer to a secret childhood question before granting access. Why does this NOT qualify as multi-factor authentication (MFA)?",
+      "options": [
+        "Passwords are never permitted inside MFA workflows",
+        "Both prompts rely on the same authentication factor category (something you know)",
+        "MFA requires at least three separate authentication factors",
+        "Web browsers cannot support possession-based factors"
+      ],
+      "correct": 1,
+      "hint": "Review the three distinct authentication factor categories: knowledge, possession, and inherence.",
+      "gist": "True MFA combines at least two DIFFERENT factor categories (knowledge, possession, or inherence), not two items from the same category.",
+      "mindset": "Verify factor diversity — repeating two knowledge factors is merely multi-step single-factor authentication.",
+      "explanation": "A password and a security question are both Type 1 knowledge factors; true MFA pairs knowledge with a distinct possession factor (e.g., hardware key/authenticator app) or inherence factor (biometric).",
+      "option_rationales": [
+        "Incorrect: Passwords commonly serve as one of two factors alongside a token or biometric.",
+        "Correct: Both a password and a security question belong to the knowledge factor category, so only one factor type is verified.",
+        "Incorrect: MFA requires two or more distinct factor categories, not necessarily three.",
+        "Incorrect: Modern browsers widely support possession factors such as FIDO2 hardware keys and TOTP tokens."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 2.1; NIST SP 800-63",
+      "tags": [
+        "mfa",
+        "authentication",
+        "identity"
+      ]
+    },
+    {
+      "id": "sscp-d2-002",
+      "domain_id": 2,
+      "objective_ref": "2.4",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "A multinational insurer wants access to claims files dynamically restricted so adjusters can open claims ONLY from managed corporate laptops during regional business hours within their assigned country. Which access control model BEST supports these dynamic conditions?",
+      "options": [
+        "Discretionary Access Control (DAC)",
+        "Unauthenticated shared file permissions",
+        "Static Mandatory Access Control (MAC)",
+        "Attribute-Based Access Control (ABAC)"
+      ],
+      "correct": 3,
+      "hint": "Which model evaluates subject, object, and environmental attributes (device, time, location) at decision time?",
+      "gist": "ABAC enforces fine-grained, context-aware policies by combining user, resource, action, and environmental attributes dynamically.",
+      "mindset": "Match access control models precisely: DAC (owner-controlled), MAC (labels/clearances), RBAC (job roles), ABAC (dynamic multi-attribute policies).",
+      "explanation": "Evaluating device compliance, local time, and geographic country alongside user role requires dynamic environmental attributes, which is the defining capability of ABAC.",
+      "option_rationales": [
+        "Incorrect: DAC relies on resource owners setting static user ACLs without dynamic environmental rules.",
+        "Incorrect: Shared unauthenticated access provides zero access control.",
+        "Incorrect: Classic MAC uses fixed sensitivity labels and clearances rather than dynamic time/device context.",
+        "Correct: ABAC evaluates multiple dynamic attributes (device posture, time, geolocation, role) to enforce contextual access."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 2.4",
+      "tags": [
+        "abac",
+        "access-control-models",
+        "authorization"
+      ]
+    },
+    {
+      "id": "sscp-d2-003",
+      "domain_id": 2,
+      "objective_ref": "2.1",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "A network operations team must centralize administrative CLI access across 80 core routers and switches with encrypted payloads and per-command authorization logging so junior operators can run diagnostics without changing routing tables. Which AAA protocol is the BEST choice?",
+      "options": [
+        "RADIUS over UDP",
+        "TACACS+ over TCP",
+        "Unencrypted LDAP",
+        "SNMPv1 community strings"
+      ],
+      "correct": 1,
+      "hint": "Compare RADIUS and TACACS+ on transport encryption scope and command-level authorization separation.",
+      "gist": "TACACS+ runs over TCP, encrypts the entire packet body, and separates authentication, authorization, and accounting for granular network-device CLI control.",
+      "mindset": "Choose TACACS+ for privileged network infrastructure administration and RADIUS for dial-in/Wi-Fi/VPN network access.",
+      "explanation": "TACACS+ separates authentication from authorization so administrators can restrict exact CLI commands per role while encrypting the full session payload over reliable TCP.",
+      "option_rationales": [
+        "Incorrect: Standard RADIUS uses UDP, encrypts only the password field, and bundles authentication/authorization without granular per-command CLI control.",
+        "Correct: TACACS+ uses TCP, encrypts the full payload, and provides independent per-command authorization and accounting for network devices.",
+        "Incorrect: Unencrypted LDAP exposes credentials and does not provide router CLI command authorization.",
+        "Incorrect: SNMPv1 uses plaintext community strings and is insecure for administrative access."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 2.1, 6.3",
+      "tags": [
+        "tacacs-plus",
+        "radius",
+        "aaa"
+      ]
+    },
+    {
+      "id": "sscp-d2-004",
+      "domain_id": 2,
+      "objective_ref": "2.1",
+      "difficulty": 3,
+      "scenario_type": "concept",
+      "stem": "A mobile weather app asks a user to let it read their corporate calendar via a third-party API without ever receiving the user's password. The app also needs to authenticate the user's identity cleanly using JSON tokens. Which protocol pair provides delegated authorization AND modern JSON-based authentication?",
+      "options": [
+        "OAuth 2.0 for delegated authorization paired with OpenID Connect (OIDC) for authentication",
+        "Raw OAuth 2.0 alone without an identity layer",
+        "PAP and CHAP",
+        "Telnet and FTP"
+      ],
+      "correct": 0,
+      "hint": "Remember what OAuth 2.0 does on its own versus what layer adds standardized identity verification.",
+      "gist": "OAuth 2.0 provides scoped delegated authorization, while OpenID Connect (OIDC) builds standardized JSON/JWT authentication on top of OAuth 2.0.",
+      "mindset": "Never conflate OAuth 2.0 (authorization) with authentication — add OIDC (or use SAML for XML enterprise SSO) when identity verification is required.",
+      "explanation": "OAuth 2.0 issues scoped access tokens so the app reads calendar data without seeing passwords, while OIDC adds standardized ID tokens to authenticate the user securely.",
+      "option_rationales": [
+        "Correct: OAuth 2.0 handles delegated API authorization and OIDC adds lightweight JSON-based user authentication.",
+        "Incorrect: Pure OAuth 2.0 is an authorization framework and does not standardize user authentication.",
+        "Incorrect: PAP and CHAP are legacy link-layer dial-up authentication protocols.",
+        "Incorrect: Telnet and FTP are legacy cleartext protocols unrelated to modern API federation."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 2.1",
+      "tags": [
+        "oauth2",
+        "oidc",
+        "federated-identity"
+      ]
+    },
+    {
+      "id": "sscp-d2-005",
+      "domain_id": 2,
+      "objective_ref": "2.3",
+      "difficulty": 4,
+      "scenario_type": "troubleshoot",
+      "stem": "During an annual IAM audit, practitioners discover that several employees who transferred from HR to Marketing still retain write access to confidential payroll folders alongside their new marketing privileges. What operational failure caused this, and which IAM lifecycle practice prevents it?",
+      "options": [
+        "Clock skew; deploy redundant NTP servers",
+        "Session hijacking; shorten TLS certificate lifetimes",
+        "Privilege creep; enforce automated role-change de-provisioning and scheduled periodic entitlement reviews",
+        "MAC label conflict; disable RBAC inheritance"
+      ],
+      "correct": 2,
+      "hint": "Permissions accumulate over time when internal transfers add access without revoking prior roles.",
+      "gist": "Privilege creep results from accumulating outdated entitlements during role changes and is controlled through automated role-transfer de-provisioning and periodic access recertification.",
+      "mindset": "Enforce least privilege continuously across the full joiner-mover-leaver identity lifecycle.",
+      "explanation": "Adding marketing entitlements without revoking former HR rights creates privilege creep; coupling HR mover events with automatic permission revocation and periodic manager access reviews maintains least privilege.",
+      "option_rationales": [
+        "Incorrect: Clock skew impacts Kerberos tickets, not stale role assignments.",
+        "Incorrect: Session hijacking involves stolen tokens, not retained directory permissions.",
+        "Correct: Accumulating legacy rights across transfers is privilege creep, mitigated by mover de-provisioning and periodic entitlement reviews.",
+        "Incorrect: Disabling RBAC without lifecycle review processes worsens entitlement management."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 2.3",
+      "tags": [
+        "privilege-creep",
+        "iam-lifecycle",
+        "access-reviews"
+      ]
+    },
+    {
+      "id": "sscp-d2-006",
+      "domain_id": 2,
+      "objective_ref": "2.1",
+      "difficulty": 5,
+      "scenario_type": "troubleshoot",
+      "stem": "After a brief virtualization host outage, users in one branch office suddenly receive authentication failures when accessing Active Directory Kerberos-protected resources even though their passwords are correct and network connectivity is restored. What is the MOST likely operational cause?",
+      "options": [
+        "Missing HTML output encoding on the branch intranet portal",
+        "System clock drift exceeding Kerberos's default five-minute time-skew tolerance due to broken NTP synchronization",
+        "Lack of DNSSEC records on public external websites",
+        "The branch users forgot their hardware smart-card PINs simultaneously"
+      ],
+      "correct": 1,
+      "hint": "Kerberos embeds encrypted timestamps inside tickets to stop replay attacks.",
+      "gist": "Kerberos relies strictly on synchronized timestamps across clients, servers, and the KDC; clock skew exceeding tolerance breaks ticket validation.",
+      "mindset": "Troubleshoot authentication protocols by checking their foundational technical dependencies first — for Kerberos, verify NTP time sync.",
+      "explanation": "Kerberos uses ticket timestamps to defend against replay attacks and rejects requests when host clocks drift more than five minutes from the Key Distribution Center; restoring authenticated NTP resolves the outage.",
+      "option_rationales": [
+        "Incorrect: HTML output encoding affects web browsers, not Kerberos domain ticket exchanges.",
+        "Correct: Kerberos strictly enforces time-skew thresholds (typically 5 minutes) to prevent replay attacks, so post-outage clock drift breaks authentication.",
+        "Incorrect: External public DNSSEC does not govern internal Active Directory Kerberos tickets.",
+        "Incorrect: Simultaneous PIN amnesia across an entire branch following a host outage is implausible compared to clock drift."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 2.1, 2.2",
+      "tags": [
+        "kerberos",
+        "ntp",
+        "troubleshooting"
+      ]
+    },
+    {
+      "id": "sscp-d3-001",
+      "domain_id": 3,
+      "objective_ref": "3.1",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "An organization purchases a comprehensive cyber liability policy to shift part of the financial loss from a potential major data breach to an insurer while still maintaining technical defenses. Which risk treatment option does buying insurance represent?",
+      "options": [
+        "Risk avoidance",
+        "Risk ignorance",
+        "Risk elimination",
+        "Risk transference (sharing)"
+      ],
+      "correct": 3,
+      "hint": "Insurance shifts financial impact to a third party without removing operational accountability.",
+      "gist": "Purchasing cyber insurance is risk transference (risk sharing), shifting financial exposure while the organization retains compliance and reputational responsibility.",
+      "mindset": "Know the four standard risk treatment actions: mitigate, transfer, avoid, and accept.",
+      "explanation": "Risk transference shares or shifts financial consequences of an adverse event to another party such as an insurance carrier or contracted third party.",
+      "option_rationales": [
+        "Incorrect: Risk avoidance stops the risky business activity altogether.",
+        "Incorrect: Ignoring risk is not a valid risk management treatment.",
+        "Incorrect: Residual risk can never be completely eliminated while operating systems.",
+        "Correct: Cyber insurance transfers part of the financial risk impact to an insurer."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 3.1",
+      "tags": [
+        "risk-treatment",
+        "risk-transference",
+        "risk-management"
+      ]
+    },
+    {
+      "id": "sscp-d3-002",
+      "domain_id": 3,
+      "objective_ref": "3.3",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "A weekly automated vulnerability scan detects two severe missing patches: Vulnerability A sits on an internet-facing e-commerce checkout server with active public exploitation observed, while Vulnerability B sits on an isolated lab test host behind strict ACLs with no known active exploits. Which should the operations team remediate FIRST?",
+      "options": [
+        "Vulnerability B because lab servers are quicker to reboot",
+        "Defer both until the next annual penetration test",
+        "Vulnerability A because internet exposure, business criticality, and active exploitation create far higher immediate risk",
+        "Disable vulnerability scanning so alert counts drop"
+      ],
+      "correct": 2,
+      "hint": "Prioritize vulnerabilities using business context, exposure, and active threat activity — not convenience alone.",
+      "gist": "Effective vulnerability triage weighs asset criticality, network exposure, and real-world exploitability alongside base severity scores.",
+      "mindset": "Apply contextual risk prioritization rather than blindly patching easiest targets first.",
+      "explanation": "An internet-facing revenue-critical server facing active exploitation presents urgent operational risk compared to an isolated lab machine, making Vulnerability A the clear top remediation priority.",
+      "option_rationales": [
+        "Incorrect: Patching convenience should never outrank urgent exposure on a critical production host.",
+        "Incorrect: Waiting a year leaves an actively exploited public server wide open.",
+        "Correct: Combining external exposure, mission criticality, and active exploitation correctly prioritizes Vulnerability A first.",
+        "Incorrect: Turning off scanning hides risk without reducing exposure."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 3.1, 3.3",
+      "tags": [
+        "vulnerability-management",
+        "prioritization",
+        "cvss"
+      ]
+    },
+    {
+      "id": "sscp-d3-003",
+      "domain_id": 3,
+      "objective_ref": "3.3",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "Systems administrators apply vendor patches addressing twelve high-risk findings from last week's vulnerability assessment and mark all tickets closed. What essential vulnerability management lifecycle step was missed?",
+      "options": [
+        "Performing a follow-up validation scan to verify the patches took effect and actually remediated the flaws",
+        "Publishing the vulnerability report on social media",
+        "Deleting the original scan logs to save storage",
+        "Disabling host firewalls during patching and leaving them off"
+      ],
+      "correct": 0,
+      "hint": "How do practitioners prove a patch actually closed a finding instead of failing silently or requiring a service restart?",
+      "gist": "Remediation validation through follow-up scanning or testing confirms that applied fixes actually resolved the reported vulnerabilities.",
+      "mindset": "Trust but verify: never close a security finding solely on the claim that a patch command ran.",
+      "explanation": "Patches frequently require reboots, config updates, or registry toggles to fully neutralize a flaw; running a verification scan confirms remediation before formally closing findings.",
+      "option_rationales": [
+        "Correct: Validation re-scanning verifies that remediation succeeded before closing vulnerability findings.",
+        "Incorrect: Publicly disclosing internal patch status exposes organizational posture unnecessarily.",
+        "Incorrect: Retaining scan history is required for trend metrics and audit trails.",
+        "Incorrect: Leaving host firewalls disabled weakens endpoint defense."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 3.3",
+      "tags": [
+        "remediation-validation",
+        "vulnerability-lifecycle",
+        "assessments"
+      ]
+    },
+    {
+      "id": "sscp-d3-004",
+      "domain_id": 3,
+      "objective_ref": "3.4",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "A SOC team struggles to correlate authentication anomalies across firewalls, domain controllers, and cloud workloads because logs remain scattered locally on individual hosts where attackers can also tamper with them. What operational architecture BEST resolves both problems?",
+      "options": [
+        "Forward normalized logs over encrypted channels in real time to a centralized, access-controlled SIEM with synchronized NTP time",
+        "Turn off logging on domain controllers to reduce disk I/O",
+        "Ask engineers to SSH into every server each Friday to inspect local text files manually",
+        "Store all logs inside a world-writable file share on the local network"
+      ],
+      "correct": 0,
+      "hint": "Combine centralized real-time log aggregation, accurate timestamps, and tamper protection.",
+      "gist": "Centralizing NTP-synchronized logs into a secured SIEM enables cross-source correlation while preventing attackers from erasing local evidence.",
+      "mindset": "Design monitoring pipelines for centralized correlation, integrity, and reliable chronological timelines.",
+      "explanation": "Streaming logs over encrypted transport into a hardened SIEM with synchronized NTP clocks preserves evidence if an endpoint is compromised and lets analysts correlate multi-host attacks rapidly.",
+      "option_rationales": [
+        "Correct: Encrypted real-time forwarding to a hardened, NTP-synced SIEM solves both correlation and anti-tampering.",
+        "Incorrect: Disabling domain controller logs creates massive visibility blind spots.",
+        "Incorrect: Manual weekly SSH checks are too slow to detect active intrusions and allow local tampering.",
+        "Incorrect: World-writable shares violate log integrity and confidentiality."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 3.4",
+      "tags": [
+        "siem",
+        "logging",
+        "continuous-monitoring"
+      ]
+    },
+    {
+      "id": "sscp-d3-005",
+      "domain_id": 3,
+      "objective_ref": "3.1",
+      "difficulty": 4,
+      "scenario_type": "concept",
+      "stem": "Threat analysts want to move beyond brittle static malware hashes and map SOC detection coverage against adversary behaviors across high-level lifecycle stages such as Initial Access, Persistence, and Lateral Movement. Which framework BEST supports this structured behavioral mapping?",
+      "options": [
+        "Payment Card Industry Data Security Standard (PCI DSS)",
+        "OSI network reference model",
+        "MITRE ATT&CK framework",
+        "Simple Mail Transfer Protocol (SMTP)"
+      ],
+      "correct": 2,
+      "hint": "Which knowledge base organizes real-world adversary tactics and techniques to evaluate detection coverage?",
+      "gist": "MITRE ATT&CK structures adversary behaviors into high-level tactics and techniques so defenders can map telemetry coverage and hunt threats behaviorally.",
+      "mindset": "Use threat intelligence and behavioral frameworks to spot attacker tradecraft even when file hashes change.",
+      "explanation": "MITRE ATT&CK provides a common behavioral taxonomy of adversary tactics (such as initial access, persistence, and lateral movement) that helps SOC teams measure detection gaps beyond static IOCs.",
+      "option_rationales": [
+        "Incorrect: PCI DSS specifies payment-card compliance controls rather than adversary behavior matrices.",
+        "Incorrect: The OSI model describes network communication layers, not adversary tactics.",
+        "Correct: MITRE ATT&CK organizes adversary tactics and behaviors for structured threat hunting and detection-gap mapping.",
+        "Incorrect: SMTP is an email transfer protocol."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 3.1, 3.4",
+      "tags": [
+        "mitre-attack",
+        "threat-intelligence",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "sscp-d3-006",
+      "domain_id": 3,
+      "objective_ref": "3.2",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "A multinational company operates a centralized SOC in North America and plans to enable full packet payload capture on employee workstations in a European Union subsidiary to investigate suspected data leakage. What MUST the practitioner verify BEFORE activating deep content inspection?",
+      "options": [
+        "Activate full payload inspection covertly right away so suspects are not tipped off",
+        "Verify jurisdictional privacy laws, employee monitoring notice/consent policies, and obtain formal legal and HR authorization",
+        "Route the EU traffic through an unencrypted consumer VPN to bypass local regulations",
+        "Ask an entry-level help desk technician to approve the surveillance request verbally"
+      ],
+      "correct": 1,
+      "hint": "Security monitoring operates inside strict legal, jurisdictional, and privacy boundaries.",
+      "gist": "Cross-border and employee content monitoring requires prior legal/HR authorization, privacy compliance checks, and clear acceptable-use notice.",
+      "mindset": "Never violate jurisdictional privacy laws in the name of security monitoring — follow Ethics Canon 2 and Domain 3.2 governance.",
+      "explanation": "EU employee privacy laws tightly regulate workplace surveillance and cross-border personal data transfers; practitioners must secure legal/HR sign-off and ensure compliant notice and scope minimization first.",
+      "option_rationales": [
+        "Incorrect: Covert unauthorized surveillance can break strict EU privacy and labor laws, exposing the firm and practitioner legally.",
+        "Correct: Verifying jurisdictional privacy mandates, employee notices, and obtaining legal/HR authorization ensures lawful monitoring.",
+        "Incorrect: Evading regional legal controls violates Ethics Canon 2 and worsens confidentiality risk.",
+        "Incorrect: Help desk staff have no legal authority to approve cross-border employee monitoring."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 3.2, 3.4; ISC2 Code of Ethics Canon 2",
+      "tags": [
+        "privacy",
+        "jurisdiction",
+        "legal-compliance"
+      ]
+    },
+    {
+      "id": "sscp-d4-001",
+      "domain_id": 4,
+      "objective_ref": "4.1",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "According to the NIST SP 800-61 incident response lifecycle, what is the PRIMARY objective of the Containment phase immediately after confirming an active workstation infection?",
+      "options": [
+        "Rewrite the corporate security awareness training curriculum",
+        "Wait for the attacker to disconnect voluntarily",
+        "Permanently delete all incident tickets and system logs",
+        "Limit the scope and prevent the threat from spreading laterally to other hosts while preserving needed evidence"
+      ],
+      "correct": 3,
+      "hint": "Stop the bleeding before attempting deep cleanup or full restoration.",
+      "gist": "Containment isolates affected assets to stop lateral spread and damage while preserving forensic evidence for investigation and eradication.",
+      "mindset": "Follow the structured IR sequence: Preparation -> Detection/Analysis -> Containment -> Eradication -> Recovery -> Lessons Learned.",
+      "explanation": "Containment stops active compromise propagation (e.g., via EDR network isolation or VLAN quarantine) so responders can safely analyze root cause, eradicate persistence, and recover cleanly.",
+      "option_rationales": [
+        "Incorrect: Training updates belong in Post-Incident Lessons Learned and Preparation, not active containment.",
+        "Incorrect: Passive waiting allows attackers to escalate privileges and exfiltrate data.",
+        "Incorrect: Deleting logs destroys forensic evidence and violates retention obligations.",
+        "Correct: Containment prevents lateral spread and limits damage while keeping evidence intact for analysis and eradication."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 4.1; NIST SP 800-61",
+      "tags": [
+        "incident-response",
+        "containment",
+        "nist-800-61"
+      ]
+    },
+    {
+      "id": "sscp-d4-002",
+      "domain_id": 4,
+      "objective_ref": "4.2",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "As a first responder arriving at a live server suspected of running in-memory malware involved in a potential criminal fraud case, which action BEST preserves forensic evidence integrity?",
+      "options": [
+        "Immediately pull the power cord to stop the server cold",
+        "Run standard antivirus cleanup directly on the live disk before taking any image",
+        "Isolate the host from the network, capture volatile memory (RAM) and active network state first, and log every handling step in a chain-of-custody record",
+        "Reboot into safe mode and browse user directories interactively"
+      ],
+      "correct": 2,
+      "hint": "Apply the Order of Volatility — what disappears permanently if power is lost?",
+      "gist": "Forensic preservation follows the Order of Volatility (capture RAM and live state before disk) while documenting an unbroken chain of custody.",
+      "mindset": "In potential legal investigations, never destroy volatile memory or modify original evidence before acquisition.",
+      "explanation": "Pulling power erases volatile RAM where fileless malware and encryption keys reside; network isolation followed by volatile memory capture, hashed bit-stream disk imaging, and chain-of-custody logging preserves admissibility.",
+      "option_rationales": [
+        "Incorrect: Pulling power wipes volatile RAM and live network connections permanently.",
+        "Incorrect: Running cleanup alters the original disk state and can erase forensic artifacts.",
+        "Correct: Network isolation, capturing volatile memory first, and maintaining chain of custody uphold forensic best practices.",
+        "Incorrect: Rebooting destroys volatile evidence and modifies system timestamps."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 4.2",
+      "tags": [
+        "forensics",
+        "order-of-volatility",
+        "chain-of-custody"
+      ]
+    },
+    {
+      "id": "sscp-d4-003",
+      "domain_id": 4,
+      "objective_ref": "4.3",
+      "difficulty": 3,
+      "scenario_type": "concept",
+      "stem": "A Business Impact Analysis (BIA) states an order-processing database can tolerate losing at most 15 minutes of recent transactions during an outage and must be restored to full operation within 4 hours. Which pair of metrics accurately labels these two targets?",
+      "options": [
+        "RPO = 15 minutes; RTO = 4 hours",
+        "RTO = 15 minutes; RPO = 4 hours",
+        "MTD = 15 minutes; MTBF = 4 hours",
+        "SLA = 15 minutes; ALE = 4 hours"
+      ],
+      "correct": 0,
+      "hint": "RPO measures acceptable data loss; RTO measures acceptable downtime to restore IT service.",
+      "gist": "Recovery Point Objective (RPO) sets maximum tolerable data loss (15 minutes), while Recovery Time Objective (RTO) sets maximum IT restoration duration (4 hours).",
+      "mindset": "Keep RPO (Point in time -> data loss) cleanly separated from RTO (Time to restore -> downtime).",
+      "explanation": "Losing at most 15 minutes of transactions defines the RPO (requiring frequent replication/backups), whereas restoring the service within 4 hours defines the RTO.",
+      "option_rationales": [
+        "Correct: 15 minutes of maximum data loss is the RPO, and 4 hours to restore service is the RTO.",
+        "Incorrect: This swaps RTO and RPO.",
+        "Incorrect: MTD is total tolerable business downtime and MTBF is hardware reliability, neither matching the 15-minute data loss target.",
+        "Incorrect: ALE is an annual financial loss metric, not a recovery time target."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 4.3",
+      "tags": [
+        "rpo",
+        "rto",
+        "bcp-drp"
+      ]
+    },
+    {
+      "id": "sscp-d4-004",
+      "domain_id": 4,
+      "objective_ref": "4.3",
+      "difficulty": 4,
+      "scenario_type": "decision",
+      "stem": "An organization performs a full backup every Sunday night and needs faster Thursday morning disaster restoration requiring at most two backup sets, even if nightly backup jobs take slightly longer each evening. Which weekday backup schedule meets this requirement?",
+      "options": [
+        "Snapshot copies stored only on the same local RAID array",
+        "Incremental backups Monday through Saturday",
+        "No weekday backups at all",
+        "Differential backups Monday through Saturday"
+      ],
+      "correct": 3,
+      "hint": "Compare restoration chain length between incremental and differential backups.",
+      "gist": "Differential backups copy all changes since the last full backup, requiring only two sets (last full + latest differential) for faster restoration.",
+      "mindset": "Balance backup window speed (incremental wins) against restoration simplicity and speed (differential wins).",
+      "explanation": "With Sunday full plus nightly differential backups, restoring on Thursday morning needs only Sunday's full backup plus Wednesday night's differential backup — exactly two backup sets.",
+      "option_rationales": [
+        "Incorrect: Local snapshots on the same RAID array fail if the host or array suffers hardware loss or ransomware.",
+        "Incorrect: Incremental backups require restoring Sunday's full plus Monday, Tuesday, and Wednesday incrementals (four sets).",
+        "Incorrect: Skipping weekday backups causes days of unacceptable data loss.",
+        "Correct: Differential backups capture cumulative changes since Sunday's full backup, so restoration only requires the full plus the latest differential."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 4.3",
+      "tags": [
+        "backups",
+        "differential",
+        "disaster-recovery"
+      ]
+    },
+    {
+      "id": "sscp-d4-005",
+      "domain_id": 4,
+      "objective_ref": "4.1",
+      "difficulty": 4,
+      "scenario_type": "troubleshoot",
+      "stem": "After ransomware encrypts a file server, the IT team immediately restores the server from last night's clean backup and brings it back online — only for it to be re-encrypted four hours later. Which incident response failure MOST directly caused the reinfection?",
+      "options": [
+        "Using full backups instead of incremental backups",
+        "Skipping Eradication and root-cause remediation (leaving compromised credentials or the unpatched entry vector active) before Recovery",
+        "Failing to notify local media during containment",
+        "Running NTP time synchronization on the restored host"
+      ],
+      "correct": 1,
+      "hint": "Restoring data without removing the attacker's foothold or entry flaw leaves the door wide open.",
+      "gist": "Recovery must follow thorough Eradication of malware, persistence mechanisms, compromised accounts, and the initial vulnerability.",
+      "mindset": "Never rush straight from Containment to Recovery while the attacker's entry point remains open.",
+      "explanation": "Restoring a clean backup without closing the exploited vulnerability, rotating stolen credentials, and sweeping for persistence allows the adversary to re-enter and re-encrypt the server immediately.",
+      "option_rationales": [
+        "Incorrect: Backup type does not prevent reinfection after restoration.",
+        "Correct: Jumping to Recovery without completing Eradication and root-cause patching leaves the adversary's foothold active.",
+        "Incorrect: Media notification does not close technical attack paths.",
+        "Incorrect: NTP synchronization supports accurate logs and does not cause ransomware reinfection."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 4.1; NIST SP 800-61",
+      "tags": [
+        "eradication",
+        "recovery",
+        "ransomware"
+      ]
+    },
+    {
+      "id": "sscp-d4-006",
+      "domain_id": 4,
+      "objective_ref": "4.3",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "A regional hospital wants to validate its disaster recovery failover plan without interrupting live clinical patient-care systems. Which DR testing type validates real secondary-site technical readiness while keeping primary production completely undisturbed?",
+      "options": [
+        "Full-interruption failover test shutting down primary clinical systems immediately",
+        "Skipping DR tests entirely to avoid any risk",
+        "Checklist review only with zero technical execution",
+        "Parallel test running recovery workloads at the alternate site alongside active primary production and comparing results"
+      ],
+      "correct": 3,
+      "hint": "Identify the DR test tier that exercises live failover systems concurrently without halting primary operations.",
+      "gist": "A parallel DR test operates the alternate recovery environment concurrently with primary production, verifying technical readiness without risking live service interruption.",
+      "mindset": "Match DR test rigor (checklist -> tabletop -> simulation -> parallel -> full interruption) to business availability tolerance.",
+      "explanation": "Parallel testing processes workloads on the recovery site simultaneously with primary hospital systems, confirming real technical failover capability without endangering live patient care.",
+      "option_rationales": [
+        "Incorrect: Full-interruption testing cuts primary clinical operations and carries unacceptable patient-safety risk without prior validation.",
+        "Incorrect: Untested DR plans routinely fail during real emergencies.",
+        "Incorrect: Paper checklist reviews do not verify actual hardware, network, or backup restoration functionality.",
+        "Correct: Parallel testing runs and validates the alternate recovery site alongside live production without disrupting primary operations."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 4.3",
+      "tags": [
+        "dr-testing",
+        "parallel-test",
+        "bcp-drp"
+      ]
+    },
+    {
+      "id": "sscp-d5-001",
+      "domain_id": 5,
+      "objective_ref": "5.2",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "Alice wants to send Bob a confidential contract using asymmetric encryption so ONLY Bob can read it. Which key must Alice use to encrypt the message (or its symmetric session key)?",
+      "options": [
+        "Alice's private key",
+        "Bob's public key",
+        "Bob's private key",
+        "Alice's public key"
+      ],
+      "correct": 1,
+      "hint": "Only the recipient holds the matching private key needed to decrypt confidential data.",
+      "gist": "Asymmetric confidentiality uses the recipient's public key to encrypt so only the recipient's private key can decrypt.",
+      "mindset": "Encrypt with the recipient's public key for confidentiality; sign with the sender's private key for authenticity and non-repudiation.",
+      "explanation": "Encrypting with Bob's public key ensures that only Bob — who solely controls Bob's corresponding private key — can decrypt and read the contract.",
+      "option_rationales": [
+        "Incorrect: Encrypting with Alice's private key creates a digital signature verifiable by anyone with Alice's public key, offering no confidentiality.",
+        "Correct: Encrypting with Bob's public key guarantees only Bob's private key can decrypt the message.",
+        "Incorrect: Alice does not and must never possess Bob's private key.",
+        "Incorrect: Encrypting with Alice's public key would mean only Alice could decrypt it, not Bob."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 5.2",
+      "tags": [
+        "asymmetric-encryption",
+        "pki",
+        "confidentiality"
+      ]
+    },
+    {
+      "id": "sscp-d5-002",
+      "domain_id": 5,
+      "objective_ref": "5.2",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "When storing user passwords in an authentication database, why should practitioners combine a unique random salt per user with a slow password-hashing function (such as Argon2id or PBKDF2) rather than storing plain SHA-256 hashes?",
+      "options": [
+        "Unique salts defeat precomputed rainbow tables and identical-password detection while slow KDFs dramatically slow brute-force cracking",
+        "Salts allow administrators to decrypt passwords cleanly when users forget them",
+        "Plain SHA-256 cannot hash strings shorter than 256 characters",
+        "Salted hashes automatically encrypt network traffic without TLS"
+      ],
+      "correct": 0,
+      "hint": "Think about what happens if two users pick the same password and an attacker steals the database.",
+      "gist": "Per-user random salts prevent rainbow-table attacks and duplicate hash matches, while slow key-derivation functions raise offline brute-force cost.",
+      "mindset": "Use purpose-built salted password hashing (Argon2id/bcrypt/PBKDF2) — fast general hashes like raw SHA-256 are too quick for offline cracking.",
+      "explanation": "Adding a unique random salt makes identical passwords produce completely different digests, neutralizing precomputed tables, while computationally expensive KDFs slow offline guessing dramatically.",
+      "option_rationales": [
+        "Correct: Unique salts block rainbow tables and identical-hash disclosure, and slow KDFs resist offline brute-force attacks.",
+        "Incorrect: Password hashing is strictly one-way and cannot be decrypted.",
+        "Incorrect: SHA-256 hashes inputs of any length into fixed 256-bit outputs.",
+        "Incorrect: Password storage hashing does not protect credentials in transit — TLS does."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 5.2; NIST SP 800-63",
+      "tags": [
+        "salting",
+        "password-hashing",
+        "cryptography"
+      ]
+    },
+    {
+      "id": "sscp-d5-003",
+      "domain_id": 5,
+      "objective_ref": "5.3",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "A network practitioner configures a site-to-site IPsec VPN between headquarters and a branch office and MUST guarantee both payload confidentiality and packet integrity across the public internet. Which IPsec protocol and mode should be configured?",
+      "options": [
+        "Authentication Header (AH) in transport mode",
+        "Plain GRE tunneling without IPsec",
+        "Encapsulating Security Payload (ESP) in tunnel mode",
+        "SMTP over port 25"
+      ],
+      "correct": 2,
+      "hint": "Recall which IPsec protocol provides encryption and which mode protects gateway-to-gateway traffic.",
+      "gist": "IPsec ESP provides payload confidentiality plus integrity/authentication, and tunnel mode encapsulates entire original IP packets between site-to-site VPN gateways.",
+      "mindset": "Remember: IPsec AH = integrity/auth ONLY (no encryption); IPsec ESP = confidentiality + integrity; Tunnel mode = gateway-to-gateway VPNs.",
+      "explanation": "Site-to-site VPNs require tunnel mode to encapsulate entire internal packets between gateways, and ESP is required because AH does not encrypt data payloads.",
+      "option_rationales": [
+        "Incorrect: AH provides integrity and authentication only — it does NOT encrypt payloads for confidentiality.",
+        "Incorrect: Plain GRE encapsulates traffic without providing encryption or cryptographic integrity.",
+        "Correct: ESP delivers both confidentiality and integrity, and tunnel mode secures gateway-to-gateway site VPN traffic.",
+        "Incorrect: SMTP is an email transport protocol, not a site-to-site VPN mechanism."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 5.3, 6.3",
+      "tags": [
+        "ipsec",
+        "esp",
+        "vpn"
+      ]
+    },
+    {
+      "id": "sscp-d5-004",
+      "domain_id": 5,
+      "objective_ref": "5.4",
+      "difficulty": 4,
+      "scenario_type": "decision",
+      "stem": "A web browser needs rapid, real-time verification that a server's TLS X.509 certificate has not been revoked without downloading a multi-megabyte revocation list or leaking client browsing history to the Certificate Authority. Which PKI mechanism BEST fulfills both goals?",
+      "options": [
+        "Manual monthly download of full CRL files by every end user",
+        "OCSP Stapling",
+        "Disabling certificate revocation checks in the browser",
+        "Using self-signed certificates with no expiration date"
+      ],
+      "correct": 1,
+      "hint": "Which mechanism lets the web server attach a fresh, CA-signed revocation proof directly during the TLS handshake?",
+      "gist": "OCSP stapling allows the server to attach a time-stamped CA-signed OCSP response during the TLS handshake, giving real-time revocation assurance with speed and client privacy.",
+      "mindset": "Understand the operational trade-offs across CRL (bulky, delayed), standard OCSP (real-time, privacy/latency cost), and OCSP stapling (fast, private).",
+      "explanation": "With OCSP stapling, the web server periodically fetches a CA-signed revocation status and presents it inside the TLS handshake, avoiding bulky CRL downloads and preventing the CA from seeing individual client visits.",
+      "option_rationales": [
+        "Incorrect: Downloading full CRLs manually is slow, stale, and operationally impractical.",
+        "Correct: OCSP stapling delivers fresh CA-signed revocation verification inside the TLS handshake without extra CA round-trips or client privacy leaks.",
+        "Incorrect: Disabling revocation checks lets attackers abuse stolen private keys until certificate expiry.",
+        "Incorrect: Non-expiring self-signed certificates break PKI trust and lifecycle hygiene."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 5.4",
+      "tags": [
+        "pki",
+        "ocsp-stapling",
+        "revocation"
+      ]
+    },
+    {
+      "id": "sscp-d5-005",
+      "domain_id": 5,
+      "objective_ref": "5.1",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "An organization archives regulated genomic datasets that must remain confidential for 25 years and faces the 'harvest now, decrypt later' risk posed by future fault-tolerant quantum computers. What cryptographic preparation strategy BEST addresses long-term confidentiality and algorithm transitions?",
+      "options": [
+        "Continue using legacy 1024-bit RSA indefinitely since no quantum computer breaks it today",
+        "Shorten symmetric AES keys to 64 bits to simplify key rotation",
+        "Replace encryption with Base64 encoding so quantum algorithms do not apply",
+        "Design for cryptographic agility, use strong symmetric encryption (AES-256) for long-lived archives, and adopt standardized post-quantum key encapsulation mechanisms as available"
+      ],
+      "correct": 3,
+      "hint": "Quantum computing threatens classical public-key exchange far more severely than 256-bit symmetric ciphers; agility prepares for transitions.",
+      "gist": "Preparing for quantum threats combines cryptographic agility, strong 256-bit symmetric encryption for long-lived data, and migration toward standardized post-quantum cryptography.",
+      "mindset": "Anticipate long-horizon data-sensitivity requirements through crypto-agility rather than waiting for legacy algorithms to break.",
+      "explanation": "Future quantum machines threaten classical RSA/ECC key exchanges recorded today; adopting crypto-agile architectures, AES-256 for durable data, and NIST-standardized post-quantum algorithms protects multi-decade confidentiality.",
+      "option_rationales": [
+        "Incorrect: 1024-bit RSA is already considered weak against classical computing and completely unsuitable for 25-year secrets.",
+        "Incorrect: Shortening symmetric keys weakens security against both classical and quantum search.",
+        "Incorrect: Base64 is reversible encoding offering zero confidentiality.",
+        "Correct: Crypto-agility, AES-256 symmetric strength, and standardized post-quantum key exchange directly address long-horizon quantum risk."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 5.1, 5.2",
+      "tags": [
+        "post-quantum",
+        "crypto-agility",
+        "long-term-confidentiality"
+      ]
+    },
+    {
+      "id": "sscp-d6-001",
+      "domain_id": 6,
+      "objective_ref": "6.1",
+      "difficulty": 1,
+      "scenario_type": "concept",
+      "stem": "A practitioner replaces cleartext Telnet (TCP port 23) and FTP (TCP port 21) for remote server administration and file transfers. Which encrypted protocol running on TCP port 22 securely replaces both via remote shell and SFTP?",
+      "options": [
+        "SNMPv2",
+        "TFTP",
+        "SSH (Secure Shell)",
+        "HTTP"
+      ],
+      "correct": 2,
+      "hint": "Which standard encrypted protocol uses TCP port 22 for both remote terminal administration and secure file transfer?",
+      "gist": "SSH (TCP port 22) encrypts remote command-line administration and supports SFTP/SCP file transfers, eliminating cleartext credential exposure.",
+      "mindset": "Eliminate cleartext administrative and file-transfer protocols everywhere in operational networks.",
+      "explanation": "SSH encrypts authentication and session traffic on TCP port 22 and natively provides SFTP for secure file transfers, replacing cleartext Telnet and FTP.",
+      "option_rationales": [
+        "Incorrect: SNMPv2 is for device monitoring and lacks strong encryption.",
+        "Incorrect: TFTP is an unauthenticated cleartext UDP file transfer protocol.",
+        "Correct: SSH on TCP port 22 securely replaces both Telnet (shell) and FTP (via SFTP) with strong encryption.",
+        "Incorrect: HTTP transmits web data in cleartext on port 80."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 6.1, 6.4",
+      "tags": [
+        "ssh",
+        "secure-protocols",
+        "ports"
+      ]
+    },
+    {
+      "id": "sscp-d6-002",
+      "domain_id": 6,
+      "objective_ref": "6.5",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "A security engineer deploys a network intrusion appliance connected to a core switch SPAN (port-mirror) interface. During an attack simulation, the appliance generates accurate alerts in the SIEM but fails to drop malicious packets. Why?",
+      "options": [
+        "A device attached to a passive SPAN mirror operates as an IDS (detect/alert only); actively blocking traffic requires inline IPS placement",
+        "SPAN ports automatically encrypt traffic so appliances cannot inspect it",
+        "Intrusion systems can only inspect wireless traffic",
+        "The SIEM blocked the appliance from disconnecting the attacker"
+      ],
+      "correct": 0,
+      "hint": "Compare passive out-of-band monitoring (SPAN/TAP) with inline network placement.",
+      "gist": "Passive SPAN-attached sensors act as IDS (detection and alerting only); active real-time blocking requires an inline IPS positioned directly in the traffic path.",
+      "mindset": "Verify physical and logical placement of network security devices to confirm they can actually enforce intended actions.",
+      "explanation": "Because a SPAN port delivers only a passive copy of switch frames, the sensor cannot drop the original packets flowing across the network; placing an IPS inline enables active dropping.",
+      "option_rationales": [
+        "Correct: Passive SPAN mirroring gives visibility for IDS alerting only; active packet dropping requires inline IPS placement.",
+        "Incorrect: SPAN mirroring copies traffic without adding encryption.",
+        "Incorrect: Network IDPS appliances routinely inspect wired Ethernet traffic.",
+        "Incorrect: A SIEM aggregates alerts and does not prevent inline dropping."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 6.4, 6.5",
+      "tags": [
+        "ids",
+        "ips",
+        "device-placement"
+      ]
+    },
+    {
+      "id": "sscp-d6-003",
+      "domain_id": 6,
+      "objective_ref": "6.3",
+      "difficulty": 2,
+      "scenario_type": "decision",
+      "stem": "Contractors frequently plug unmanaged personal laptops into conference room Ethernet wall jacks. Which Layer 2 port-based network access control standard prevents unauthorized devices from reaching corporate subnets until they authenticate via a RADIUS server?",
+      "options": [
+        "IEEE 802.1X",
+        "DNS round-robin",
+        "ICMP Echo",
+        "BGP route reflection"
+      ],
+      "correct": 0,
+      "hint": "Which standard pairs a supplicant, an authenticator switch port, and a backend RADIUS server?",
+      "gist": "IEEE 802.1X enforces port-based authentication on wired switches and wireless APs, blocking network access until device or user credentials succeed.",
+      "mindset": "Control physical and wireless network admission directly at the access edge with 802.1X and NAC.",
+      "explanation": "IEEE 802.1X keeps switch ports in an unauthorized state (allowing only EAP authentication frames) until the supplicant authenticates against the backend RADIUS server, stopping rogue jack connections.",
+      "option_rationales": [
+        "Correct: IEEE 802.1X enforces port-based authentication via switch authenticators and RADIUS before granting LAN access.",
+        "Incorrect: DNS round-robin distributes IP lookup responses and offers no access control.",
+        "Incorrect: ICMP Echo is used for reachability diagnostics (ping).",
+        "Incorrect: BGP route reflection optimizes internet routing, not local switch port admission."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 6.3",
+      "tags": [
+        "802.1x",
+        "nac",
+        "network-access"
+      ]
+    },
+    {
+      "id": "sscp-d6-004",
+      "domain_id": 6,
+      "objective_ref": "6.2",
+      "difficulty": 3,
+      "scenario_type": "concept",
+      "stem": "An attacker injects forged IP resolution records into a recursive name server's cache so customers typing a bank's domain are redirected to a fraudulent site. Which protocol extension cryptographically signs DNS records to prevent this attack?",
+      "options": [
+        "DHCP Snooping",
+        "ARP (Address Resolution Protocol)",
+        "DNSSEC (Domain Name System Security Extensions)",
+        "NAT (Network Address Translation)"
+      ],
+      "correct": 2,
+      "hint": "Distinguish cryptographic validation of DNS record authenticity from transport privacy or Layer 2 switching controls.",
+      "gist": "DNSSEC adds cryptographic signatures to DNS records so resolvers verify origin authenticity and data integrity, thwarting DNS cache poisoning.",
+      "mindset": "Match each network attack cleanly to its targeted protocol countermeasure.",
+      "explanation": "DNS cache poisoning exploits unauthenticated DNS replies; DNSSEC validates digital signatures up a chain of trust so resolvers reject forged DNS answers.",
+      "option_rationales": [
+        "Incorrect: DHCP Snooping protects against rogue local DHCP servers, not DNS cache poisoning.",
+        "Incorrect: ARP maps Layer 3 IPs to Layer 2 MAC addresses and lacks built-in authentication.",
+        "Correct: DNSSEC cryptographically authenticates DNS responses, directly defeating DNS cache poisoning.",
+        "Incorrect: NAT translates private and public IP addresses without validating DNS records."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 6.2",
+      "tags": [
+        "dnssec",
+        "dns-poisoning",
+        "network-attacks"
+      ]
+    },
+    {
+      "id": "sscp-d6-005",
+      "domain_id": 6,
+      "objective_ref": "6.6",
+      "difficulty": 4,
+      "scenario_type": "review",
+      "stem": "A branch office claims its corporate Wi-Fi is secure because it hides the SSID broadcast and filters client MAC addresses while still using legacy WPA2-Personal with a shared passphrase handed to visitors. What is the BEST remediation?",
+      "options": [
+        "Keep SSID hiding and add a second shared passphrase for managers",
+        "Migrate corporate Wi-Fi to WPA3-Enterprise using IEEE 802.1X/EAP-TLS certificates, and isolate visitors onto a separate segmented guest VLAN",
+        "Downgrade to WEP for better legacy compatibility",
+        "Turn on WPS push-button pairing for faster onboarding"
+      ],
+      "correct": 1,
+      "hint": "Hidden SSIDs and MAC filtering are trivial to bypass; enterprise Wi-Fi requires individual identity authentication and guest segmentation.",
+      "gist": "Secure enterprise Wi-Fi uses WPA3-Enterprise (802.1X/EAP) with per-user/device credentials and strict VLAN isolation for guest traffic — never SSID hiding or shared passphrases.",
+      "mindset": "Replace obscurity-based Wi-Fi tricks with strong cryptographic authentication and network segmentation.",
+      "explanation": "Hidden SSIDs appear in probe traffic and MAC addresses are trivially spoofed; WPA3-Enterprise with 802.1X/EAP-TLS provides unique per-device authentication while a segmented guest VLAN isolates visitors from corporate assets.",
+      "option_rationales": [
+        "Incorrect: Shared passphrases and hidden SSIDs still allow easy credential sharing and lack individual accountability.",
+        "Correct: WPA3-Enterprise with 802.1X/EAP-TLS authenticates each client cryptographically while guest VLAN segmentation isolates visitor traffic.",
+        "Incorrect: WEP is cryptographically broken and insecure.",
+        "Incorrect: WPS introduces well-known PIN brute-force weaknesses and should be disabled."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 6.4, 6.6",
+      "tags": [
+        "wpa3",
+        "wireless-security",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "sscp-d6-006",
+      "domain_id": 6,
+      "objective_ref": "6.4",
+      "difficulty": 4,
+      "scenario_type": "decision",
+      "stem": "An enterprise hosts public-facing web servers that query an internal customer database. How should firewalls and network zones be structured to minimize blast radius if a public web server is compromised?",
+      "options": [
+        "Place both the public web server and the customer database on the same flat subnet directly behind one router",
+        "Rely solely on VLAN tagging without firewall rules between tiers",
+        "Connect the database directly to the internet with a strong root password",
+        "Place the web server in a segmented DMZ between external and internal firewalls, allowing only specific authenticated database port queries from the DMZ to the internal tier"
+      ],
+      "correct": 3,
+      "hint": "Use a multi-tiered DMZ design enforcing least-privilege traffic flows between untrusted, semi-trusted, and internal zones.",
+      "gist": "A segmented DMZ isolates internet-facing servers from internal databases using layered firewalls and strict least-privilege ACLs.",
+      "mindset": "Contain public-facing exposure inside a hardened DMZ so front-end compromise never grants unrestricted internal network access.",
+      "explanation": "Isolating public web servers in a DMZ behind dual-zone firewall policies restricts traffic strictly to required application queries, protecting internal databases and core subnets from direct external exposure.",
+      "option_rationales": [
+        "Incorrect: A flat subnet allows an attacker who breaches the web server immediate direct access to the database.",
+        "Incorrect: VLANs alone without Layer 3 firewall inspection/ACLs fail to enforce granular inter-tier filtering.",
+        "Incorrect: Exposing a customer database directly to the internet violates defense in depth.",
+        "Correct: DMZ placement with explicit stateful firewall rules between external, DMZ, and internal tiers minimizes blast radius."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 6.4, 2.2",
+      "tags": [
+        "dmz",
+        "segmentation",
+        "firewalls"
+      ]
+    },
+    {
+      "id": "sscp-d6-007",
+      "domain_id": 6,
+      "objective_ref": "6.3",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "Remote financial analysts connect via corporate VPN to handle regulated data. Currently, split tunneling is enabled so non-corporate internet traffic leaves directly from home routers without traversing corporate security gateways. Why does security leadership mandate disabling split tunneling on managed corporate laptops?",
+      "options": [
+        "Full-tunnel VPN eliminates the need for endpoint antivirus or disk encryption",
+        "Split tunneling prevents laptops from connecting to home Wi-Fi",
+        "Full-tunnel VPN routing forces all traffic through centralized enterprise inspection, DLP, and proxy controls, blocking untrusted local bridge paths",
+        "Split tunneling automatically disables TLS inside the browser"
+      ],
+      "correct": 2,
+      "hint": "Consider what happens if a split-tunneled laptop simultaneously bridges an untrusted coffee-shop/home network and the internal corporate LAN.",
+      "gist": "Full-tunnel VPNs route all traffic through enterprise inspection and DLP gateways, preventing bypass of security controls and dual-homed lateral bridging.",
+      "mindset": "In high-assurance remote access, enforce full-tunnel inspection unless an approved cloud-native SASE/SSE gateway inspects direct internet egress.",
+      "explanation": "Split tunneling allows remote endpoints to bypass corporate proxies, malware filtering, and DLP while simultaneously bridging untrusted local networks to the internal VPN; full-tunnel routing maintains centralized visibility and control.",
+      "option_rationales": [
+        "Incorrect: VPN tunnels secure transit only and never replace endpoint controls like EDR or FDE.",
+        "Incorrect: Split tunneling works normally over home Wi-Fi; the issue is security visibility and bridging risk.",
+        "Correct: Full-tunnel routing ensures all internet egress passes enterprise inspection/DLP and prevents unmonitored bridging into the corporate network.",
+        "Incorrect: Split tunneling alters routing decisions, not browser TLS encryption."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 6.3",
+      "tags": [
+        "vpn",
+        "split-tunneling",
+        "remote-access"
+      ]
+    },
+    {
+      "id": "sscp-d7-001",
+      "domain_id": 7,
+      "objective_ref": "7.2",
+      "difficulty": 1,
+      "scenario_type": "decision",
+      "stem": "A sales representative's corporate laptop is stolen from a parked car. Which endpoint security control BEST protects the confidentiality of sensitive customer spreadsheets stored on the laptop's drive?",
+      "options": [
+        "Full-Disk Encryption (FDE) backed by a Trusted Platform Module (TPM) and strong pre-boot/OS authentication",
+        "Hiding the spreadsheet folder using the OS hidden-file flag",
+        "Installing a screen saver with no password lock",
+        "Connecting the laptop to a VPN before it was powered off"
+      ],
+      "correct": 0,
+      "hint": "Physical theft bypasses OS login screens if the underlying disk blocks are unencrypted.",
+      "gist": "Full-Disk Encryption (FDE) with TPM key protection protects data at rest when endpoints are lost or physically stolen.",
+      "mindset": "Protect mobile and portable endpoints against physical loss using hardware-backed full-disk encryption.",
+      "explanation": "If a thief pulls the drive or boots alternate media, unencrypted files are trivially read; TPM-backed FDE renders raw storage blocks unreadable without valid authentication.",
+      "option_rationales": [
+        "Correct: TPM-backed FDE cryptographically protects all data at rest against physical theft or drive removal.",
+        "Incorrect: Hidden file flags are cosmetic UI attributes offering zero confidentiality.",
+        "Incorrect: An unlocked screen saver provides no access control or disk protection.",
+        "Incorrect: A VPN protects data in transit only, not stored files on a stolen disk."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 7.2",
+      "tags": [
+        "fde",
+        "tpm",
+        "endpoint-security"
+      ]
+    },
+    {
+      "id": "sscp-d7-002",
+      "domain_id": 7,
+      "objective_ref": "7.1",
+      "difficulty": 2,
+      "scenario_type": "troubleshoot",
+      "stem": "An attacker compromises a workstation using malicious scripts executed directly in system memory via legitimate administrative utilities without saving an executable file to disk. Traditional signature-based antivirus misses the intrusion. Which endpoint capability is BEST suited to detect and contain this fileless threat?",
+      "options": [
+        "Blocking only known legacy executable file extensions on USB drives",
+        "Scheduled weekly disk defragmentation",
+        "Increasing BIOS boot password length",
+        "Endpoint Detection and Response (EDR) using behavioral analytics and process telemetry"
+      ],
+      "correct": 3,
+      "hint": "Fileless attacks evade static disk signatures by abusing memory and built-in system tools.",
+      "gist": "EDR with behavioral analytics detects fileless threats by monitoring anomalous process execution, memory behavior, and living-off-the-land tool misuse.",
+      "mindset": "Move beyond static file-hash scanning to behavioral endpoint monitoring for modern in-memory threats.",
+      "explanation": "Because fileless malware leaves no known binary on disk, EDR behavioral monitoring catches suspicious script-interpreter activity and process chains in real time and enables rapid host isolation.",
+      "option_rationales": [
+        "Incorrect: USB extension blocks cannot detect in-memory execution of built-in administrative tools.",
+        "Incorrect: Disk defragmentation is a performance task unrelated to security detection.",
+        "Incorrect: BIOS passwords govern pre-boot hardware configuration, not runtime OS scripts.",
+        "Correct: EDR behavioral analytics monitors runtime processes and memory activity, catching fileless threats missed by static AV."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 7.1, 7.2",
+      "tags": [
+        "edr",
+        "fileless-malware",
+        "behavior-analytics"
+      ]
+    },
+    {
+      "id": "sscp-d7-003",
+      "domain_id": 7,
+      "objective_ref": "7.3",
+      "difficulty": 3,
+      "scenario_type": "decision",
+      "stem": "An organization adopts a Bring Your Own Device (BYOD) policy allowing employees to check corporate email on personal smartphones. When an employee resigns, IT must remove all corporate email and documents without deleting the employee's personal photos or messages. Which mobile security approach BEST achieves this?",
+      "options": [
+        "Issuing an unconditional full factory reset across the entire personal phone",
+        "Using Mobile Application Management (MAM) and encrypted workspace containerization with selective corporate wipe",
+        "Asking departing employees to delete corporate emails on the honor system",
+        "Allowing unencrypted POP3 email access with no mobile management controls"
+      ],
+      "correct": 1,
+      "hint": "Separate corporate data logically on personally owned devices so IT controls only the work partition.",
+      "gist": "MAM and containerization segregate encrypted corporate apps and data on BYOD devices, enabling selective corporate wipe without touching personal files.",
+      "mindset": "In BYOD deployments, balance corporate data protection with employee personal privacy.",
+      "explanation": "Containerizing corporate apps under MAM keeps company data encrypted and isolated from personal apps, letting administrators execute a clean selective wipe upon offboarding without harming personal data.",
+      "option_rationales": [
+        "Incorrect: A full factory wipe destroys personal employee data and creates legal and HR disputes on BYOD phones.",
+        "Correct: MAM containerization isolates corporate data so IT can selectively wipe only company resources on departure.",
+        "Incorrect: Honor-system deletion provides no technical assurance or auditability.",
+        "Incorrect: Unmanaged cleartext POP3 leaves corporate data exposed on personal devices permanently."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 7.3",
+      "tags": [
+        "byod",
+        "mam",
+        "containerization"
+      ]
+    },
+    {
+      "id": "sscp-d7-004",
+      "domain_id": 7,
+      "objective_ref": "7.4",
+      "difficulty": 3,
+      "scenario_type": "concept",
+      "stem": "A company migrates its CRM application to a multi-tenant Software as a Service (SaaS) platform. Under the cloud Shared Responsibility Model, which security responsibility STILL belongs strictly to the customer organization?",
+      "options": [
+        "Patching the cloud provider's bare-metal hypervisors",
+        "Physical perimeter guards at the provider's data centers",
+        "Replacing failed physical storage drives in the provider's racks",
+        "Managing user identities, role entitlements, MFA enforcement, and data classification inside the SaaS tenant"
+      ],
+      "correct": 3,
+      "hint": "Even in SaaS, the customer never hands off ownership of its own users, configurations, and data.",
+      "gist": "Across IaaS, PaaS, and SaaS, the customer always retains responsibility for its data classification, tenant configuration, and user identity/access controls.",
+      "mindset": "Cloud providers secure the cloud infrastructure; customers secure what they put IN the cloud and who accesses it.",
+      "explanation": "In SaaS, the provider manages physical facilities, hardware, hypervisors, and application code, while the customer remains fully accountable for tenant IAM, MFA, access reviews, and data governance.",
+      "option_rationales": [
+        "Incorrect: Hypervisor patching is the SaaS provider's responsibility.",
+        "Incorrect: Data center physical security belongs to the cloud provider.",
+        "Incorrect: Physical server hardware maintenance is handled by the cloud provider.",
+        "Correct: Customer identity management, RBAC entitlements, MFA, and data classification remain strictly the customer's responsibility in SaaS."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 7.4",
+      "tags": [
+        "cloud-security",
+        "saas",
+        "shared-responsibility"
+      ]
+    },
+    {
+      "id": "sscp-d7-005",
+      "domain_id": 7,
+      "objective_ref": "7.5",
+      "difficulty": 4,
+      "scenario_type": "review",
+      "stem": "A virtualization administrator notices dozens of old, untracked virtual machine templates and snapshots left across data center hosts. When a developer restores an eight-month-old snapshot to troubleshoot an issue, critical unpatched vulnerabilities reappear on the corporate network. What virtualization risk is illustrated, and how is it controlled?",
+      "options": [
+        "Wireless eavesdropping; upgrade access points to WPA3",
+        "VM sprawl and dormant-image drift; enforce lifecycle inventory, automated golden-image patching, snapshot expiration policies, and pre-launch compliance checks",
+        "SQL injection; enable parameterized queries on the hypervisor BIOS",
+        "Social engineering; send phishing simulations to virtual switches"
+      ],
+      "correct": 1,
+      "hint": "Virtual machines are effortless to clone and snapshot, making untracked stale copies a classic operational hazard.",
+      "gist": "VM sprawl and unmanaged snapshots reintroduce obsolete unpatched states; control them with asset inventory, golden-image hygiene, and lifecycle expiration policies.",
+      "mindset": "Apply strict asset and patch lifecycle governance to virtual templates and snapshots just like physical servers.",
+      "explanation": "Allowing unbounded VM creation and aged snapshots creates VM sprawl where dormant images miss months of security patches; lifecycle quotas, refreshed hardened golden images, and pre-boot patch verification close the gap.",
+      "option_rationales": [
+        "Incorrect: Wireless protocols do not address stale virtual machine snapshots.",
+        "Correct: Unmanaged VMs and aged snapshots represent VM sprawl/drift, mitigated by lifecycle governance, golden-image updates, and snapshot limits.",
+        "Incorrect: Hypervisor BIOS does not execute SQL queries.",
+        "Incorrect: Phishing simulations train humans, not virtual network switches."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 7.5, 1.5",
+      "tags": [
+        "virtualization",
+        "vm-sprawl",
+        "hypervisor"
+      ]
+    },
+    {
+      "id": "sscp-d7-006",
+      "domain_id": 7,
+      "objective_ref": "7.2",
+      "difficulty": 5,
+      "scenario_type": "decision",
+      "stem": "A critical point-of-sale kiosk runs a tightly defined fixed set of payment binaries on an embedded OS and must block unknown zero-day executables immediately without waiting for daily antivirus signature updates. Which host-based control provides the STRONGEST preventative protection?",
+      "options": [
+        "Strict application allowlisting (whitelisting) permitting only cryptographically signed, approved binaries to execute",
+        "Relying solely on a blocklist of known legacy malware hashes",
+        "Granting local administrator rights to kiosk cashier accounts",
+        "Disabling host firewalls to reduce CPU utilization"
+      ],
+      "correct": 0,
+      "hint": "On fixed-purpose endpoints, default-deny execution stops unknown binaries before signatures even exist.",
+      "gist": "Application allowlisting enforces default-deny execution so only explicitly approved, signed executables can run — ideal for fixed-purpose kiosks and critical servers.",
+      "mindset": "Choose default-deny allowlisting on static single-purpose endpoints where legitimate software rarely changes.",
+      "explanation": "Because kiosks execute a predictable fixed set of software, cryptographic application allowlisting blocks any unauthorized or zero-day binary automatically without relying on prior threat signatures.",
+      "option_rationales": [
+        "Correct: Application allowlisting enforces default-deny execution, blocking unknown zero-day binaries even without signature updates.",
+        "Incorrect: Blocklists can only stop previously cataloged threats and miss novel zero-day executables.",
+        "Incorrect: Local administrator rights violate least privilege and let attackers disable host defenses.",
+        "Incorrect: Disabling host firewalls strips away network-layer endpoint containment."
+      ],
+      "source_ref": "ISC2 SSCP Exam Outline 7.2",
+      "tags": [
+        "allowlisting",
+        "endpoint-hardening",
+        "zero-day"
+      ]
+    }
+  ]
+}
