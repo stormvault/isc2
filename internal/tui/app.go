@@ -76,7 +76,7 @@ func Run(cfg Config) error {
 
 // NewModel constructs a fully initialized root TUI model (exported for tests and embedding).
 func NewModel(cfg Config) Model {
-	noColor := cfg.NoColor || os.Getenv("NO_COLOR") != ""
+	noColor := shouldDisableColor(cfg.NoColor, os.Getenv)
 	if cfg.NoticeBanner == "" && cfg.Store != nil && cfg.Store.RecoveredFromCorruption {
 		cfg.NoticeBanner = cfg.Store.RecoveryWarning
 	}
@@ -280,7 +280,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 		if m.helpOpen {
 			switch key {
-			case "?", "esc", "enter", " ", "q":
+			case "?", "esc", "enter", " ", "q", "backspace", "ctrl+h":
 				m.helpOpen = false
 			}
 			return m, nil
@@ -368,7 +368,7 @@ func (m Model) updateGist(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m, nil
 	case "q":
 		return m, tea.Quit
-	case "tab", "e":
+	case "tab", "shift+tab", "e":
 		m.gist.toggleEthics()
 		return m, nil
 	case "left", "h", "[":
@@ -391,11 +391,17 @@ func (m Model) updateGist(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		}
 		cmd := m.launch(m.gist.exam, model.ModeDrill, domID, 0, false)
 		return m, cmd
-	case "g":
+	case "g", "home":
 		m.gist.vp.GotoTop()
 		return m, nil
-	case "G":
+	case "G", "end":
 		m.gist.vp.GotoBottom()
+		return m, nil
+	case "ctrl+b":
+		m.gist.vp.PageUp()
+		return m, nil
+	case "ctrl+f":
+		m.gist.vp.PageDown()
 		return m, nil
 	}
 
@@ -490,11 +496,17 @@ func (m Model) updateRunner(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.runner.confirmExit = true
 			m.runner.resize(m.width, m.height)
 			return m, nil
-		case "g":
+		case "g", "home":
 			m.runner.vp.GotoTop()
 			return m, nil
-		case "G":
+		case "G", "end":
 			m.runner.vp.GotoBottom()
+			return m, nil
+		case "ctrl+b":
+			m.runner.vp.PageUp()
+			return m, nil
+		case "ctrl+f":
+			m.runner.vp.PageDown()
 			return m, nil
 		default:
 			cmd := m.runner.updateViewport(msg)
@@ -526,7 +538,7 @@ func (m Model) updateRunner(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.runner.toggleEliminate(2)
 	case "D":
 		m.runner.toggleEliminate(3)
-	case "c", "tab":
+	case "c", "tab", "shift+tab":
 		m.runner.cycleConfidence()
 	case "f":
 		m.runner.toggleFlag()
@@ -571,6 +583,14 @@ func (m Model) updateRunner(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.runner.confirmExit = true
 			m.runner.resize(m.width, m.height)
 		}
+	case "home":
+		m.runner.vp.GotoTop()
+	case "end":
+		m.runner.vp.GotoBottom()
+	case "ctrl+b":
+		m.runner.vp.PageUp()
+	case "ctrl+f":
+		m.runner.vp.PageDown()
 	case "pgup", "pgdown", "ctrl+u", "ctrl+d":
 		cmd := m.runner.updateViewport(msg)
 		return m, cmd
@@ -587,7 +607,7 @@ func (m Model) updateDiagnostic(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case "esc":
 		m.returnHome()
 		return m, nil
-	case "tab":
+	case "tab", "shift+tab":
 		m.diagnostic.setReviewMode(!m.diagnostic.reviewMode)
 		return m, nil
 	case "r":
@@ -602,8 +622,17 @@ func (m Model) updateDiagnostic(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case "g":
 		cmd := m.launch(m.diagnostic.exam, model.ModeGist, 0, 0, false)
 		return m, cmd
-	case "G":
+	case "home":
+		m.diagnostic.vp.GotoTop()
+		return m, nil
+	case "G", "end":
 		m.diagnostic.vp.GotoBottom()
+		return m, nil
+	case "ctrl+b":
+		m.diagnostic.vp.PageUp()
+		return m, nil
+	case "ctrl+f":
+		m.diagnostic.vp.PageDown()
 		return m, nil
 	}
 

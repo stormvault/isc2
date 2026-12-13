@@ -394,7 +394,7 @@ func (g *gistState) render() string {
 	}
 	footer := t.RenderFooter(hints, innerW)
 
-	return lipgloss.NewStyle().Padding(0, 1).Render(header + "\n" + mainArea + "\n" + footer)
+	return t.newStyle().Padding(0, 1).Render(header + "\n" + mainArea + "\n" + footer)
 }
 
 func (g *gistState) renderDomainSidebar(t Theme, outerW, totalH int) string {
@@ -416,7 +416,7 @@ func (g *gistState) renderDomainSidebar(t Theme, outerW, totalH int) string {
 			prefix = "▸ "
 		}
 		weight := fmt.Sprintf("%2d%%", d.WeightPercent)
-		nameMax := maxInt(10, innerW-len(prefix)-len(d.Code)-len(weight)-2)
+		nameMax := maxInt(10, innerW-lipgloss.Width(prefix)-lipgloss.Width(d.Code)-lipgloss.Width(weight)-2)
 		name := Truncate(d.Name, nameMax)
 		line1Raw := fmt.Sprintf("%s%s %s", prefix, d.Code, name)
 

@@ -17,50 +17,74 @@ import (
 
 // ExamPalette defines the signature colors for an ISC2 certification theme.
 type ExamPalette struct {
-	PrimaryHex   string
-	SecondaryHex string
-	AccentBgHex  string
-	BadgeTextHex string
-	TagLabel     string
+	PrimaryHex        string
+	SecondaryHex      string
+	AccentBgHex       string
+	BadgeTextHex      string
+	LightPrimaryHex   string
+	LightSecondaryHex string
+	LightAccentBgHex  string
+	LightBadgeTextHex string
+	TagLabel          string
 }
 
 var examPalettes = map[string]ExamPalette{
 	"cissp": {
-		PrimaryHex:   "#5B8DEF", // Royal Sapphire
-		SecondaryHex: "#F2C94C", // Gold
-		AccentBgHex:  "#172542",
-		BadgeTextHex: "#0B1220",
-		TagLabel:     "ROYAL SAPPHIRE",
+		PrimaryHex:        "#5B8DEF", // Royal Sapphire
+		SecondaryHex:      "#F2C94C", // Gold
+		AccentBgHex:       "#172542",
+		BadgeTextHex:      "#0B1220",
+		LightPrimaryHex:   "#1D4ED8",
+		LightSecondaryHex: "#B45309",
+		LightAccentBgHex:  "#DBEAFE",
+		LightBadgeTextHex: "#FFFFFF",
+		TagLabel:          "ROYAL SAPPHIRE",
 	},
 	"ccsp": {
-		PrimaryHex:   "#38BDF8", // Cloud Cyan
-		SecondaryHex: "#818CF8", // Indigo
-		AccentBgHex:  "#12283C",
-		BadgeTextHex: "#07131E",
-		TagLabel:     "CLOUD CYAN",
+		PrimaryHex:        "#38BDF8", // Cloud Cyan
+		SecondaryHex:      "#818CF8", // Indigo
+		AccentBgHex:       "#12283C",
+		BadgeTextHex:      "#07131E",
+		LightPrimaryHex:   "#0369A1",
+		LightSecondaryHex: "#4338CA",
+		LightAccentBgHex:  "#E0F2FE",
+		LightBadgeTextHex: "#FFFFFF",
+		TagLabel:          "CLOUD CYAN",
 	},
 	"csslp": {
-		PrimaryHex:   "#34D399", // Emerald
-		SecondaryHex: "#2DD4BF", // Mint
-		AccentBgHex:  "#0F2B24",
-		BadgeTextHex: "#061813",
-		TagLabel:     "EMERALD MINT",
+		PrimaryHex:        "#34D399", // Emerald
+		SecondaryHex:      "#2DD4BF", // Mint
+		AccentBgHex:       "#0F2B24",
+		BadgeTextHex:      "#061813",
+		LightPrimaryHex:   "#047857",
+		LightSecondaryHex: "#0F766E",
+		LightAccentBgHex:  "#D1FAE5",
+		LightBadgeTextHex: "#FFFFFF",
+		TagLabel:          "EMERALD MINT",
 	},
 	"sscp": {
-		PrimaryHex:   "#FBBF24", // Warm Amber
-		SecondaryHex: "#FB7185", // Coral
-		AccentBgHex:  "#2E2212",
-		BadgeTextHex: "#1C1206",
-		TagLabel:     "WARM AMBER",
+		PrimaryHex:        "#FBBF24", // Warm Amber
+		SecondaryHex:      "#FB7185", // Coral
+		AccentBgHex:       "#2E2212",
+		BadgeTextHex:      "#1C1206",
+		LightPrimaryHex:   "#B45309",
+		LightSecondaryHex: "#BE123C",
+		LightAccentBgHex:  "#FEF3C7",
+		LightBadgeTextHex: "#FFFFFF",
+		TagLabel:          "WARM AMBER",
 	},
 }
 
 var defaultPalette = ExamPalette{
-	PrimaryHex:   "#5B8DEF",
-	SecondaryHex: "#F2C94C",
-	AccentBgHex:  "#172542",
-	BadgeTextHex: "#0B1220",
-	TagLabel:     "ISC2",
+	PrimaryHex:        "#5B8DEF",
+	SecondaryHex:      "#F2C94C",
+	AccentBgHex:       "#172542",
+	BadgeTextHex:      "#0B1220",
+	LightPrimaryHex:   "#1D4ED8",
+	LightSecondaryHex: "#B45309",
+	LightAccentBgHex:  "#DBEAFE",
+	LightBadgeTextHex: "#FFFFFF",
+	TagLabel:          "ISC2",
 }
 
 // PaletteForExam returns the signature palette for examID.
@@ -79,27 +103,28 @@ type Theme struct {
 
 	renderer *lipgloss.Renderer
 
-	// Core colors
-	Primary   lipgloss.Color
-	Secondary lipgloss.Color
-	AccentBg  lipgloss.Color
-	BadgeText lipgloss.Color
+	// Core adaptive colors (readable on both dark terminals and macOS/WSL light themes)
+	Primary   lipgloss.TerminalColor
+	Secondary lipgloss.TerminalColor
+	AccentBg  lipgloss.TerminalColor
+	BadgeText lipgloss.TerminalColor
 
-	TextPrimary   lipgloss.Color
-	TextSecondary lipgloss.Color
-	TextMuted     lipgloss.Color
-	TextDim       lipgloss.Color
-	BorderSubtle  lipgloss.Color
-	BorderMuted   lipgloss.Color
+	TextPrimary   lipgloss.TerminalColor
+	TextSecondary lipgloss.TerminalColor
+	TextMuted     lipgloss.TerminalColor
+	TextDim       lipgloss.TerminalColor
+	MutedBg       lipgloss.TerminalColor
+	BorderSubtle  lipgloss.TerminalColor
+	BorderMuted   lipgloss.TerminalColor
 
-	Success   lipgloss.Color
-	SuccessBg lipgloss.Color
-	Error     lipgloss.Color
-	ErrorBg   lipgloss.Color
-	Warning   lipgloss.Color
-	WarningBg lipgloss.Color
-	Info      lipgloss.Color
-	InfoBg    lipgloss.Color
+	Success   lipgloss.TerminalColor
+	SuccessBg lipgloss.TerminalColor
+	Error     lipgloss.TerminalColor
+	ErrorBg   lipgloss.TerminalColor
+	Warning   lipgloss.TerminalColor
+	WarningBg lipgloss.TerminalColor
+	Info      lipgloss.TerminalColor
+	InfoBg    lipgloss.TerminalColor
 
 	// Prebuilt styles
 	AppHeader      lipgloss.Style
@@ -134,43 +159,83 @@ type Theme struct {
 	InfoText     lipgloss.Style
 }
 
-// NewTheme builds a signature Theme for examID, honoring noColor and NO_COLOR env.
-func NewTheme(examID string, noColor bool) Theme {
-	if os.Getenv("NO_COLOR") != "" {
-		noColor = true
+// shouldDisableColor evaluates CLI flag and cross-platform terminal environment variables
+// (NO_COLOR, macOS/BSD CLICOLOR=0 / CLICOLOR_FORCE, and TERM=dumb).
+func shouldDisableColor(flagNoColor bool, getenv func(string) string) bool {
+	if flagNoColor {
+		return true
 	}
+	if getenv == nil {
+		return false
+	}
+	if getenv("NO_COLOR") != "" {
+		return true
+	}
+	if strings.EqualFold(strings.TrimSpace(getenv("TERM")), "dumb") {
+		return true
+	}
+	if strings.TrimSpace(getenv("CLICOLOR")) == "0" {
+		force := strings.TrimSpace(getenv("CLICOLOR_FORCE"))
+		if force == "" || force == "0" {
+			return true
+		}
+	}
+	return false
+}
+
+// newThemeRenderer picks the Lip Gloss renderer for the current terminal environment,
+// honoring noColor and capping macOS Terminal.app (256-color only) even when
+// COLORTERM=truecolor is inherited from shell config or SSH.
+func newThemeRenderer(noColor bool, getenv func(string) string) *lipgloss.Renderer {
+	if noColor {
+		r := lipgloss.NewRenderer(io.Discard)
+		r.SetColorProfile(termenv.Ascii)
+		return r
+	}
+	def := lipgloss.DefaultRenderer()
+	if getenv != nil &&
+		strings.EqualFold(strings.TrimSpace(getenv("TERM_PROGRAM")), "Apple_Terminal") &&
+		def.ColorProfile() == termenv.TrueColor {
+		r := lipgloss.NewRenderer(io.Discard)
+		r.SetColorProfile(termenv.ANSI256)
+		r.SetHasDarkBackground(def.HasDarkBackground())
+		return r
+	}
+	return def
+}
+
+// NewTheme builds a signature Theme for examID, honoring noColor, NO_COLOR, CLICOLOR=0,
+// TERM=dumb, macOS Terminal.app 256-color cap, and adaptive light/dark terminal backgrounds.
+func NewTheme(examID string, noColor bool) Theme {
+	noColor = shouldDisableColor(noColor, os.Getenv)
 
 	pal := PaletteForExam(examID)
-	var r *lipgloss.Renderer
-	if noColor {
-		r = lipgloss.NewRenderer(io.Discard, termenv.WithProfile(termenv.Ascii))
-	} else {
-		r = lipgloss.DefaultRenderer()
-	}
+	r := newThemeRenderer(noColor, os.Getenv)
 
 	t := Theme{
 		ExamID:        strings.ToLower(strings.TrimSpace(examID)),
 		Palette:       pal,
 		NoColor:       noColor,
 		renderer:      r,
-		Primary:       lipgloss.Color(pal.PrimaryHex),
-		Secondary:     lipgloss.Color(pal.SecondaryHex),
-		AccentBg:      lipgloss.Color(pal.AccentBgHex),
-		BadgeText:     lipgloss.Color(pal.BadgeTextHex),
-		TextPrimary:   lipgloss.Color("#F1F5F9"),
-		TextSecondary: lipgloss.Color("#CBD5E1"),
-		TextMuted:     lipgloss.Color("#94A3B8"),
-		TextDim:       lipgloss.Color("#64748B"),
-		BorderSubtle:  lipgloss.Color("#334155"),
-		BorderMuted:   lipgloss.Color("#475569"),
-		Success:       lipgloss.Color("#4ADE80"),
-		SuccessBg:     lipgloss.Color("#0F2D1E"),
-		Error:         lipgloss.Color("#FB7185"),
-		ErrorBg:       lipgloss.Color("#33121B"),
-		Warning:       lipgloss.Color("#FBBF24"),
-		WarningBg:     lipgloss.Color("#33240C"),
-		Info:          lipgloss.Color("#38BDF8"),
-		InfoBg:        lipgloss.Color("#0F2537"),
+		Primary:       lipgloss.AdaptiveColor{Light: pal.LightPrimaryHex, Dark: pal.PrimaryHex},
+		Secondary:     lipgloss.AdaptiveColor{Light: pal.LightSecondaryHex, Dark: pal.SecondaryHex},
+		AccentBg:      lipgloss.AdaptiveColor{Light: pal.LightAccentBgHex, Dark: pal.AccentBgHex},
+		BadgeText:     lipgloss.AdaptiveColor{Light: pal.LightBadgeTextHex, Dark: pal.BadgeTextHex},
+		TextPrimary:   lipgloss.AdaptiveColor{Light: "#0F172A", Dark: "#F1F5F9"},
+		TextSecondary: lipgloss.AdaptiveColor{Light: "#334155", Dark: "#CBD5E1"},
+		TextMuted:     lipgloss.AdaptiveColor{Light: "#475569", Dark: "#94A3B8"},
+		TextDim:       lipgloss.AdaptiveColor{Light: "#64748B", Dark: "#64748B"},
+		MutedBg:       lipgloss.AdaptiveColor{Light: "#E2E8F0", Dark: "#1E293B"},
+		BorderSubtle:  lipgloss.AdaptiveColor{Light: "#CBD5E1", Dark: "#334155"},
+		BorderMuted:   lipgloss.AdaptiveColor{Light: "#94A3B8", Dark: "#475569"},
+		Success:       lipgloss.AdaptiveColor{Light: "#15803D", Dark: "#4ADE80"},
+		SuccessBg:     lipgloss.AdaptiveColor{Light: "#DCFCE7", Dark: "#0F2D1E"},
+		Error:         lipgloss.AdaptiveColor{Light: "#BE123C", Dark: "#FB7185"},
+		ErrorBg:       lipgloss.AdaptiveColor{Light: "#FFE4E6", Dark: "#33121B"},
+		Warning:       lipgloss.AdaptiveColor{Light: "#B45309", Dark: "#FBBF24"},
+		WarningBg:     lipgloss.AdaptiveColor{Light: "#FEF3C7", Dark: "#33240C"},
+		Info:          lipgloss.AdaptiveColor{Light: "#0369A1", Dark: "#38BDF8"},
+		InfoBg:        lipgloss.AdaptiveColor{Light: "#E0F2FE", Dark: "#0F2537"},
 	}
 
 	if noColor {
@@ -204,12 +269,12 @@ func (t *Theme) initColorStyles() {
 
 	t.MutedPill = t.newStyle().
 		Foreground(t.TextSecondary).
-		Background(lipgloss.Color("#1E293B")).
+		Background(t.MutedBg).
 		Padding(0, 1)
 
 	t.FlagPill = t.newStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#1C1206")).
+		Foreground(lipgloss.AdaptiveColor{Light: "#FFFFFF", Dark: "#1C1206"}).
 		Background(t.Warning).
 		Padding(0, 1)
 
@@ -278,25 +343,25 @@ func (t *Theme) initColorStyles() {
 
 	t.SuccessBadge = t.newStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#052E16")).
+		Foreground(lipgloss.AdaptiveColor{Light: "#FFFFFF", Dark: "#052E16"}).
 		Background(t.Success).
 		Padding(0, 1)
 
 	t.ErrorBadge = t.newStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#2A0610")).
+		Foreground(lipgloss.AdaptiveColor{Light: "#FFFFFF", Dark: "#2A0610"}).
 		Background(t.Error).
 		Padding(0, 1)
 
 	t.WarningBadge = t.newStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#1F1303")).
+		Foreground(lipgloss.AdaptiveColor{Light: "#FFFFFF", Dark: "#1F1303"}).
 		Background(t.Warning).
 		Padding(0, 1)
 
 	t.InfoBadge = t.newStyle().
 		Bold(true).
-		Foreground(lipgloss.Color("#051C2C")).
+		Foreground(lipgloss.AdaptiveColor{Light: "#FFFFFF", Dark: "#051C2C"}).
 		Background(t.Info).
 		Padding(0, 1)
 
@@ -370,8 +435,12 @@ func (t Theme) RenderProgressBar(percent float64, width int) string {
 		return "[" + strings.Repeat("#", filled) + strings.Repeat("-", width-filled) + "]"
 	}
 
-	r1, g1, b1 := parseHexColor(t.Palette.PrimaryHex)
-	r2, g2, b2 := parseHexColor(t.Palette.SecondaryHex)
+	startHex, endHex := t.Palette.PrimaryHex, t.Palette.SecondaryHex
+	if !t.renderer.HasDarkBackground() {
+		startHex, endHex = t.Palette.LightPrimaryHex, t.Palette.LightSecondaryHex
+	}
+	r1, g1, b1 := parseHexColor(startHex)
+	r2, g2, b2 := parseHexColor(endHex)
 
 	var sb strings.Builder
 	for i := 0; i < filled; i++ {
@@ -546,7 +615,7 @@ func (t Theme) RenderConfidencePill(conf model.Confidence) string {
 		conf = model.ConfidenceMedium
 	}
 	var pips string
-	var col lipgloss.Color
+	var col lipgloss.TerminalColor
 	switch conf {
 	case model.ConfidenceHigh:
 		pips = "●●●"

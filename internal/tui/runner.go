@@ -380,7 +380,7 @@ func (r *runnerState) buildQuestionContent(t Theme, rec model.AnswerRecord, widt
 			if t.NoColor {
 				keyBadge = fmt.Sprintf("(%s)", letter)
 			} else {
-				keyBadge = t.newStyle().Bold(true).Foreground(t.TextSecondary).Background(lipgloss.Color("#1E293B")).Render(fmt.Sprintf(" %s ", letter))
+				keyBadge = t.newStyle().Bold(true).Foreground(t.TextSecondary).Background(t.MutedBg).Render(fmt.Sprintf(" %s ", letter))
 			}
 		}
 
@@ -405,7 +405,7 @@ func (r *runnerState) buildQuestionContent(t Theme, rec model.AnswerRecord, widt
 				if t.NoColor {
 					styledLn = "~ " + ln
 				} else {
-					styledLn = t.newStyle().Foreground(t.TextDim).Strikethrough(true).Render(ln)
+					styledLn = t.newStyle().Foreground(t.TextDim).Faint(true).Strikethrough(true).Render(ln)
 				}
 			case focused:
 				if t.NoColor {
@@ -758,7 +758,7 @@ func (r *runnerState) render() string {
 	footer := t.RenderFooter(r.footerHints(), innerW)
 
 	view := hud + "\n" + body + toastLine + "\n" + footer
-	return lipgloss.NewStyle().Padding(0, 1).Render(view)
+	return t.newStyle().Padding(0, 1).Render(view)
 }
 
 func (r *runnerState) renderHUD(t Theme, width int) string {
@@ -816,15 +816,15 @@ func (r *runnerState) renderHUD(t Theme, width int) string {
 	}
 	if r.session.IsTimed() {
 		rem := r.session.RemainingTime()
-		clockStr := "◷ " + FormatDuration(rem)
-		if t.NoColor {
-			clockStr = "T-" + FormatDuration(rem)
-		} else if rem < 60_000_000_000 { // < 1 min
-			clockStr = t.ErrorText.Render(clockStr)
-		} else if rem < 300_000_000_000 { // < 5 min
-			clockStr = t.WarningText.Render(clockStr)
-		} else {
-			clockStr = t.Body.Render(clockStr)
+		clockStr := "T-" + FormatDuration(rem)
+		if !t.NoColor {
+			if rem < 60_000_000_000 { // < 1 min
+				clockStr = t.ErrorText.Render(clockStr)
+			} else if rem < 300_000_000_000 { // < 5 min
+				clockStr = t.WarningText.Render(clockStr)
+			} else {
+				clockStr = t.Body.Render(clockStr)
+			}
 		}
 		rightParts = append(rightParts, clockStr)
 	}
