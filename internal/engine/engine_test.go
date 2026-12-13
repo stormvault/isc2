@@ -1,10 +1,12 @@
 package engine
 
 import (
+	"errors"
 	"fmt"
 	"math"
 	"os"
 	"path/filepath"
+	"syscall"
 	"testing"
 	"time"
 
@@ -412,9 +414,212 @@ func TestStoreEdgeCasesEmptyAndCorrupt(t *testing.T) {
 		t.Fatalf("expected 1 backup file for corrupted progress, found %v", matches)
 	}
 
-	// 3. DefaultDataDir respects XDG_DATA_HOME.
-	t.Setenv("XDG_DATA_HOME", "/tmp/custom-xdg")
-	if got := DefaultDataDir(); got != "/tmp/custom-xdg/isc2" {
-		t.Fatalf("DefaultDataDir = %q, want /tmp/custom-xdg/isc2", got)
+	// 3. DefaultDataDir respects ISC2_DATA_DIR > XDG_DATA_HOME.
+	t.Setenv("ISC2_DATA_DIR", "")
+	t.Setenv("XDG_DATA_HOME", filepath.Join("/tmp", "custom-xdg"))
+	wantXDG := filepath.Join("/tmp", "custom-xdg", "isc2")
+	if got := DefaultDataDir(); got != wantXDG {
+		t.Fatalf("DefaultDataDir = %q, want %q", got, wantXDG)
+	}
+	wantISC2 := filepath.Join("/tmp", "custom-isc2-dir")
+	t.Setenv("ISC2_DATA_DIR", wantISC2)
+	if got := DefaultDataDir(); got != wantISC2 {
+		t.Fatalf("DefaultDataDir with ISC2_DATA_DIR = %q, want %q", got, wantISC2)
+	}
+}
+
+func TestResolveDataDirCrossPlatform(t *testing.T) {
+	noEnv := func(string) string { return "" }
+	noFiles := func(string) bool { return false }
+	errDir := func() (string, error) { return "", errors.New("unavailable") }
+
+	macHome := func() (string, error) { return "/Users/alice", nil }
+	macCfg := func() (string, error) { return "/Users/alice/Library/Application Support", nil }
+	linuxHome := func() (string, error) { return "/home/alice", nil }
+	linuxCfg := func() (string, error) { return "/home/alice/.config", nil }
+	winHome := func() (string, error) { return "/Users/alice", nil }
+	winCfg := func() (string, error) { return "/Users/alice/AppData/Roaming", nil }
+
+	tests := []struct {
+		name        string
+		explicitDir string
+		goos        string
+		env         map[string]string
+		cfgFn       func() (string, error)
+		homeFn      func() (string, error)
+		existing    map[string]bool
+		want        string
+	}{
+		{
+			name:        "explicit flag beats all env vars and expands tilde",
+			explicitDir: "~/custom-isc2",
+			goos:        "darwin",
+			env:         map[string]string{"ISC2_DATA_DIR": "/env/isc2", "XDG_DATA_HOME": "/env/xdg"},
+			cfgFn:       macCfg,
+			homeFn:      macHome,
+			want:        filepath.Join("/Users/alice", "custom-isc2"),
+		},
+		{
+			name:   "ISC2_DATA_DIR beats XDG_DATA_HOME and expands tilde",
+			goos:   "darwin",
+			env:    map[string]string{"ISC2_DATA_DIR": "~/my-isc2", "XDG_DATA_HOME": "/env/xdg"},
+			cfgFn:  macCfg,
+			homeFn: macHome,
+			want:   filepath.Join("/Users/alice", "my-isc2"),
+		},
+		{
+			name:   "explicit XDG_DATA_HOME honored on macOS",
+			goos:   "darwin",
+			env:    map[string]string{"XDG_DATA_HOME": "/Users/alice/.xdg"},
+			cfgFn:  macCfg,
+			homeFn: macHome,
+			want:   filepath.Join("/Users/alice/.xdg", "isc2"),
+		},
+		{
+			name:   "macOS fresh default uses Application Support",
+			goos:   "darwin",
+			cfgFn:  macCfg,
+			homeFn: macHome,
+			want:   filepath.Join("/Users/alice/Library/Application Support", "isc2"),
+		},
+		{
+			name:   "macOS preserves legacy ~/.local/share/isc2 when native file absent",
+			goos:   "darwin",
+			cfgFn:  macCfg,
+			homeFn: macHome,
+			existing: map[string]bool{
+				filepath.Join("/Users/alice", ".local", "share", "isc2", "progress.json"): true,
+			},
+			want: filepath.Join("/Users/alice", ".local", "share", "isc2"),
+		},
+		{
+			name:   "macOS prefers native Application Support once native progress exists",
+			goos:   "darwin",
+			cfgFn:  macCfg,
+			homeFn: macHome,
+			existing: map[string]bool{
+				filepath.Join("/Users/alice", ".local", "share", "isc2", "progress.json"):          true,
+				filepath.Join("/Users/alice/Library/Application Support", "isc2", "progress.json"): true,
+			},
+			want: filepath.Join("/Users/alice/Library/Application Support", "isc2"),
+		},
+		{
+			name:   "macOS falls back to home Library/Application Support if UserConfigDir fails",
+			goos:   "darwin",
+			cfgFn:  errDir,
+			homeFn: macHome,
+			want:   filepath.Join("/Users/alice", "Library", "Application Support", "isc2"),
+		},
+		{
+			name:   "Linux and WSL default uses ~/.local/share/isc2 (not ~/.config)",
+			goos:   "linux",
+			cfgFn:  linuxCfg,
+			homeFn: linuxHome,
+			want:   filepath.Join("/home/alice", ".local", "share", "isc2"),
+		},
+		{
+			name:   "Windows default uses UserConfigDir",
+			goos:   "windows",
+			cfgFn:  winCfg,
+			homeFn: winHome,
+			want:   filepath.Join("/Users/alice/AppData/Roaming", "isc2"),
+		},
+		{
+			name:   "Windows fallback uses home AppData/Roaming when UserConfigDir fails",
+			goos:   "windows",
+			cfgFn:  errDir,
+			homeFn: winHome,
+			want:   filepath.Join("/Users/alice", "AppData", "Roaming", "isc2"),
+		},
+		{
+			name:   "fallback to ./.isc2 when both UserConfigDir and UserHomeDir fail",
+			goos:   "darwin",
+			cfgFn:  errDir,
+			homeFn: errDir,
+			want:   filepath.Join(".", ".isc2"),
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			getenv := noEnv
+			if tc.env != nil {
+				getenv = func(k string) string { return tc.env[k] }
+			}
+			exists := noFiles
+			if tc.existing != nil {
+				exists = func(p string) bool { return tc.existing[p] }
+			}
+			got := resolveDataDir(tc.explicitDir, tc.goos, getenv, tc.cfgFn, tc.homeFn, exists)
+			if got != tc.want {
+				t.Fatalf("resolveDataDir() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestReplaceFileAtomicDrvFsFallback(t *testing.T) {
+	// 1. Simulated WSL DrvFs / NTFS failure on direct rename over existing file:
+	//    first rename(tmp, dst) fails with EPERM, backup-swap succeeds cleanly.
+	dir := t.TempDir()
+	dst := filepath.Join(dir, "progress.json")
+	tmp := filepath.Join(dir, "progress-new.tmp")
+	if err := os.WriteFile(dst, []byte(`{"version":1,"old":true}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(tmp, []byte(`{"version":1,"new":true}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	firstCall := true
+	fakeDrvFsRename := func(oldpath, newpath string) error {
+		if firstCall && oldpath == tmp && newpath == dst {
+			firstCall = false
+			return &os.LinkError{Op: "rename", Old: oldpath, New: newpath, Err: syscall.EPERM}
+		}
+		return os.Rename(oldpath, newpath)
+	}
+	if err := replaceFileAtomicWith(tmp, dst, fakeDrvFsRename, os.Remove, pathExists); err != nil {
+		t.Fatalf("replaceFileAtomicWith fallback failed: %v", err)
+	}
+	got, err := os.ReadFile(dst)
+	if err != nil || string(got) != `{"version":1,"new":true}` {
+		t.Fatalf("unexpected dst content after fallback: %q err=%v", string(got), err)
+	}
+	baks, _ := filepath.Glob(filepath.Join(dir, "progress.json.bak.*"))
+	if len(baks) != 0 {
+		t.Fatalf("expected backup file cleaned up, found %v", baks)
+	}
+
+	// 2. If second rename fails, backup must be rolled back so existing data is preserved.
+	dir2 := t.TempDir()
+	dst2 := filepath.Join(dir2, "progress.json")
+	tmp2 := filepath.Join(dir2, "progress-fail.tmp")
+	if err := os.WriteFile(dst2, []byte(`{"safe":true}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(tmp2, []byte(`{"new":true}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	failingRename := func(oldpath, newpath string) error {
+		if oldpath == tmp2 && newpath == dst2 {
+			return syscall.EACCES
+		}
+		return os.Rename(oldpath, newpath)
+	}
+	if err := replaceFileAtomicWith(tmp2, dst2, failingRename, os.Remove, pathExists); err == nil {
+		t.Fatalf("expected error when replacing temp into dst always fails")
+	}
+	preserved, err := os.ReadFile(dst2)
+	if err != nil || string(preserved) != `{"safe":true}` {
+		t.Fatalf("expected rollback to preserve original progress.json, got %q err=%v", string(preserved), err)
+	}
+
+	// 3. Ignorable fsync error helper tolerates EINVAL and rejects real I/O errors.
+	if !isIgnorableSyncErr(syscall.EINVAL) {
+		t.Fatalf("expected EINVAL to be ignorable on Sync")
+	}
+	if isIgnorableSyncErr(syscall.EIO) {
+		t.Fatalf("expected EIO NOT to be ignorable on Sync")
 	}
 }

@@ -563,7 +563,7 @@ type SessionRecord struct {
 	Calibration    CalibrationMatrix `json:"calibration"`
 }
 
-// ProgressData is the on-disk schema for ~/.local/share/isc2/progress.json.
+// ProgressData is the on-disk schema for progress.json.
 type ProgressData struct {
 	Version   int                          `json:"version"`
 	UpdatedAt time.Time                    `json:"updated_at"`
