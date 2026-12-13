@@ -6,6 +6,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 	"sync"
@@ -17,18 +18,131 @@ import (
 const (
 	progressSchemaVersion = 1
 	progressFileName      = "progress.json"
+	appDirName            = "isc2"
 )
 
-// DefaultDataDir returns the XDG-compliant local data directory for isc2 progress persistence.
-func DefaultDataDir() string {
-	if xdg := strings.TrimSpace(os.Getenv("XDG_DATA_HOME")); xdg != "" {
-		return filepath.Join(xdg, "isc2")
+// ExpandHomePath expands a leading "~" or "~/" (or "~\") using the current user's home directory.
+func ExpandHomePath(raw string) string {
+	return expandHomePath(raw, os.UserHomeDir)
+}
+
+func expandHomePath(raw string, userHomeDir func() (string, error)) string {
+	trimmed := strings.TrimSpace(raw)
+	if trimmed == "" {
+		return ""
 	}
-	home, err := os.UserHomeDir()
+	if trimmed != "~" && !strings.HasPrefix(trimmed, "~/") && !strings.HasPrefix(trimmed, `~\`) {
+		return trimmed
+	}
+	if userHomeDir == nil {
+		return trimmed
+	}
+	home, err := userHomeDir()
 	if err != nil || strings.TrimSpace(home) == "" {
-		return filepath.Join(".", ".isc2")
+		return trimmed
 	}
-	return filepath.Join(home, ".local", "share", "isc2")
+	if trimmed == "~" {
+		return home
+	}
+	return filepath.Join(home, trimmed[2:])
+}
+
+func pathExists(p string) bool {
+	if strings.TrimSpace(p) == "" {
+		return false
+	}
+	info, err := os.Stat(p)
+	return err == nil && !info.IsDir()
+}
+
+// resolveDataDir deterministically selects the local progress directory across
+// macOS (Darwin), Linux/WSL, and Windows.
+//
+// Precedence:
+//  1. explicitDir (--data-dir)
+//  2. ISC2_DATA_DIR environment variable
+//  3. XDG_DATA_HOME environment variable (only when explicitly set)
+//  4. OS-native default:
+//     - darwin:  ~/Library/Application Support/isc2 (preserves existing legacy
+//     ~/.local/share/isc2/progress.json if native progress.json does not yet exist)
+//     - windows: %AppData%\isc2
+//     - linux (including WSL) & other Unix: ~/.local/share/isc2
+func resolveDataDir(
+	explicitDir string,
+	goos string,
+	getenv func(string) string,
+	userConfigDir func() (string, error),
+	userHomeDir func() (string, error),
+	fileExists func(string) bool,
+) string {
+	if dir := expandHomePath(explicitDir, userHomeDir); dir != "" {
+		return dir
+	}
+	if getenv != nil {
+		if envDir := expandHomePath(getenv("ISC2_DATA_DIR"), userHomeDir); envDir != "" {
+			return envDir
+		}
+		if xdg := expandHomePath(getenv("XDG_DATA_HOME"), userHomeDir); xdg != "" {
+			return filepath.Join(xdg, appDirName)
+		}
+	}
+
+	home := ""
+	if userHomeDir != nil {
+		if h, err := userHomeDir(); err == nil {
+			home = strings.TrimSpace(h)
+		}
+	}
+
+	switch goos {
+	case "darwin":
+		var nativeDir string
+		if userConfigDir != nil {
+			if cfg, err := userConfigDir(); err == nil && strings.TrimSpace(cfg) != "" {
+				nativeDir = filepath.Join(strings.TrimSpace(cfg), appDirName)
+			}
+		}
+		if nativeDir == "" && home != "" {
+			nativeDir = filepath.Join(home, "Library", "Application Support", appDirName)
+		}
+		// Non-destructive legacy detection for macOS users who previously stored
+		// progress under ~/.local/share/isc2/progress.json.
+		if home != "" && fileExists != nil {
+			legacyDir := filepath.Join(home, ".local", "share", appDirName)
+			legacyFile := filepath.Join(legacyDir, progressFileName)
+			nativeFile := ""
+			if nativeDir != "" {
+				nativeFile = filepath.Join(nativeDir, progressFileName)
+			}
+			if (nativeFile == "" || !fileExists(nativeFile)) && fileExists(legacyFile) {
+				return legacyDir
+			}
+		}
+		if nativeDir != "" {
+			return nativeDir
+		}
+	case "windows":
+		if userConfigDir != nil {
+			if cfg, err := userConfigDir(); err == nil && strings.TrimSpace(cfg) != "" {
+				return filepath.Join(strings.TrimSpace(cfg), appDirName)
+			}
+		}
+		if home != "" {
+			return filepath.Join(home, "AppData", "Roaming", appDirName)
+		}
+	default:
+		// Linux (including WSL1/WSL2) and BSD/Unix.
+		if home != "" {
+			return filepath.Join(home, ".local", "share", appDirName)
+		}
+	}
+
+	return filepath.Join(".", ".isc2")
+}
+
+// DefaultDataDir returns the OS-native local data directory for isc2 progress persistence.
+func DefaultDataDir() string {
+	return resolveDataDir("", runtime.GOOS, os.Getenv, os.UserConfigDir, os.UserHomeDir, pathExists)
 }
 
 // Store manages local SM-2 progress and session history with atomic persistence.
@@ -44,13 +158,11 @@ type Store struct {
 // OpenStore loads progress from dataDir/progress.json (using DefaultDataDir when dataDir is empty).
 // Missing or empty files initialize clean state; corrupted JSON is backed up and recovered cleanly.
 func OpenStore(dataDir string) (*Store, error) {
-	if strings.TrimSpace(dataDir) == "" {
-		dataDir = DefaultDataDir()
-	}
-	filePath := filepath.Join(dataDir, progressFileName)
+	resolvedDir := resolveDataDir(dataDir, runtime.GOOS, os.Getenv, os.UserConfigDir, os.UserHomeDir, pathExists)
+	filePath := filepath.Join(resolvedDir, progressFileName)
 
 	s := &Store{
-		dataDir:  dataDir,
+		dataDir:  resolvedDir,
 		filePath: filePath,
 		data:     newEmptyProgress(),
 	}
@@ -140,7 +252,7 @@ func (s *Store) saveLocked() error {
 		cleanup()
 		return fmt.Errorf("write temp progress file: %w", err)
 	}
-	if err := tmp.Sync(); err != nil {
+	if err := tmp.Sync(); err != nil && !isIgnorableSyncErr(err) {
 		cleanup()
 		return fmt.Errorf("sync temp progress file: %w", err)
 	}
@@ -148,10 +260,44 @@ func (s *Store) saveLocked() error {
 		_ = os.Remove(tmpPath)
 		return fmt.Errorf("close temp progress file: %w", err)
 	}
-	if err := os.Rename(tmpPath, s.filePath); err != nil {
+	if err := replaceFileAtomic(tmpPath, s.filePath); err != nil {
 		_ = os.Remove(tmpPath)
 		return fmt.Errorf("rename temp progress file: %w", err)
 	}
+	return nil
+}
+
+// replaceFileAtomic atomically replaces dstPath with tmpPath, falling back to a
+// backup-and-swap with rollback when os.Rename over an existing file fails on
+// filesystems like WSL DrvFs (/mnt/c) or Windows NTFS.
+func replaceFileAtomic(tmpPath, dstPath string) error {
+	return replaceFileAtomicWith(tmpPath, dstPath, os.Rename, os.Remove, pathExists)
+}
+
+func replaceFileAtomicWith(
+	tmpPath, dstPath string,
+	renameFn func(oldpath, newpath string) error,
+	removeFn func(name string) error,
+	existsFn func(string) bool,
+) error {
+	origErr := renameFn(tmpPath, dstPath)
+	if origErr == nil {
+		return nil
+	}
+	if !existsFn(dstPath) {
+		return origErr
+	}
+
+	bakPath := fmt.Sprintf("%s.bak.%d", dstPath, time.Now().UnixNano())
+	if err := renameFn(dstPath, bakPath); err != nil {
+		return origErr
+	}
+	if err := renameFn(tmpPath, dstPath); err != nil {
+		// Best-effort rollback so existing progress is never lost.
+		_ = renameFn(bakPath, dstPath)
+		return err
+	}
+	_ = removeFn(bakPath)
 	return nil
 }
 
