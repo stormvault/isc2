@@ -474,3 +474,95 @@ func TestListDomainsAliasesFilteringAndEdgeCases(t *testing.T) {
 		}
 	}
 }
+
+func TestCLITTYColorEnvAndTildeExpansion(t *testing.T) {
+	reg := testRegistry(t)
+	dataDir := t.TempDir()
+
+	// 1. Help documents cross-platform environment variables and macOS/Linux/WSL defaults.
+	out, stdout, stderr := runCLI(t, reg, false, nil, "--help")
+	if out.ExitCode != 0 || stderr != "" {
+		t.Fatalf("--help failed: code=%d stderr=%q", out.ExitCode, stderr)
+	}
+	for _, want := range []string{"ENVIRONMENT", "ISC2_DATA_DIR", "CLICOLOR", "Library/Application Support/isc2", "~/.local/share/isc2"} {
+		if !strings.Contains(stdout, want) {
+			t.Fatalf("--help missing %q:\n%s", want, stdout)
+		}
+	}
+
+	// 2. CLICOLOR=0 disables ANSI color in TTY and sets Launch.NoColor=true.
+	out, stdout, _ = runCLI(t, reg, true, map[string]string{"CLICOLOR": "0"}, "--list-exams")
+	if out.ExitCode != 0 || strings.Contains(stdout, "\x1b[") {
+		t.Fatalf("CLICOLOR=0 should suppress ANSI color: code=%d out=%q", out.ExitCode, stdout)
+	}
+	out, _, _ = runCLI(t, reg, true, map[string]string{"CLICOLOR": "0"}, "-e", "cissp", "--data-dir", dataDir)
+	if out.ExitCode != 0 || out.Launch == nil || !out.Launch.NoColor {
+		t.Fatalf("CLICOLOR=0 should propagate NoColor=true to TUI launch: %+v", out)
+	}
+
+	// 3. CLICOLOR_FORCE=1 overrides CLICOLOR=0, but NO_COLOR=1 still wins.
+	out, stdout, _ = runCLI(t, reg, true, map[string]string{"CLICOLOR": "0", "CLICOLOR_FORCE": "1"}, "--list-exams")
+	if out.ExitCode != 0 || !strings.Contains(stdout, "\x1b[") {
+		t.Fatalf("CLICOLOR_FORCE=1 should re-enable ANSI color over CLICOLOR=0: code=%d out=%q", out.ExitCode, stdout)
+	}
+	out, stdout, _ = runCLI(t, reg, true, map[string]string{"CLICOLOR": "0", "CLICOLOR_FORCE": "1", "NO_COLOR": "1"}, "--list-exams")
+	if out.ExitCode != 0 || strings.Contains(stdout, "\x1b[") {
+		t.Fatalf("NO_COLOR=1 must win over CLICOLOR_FORCE=1: code=%d out=%q", out.ExitCode, stdout)
+	}
+
+	// 4. TERM=dumb disables ANSI color and propagates NoColor=true.
+	out, stdout, _ = runCLI(t, reg, true, map[string]string{"TERM": "dumb"}, "--list-exams")
+	if out.ExitCode != 0 || strings.Contains(stdout, "\x1b[") {
+		t.Fatalf("TERM=dumb should suppress ANSI color: code=%d out=%q", out.ExitCode, stdout)
+	}
+	out, _, _ = runCLI(t, reg, true, map[string]string{"TERM": "dumb"}, "-e", "cissp", "--data-dir", dataDir)
+	if out.ExitCode != 0 || out.Launch == nil || !out.Launch.NoColor {
+		t.Fatalf("TERM=dumb should propagate NoColor=true to TUI launch: %+v", out)
+	}
+
+	// 5. Decoupled TTY: stdout-only TTY colors CLI output, while interactive TUI still requires stdin+stdout TTY.
+	var outBuf, errBuf bytes.Buffer
+	res := Execute([]string{"--list-exams"}, Deps{
+		Registry:    reg,
+		Stdout:      &outBuf,
+		Stderr:      &errBuf,
+		IsTTY:       false,
+		IsStdoutTTY: true,
+		Version:     "1.0.0-test",
+		EnvGet:      func(string) string { return "" },
+	})
+	if res.ExitCode != 0 || !strings.Contains(outBuf.String(), "\x1b[") {
+		t.Fatalf("stdout-only TTY should enable ANSI CLI color: code=%d out=%q", res.ExitCode, outBuf.String())
+	}
+
+	outBuf.Reset()
+	errBuf.Reset()
+	res = Execute([]string{"--data-dir", dataDir}, Deps{
+		Registry:    reg,
+		Stdout:      &outBuf,
+		Stderr:      &errBuf,
+		IsTTY:       false,
+		IsStdoutTTY: true,
+		Version:     "1.0.0-test",
+		EnvGet:      func(string) string { return "" },
+	})
+	if res.ExitCode != 1 || res.Launch != nil || !strings.Contains(errBuf.String(), "requires a terminal") {
+		t.Fatalf("stdout-only TTY must not launch interactive TUI: code=%d launch=%v err=%q", res.ExitCode, res.Launch, errBuf.String())
+	}
+
+	// 6. Tilde expansion on --export and --data-dir.
+	fakeHome := t.TempDir()
+	t.Setenv("HOME", fakeHome)
+	t.Setenv("USERPROFILE", fakeHome)
+	out, stdout, stderr = runCLI(t, reg, false, nil, "--export", "~/sub/study-guide.md", "--data-dir", "~/custom-store")
+	if out.ExitCode != 0 || stderr != "" {
+		t.Fatalf("--export ~/... failed: code=%d stderr=%q", out.ExitCode, stderr)
+	}
+	wantExport := filepath.Join(fakeHome, "sub", "study-guide.md")
+	if !strings.Contains(stdout, wantExport) {
+		t.Fatalf("expected expanded export path %q in stdout, got %q", wantExport, stdout)
+	}
+	if _, err := os.Stat(wantExport); err != nil {
+		t.Fatalf("expected exported file at %s, stat err=%v", wantExport, err)
+	}
+}

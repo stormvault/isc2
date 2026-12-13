@@ -28,11 +28,12 @@ func run(args []string) int {
 	stdoutTTY := isatty.IsTerminal(os.Stdout.Fd()) || isatty.IsCygwinTerminal(os.Stdout.Fd())
 
 	outcome := cli.Execute(args, cli.Deps{
-		Registry: reg,
-		Stdout:   os.Stdout,
-		Stderr:   os.Stderr,
-		IsTTY:    stdinTTY && stdoutTTY,
-		Version:  version,
+		Registry:    reg,
+		Stdout:      os.Stdout,
+		Stderr:      os.Stderr,
+		IsTTY:       stdinTTY && stdoutTTY,
+		IsStdoutTTY: stdoutTTY,
+		Version:     version,
 	})
 	if outcome.Launch == nil {
 		return outcome.ExitCode
