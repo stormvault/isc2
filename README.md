@@ -1,8 +1,8 @@
 # isc2
 
-**isc2** is a standalone Go CLI and terminal UI for studying and simulating four ISC2 certification exams: CISSP, CCSP, CSSLP, and SSCP.
+**isc2** is a standalone Go CLI and terminal UI for studying and simulating four ISC2 certification exams: CISSP, CCSP, CSSLP, and SSCP. It runs natively on Linux, macOS (Apple Silicon and Intel), and WSL (Windows Subsystem for Linux).
 
-All exam outlines, domain study guides, and practice question banks are embedded inside the single binary. Local progress and spaced-repetition state are saved to `$XDG_DATA_HOME/isc2/progress.json` (or `~/.local/share/isc2/progress.json`).
+All exam outlines, domain study guides, and practice question banks are embedded inside the single binary. Local progress and spaced-repetition state are stored in `progress.json` inside the platform's native application data directory.
 
 ## Supported certifications
 
@@ -15,26 +15,54 @@ All exam outlines, domain study guides, and practice question banks are embedded
 
 If you pass `--exam cssp`, `isc2` explains that ISC2 does not offer a CSSP certification and points you to CCSP, CSSLP, and SSCP (or opens the interactive picker with those exams highlighted when running in a terminal).
 
+## Platform support and progress storage
+
+Progress and SM-2 spaced-repetition state are saved to `progress.json` using the following precedence order (with `~/` expansion supported on explicit and environment paths):
+
+1. `--data-dir <path>` flag
+2. `ISC2_DATA_DIR` environment variable
+3. `XDG_DATA_HOME` environment variable (uses `$XDG_DATA_HOME/isc2` when explicitly set)
+4. OS-native default directory:
+   * macOS (Darwin): `~/Library/Application Support/isc2` (if a legacy `~/.local/share/isc2/progress.json` already exists and the native file does not, `isc2` continues using the legacy path so existing progress is preserved)
+   * Linux and WSL: `~/.local/share/isc2`
+   * Windows: `%AppData%\isc2`
+
+Terminal and filesystem portability details:
+
+* macOS `Terminal.app`: automatically caps color output to 256 colors when `TERM_PROGRAM=Apple_Terminal` (even if `COLORTERM=truecolor` is inherited), adapts colors to light and dark terminal backgrounds, and renders faint text alongside `x A` and `[STRUCK]` markers where SGR strikethrough is not supported.
+* WSL (WSL1 and WSL2): uses the Linux home directory by default and handles mounted Windows DrvFs paths (`/mnt/c/...`) safely by tolerating unsupported `fsync` errors and using a backup-and-swap rollback fallback if atomic rename over an existing file fails.
+* Color suppression: honors `--no-color`, `NO_COLOR`, `CLICOLOR=0` (macOS/BSD convention, overridden by `CLICOLOR_FORCE` unless `NO_COLOR` is set), and `TERM=dumb`, and disables ANSI codes automatically when stdout is not a TTY.
+
 ## Building and installing
 
-Requires Go 1.24 or newer.
+Requires Go 1.24 or newer. `make build` compiles a standalone binary (`CGO_ENABLED=0` by default) for your current platform.
 
 ```sh
 make build
 ./bin/isc2 --help
 ```
 
-To install into `~/.local/bin/isc2` (or set `PREFIX=/usr/local`):
+To install into `~/.local/bin/isc2` (Linux, WSL, or macOS):
 
 ```sh
 make install
 ```
 
-Run tests and static checks:
+On macOS, `~/.local/bin` is not always in `PATH` by default. You can either add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc` or install into `/usr/local/bin` (Intel) or `/opt/homebrew/bin` (Apple Silicon):
+
+```sh
+make install PREFIX=/usr/local
+# or on Apple Silicon Homebrew setups:
+make install PREFIX=/opt/homebrew
+```
+
+Run tests, linting, and cross-platform builds (`darwin/arm64`, `darwin/amd64`, `linux/arm64`, `linux/amd64`, `windows/amd64`):
 
 ```sh
 make test
 make lint
+make cross-check
+make build-all
 ```
 
 ## Study modes
@@ -66,7 +94,7 @@ Launch `isc2` with no flags in a terminal to open the home screen and pick an ex
 
 ## Non-interactive commands
 
-All inspection and export commands write plain output (or JSON with `--json`) and disable ANSI escape sequences automatically when stdout is not a TTY, when `--no-color` is passed, or when `NO_COLOR` is set.
+All inspection and export commands write plain output (or JSON with `--json`) and disable ANSI escape sequences automatically when stdout is not a TTY, when `--no-color` is passed, or when `NO_COLOR`, `CLICOLOR=0`, or `TERM=dumb` is set.
 
 ```sh
 ./bin/isc2 --list-exams
@@ -81,7 +109,7 @@ All inspection and export commands write plain output (or JSON with `--json`) an
 ./bin/isc2 --export ./isc2-study-guide.md
 ./bin/isc2 --export ./isc2-progress.json
 ./bin/isc2 --reset-progress -e cissp
-./bin/isc2 --data-dir /tmp/isc2-custom --stats
+./bin/isc2 --data-dir ~/isc2-custom --stats
 ```
 
 ## Scoring, adaptive selection, and spaced repetition
@@ -102,6 +130,8 @@ Per-question SM-2 state (`ease_factor`, `interval_days`, `repetitions`, `next_re
 ## Interactive keyboard controls
 
 * `j` / `k` or `Up` / `Down`: move cursor or scroll feedback and study panes
+* `Home` / `End` (macOS `Fn+Left` / `Fn+Right`), `PgUp` / `PgDown`, `Ctrl+B` / `Ctrl+F`: jump to top or bottom and page through long study, feedback, and review panes
+* `Tab` / `Shift+Tab`: cycle confidence or switch study tabs
 * `a`-`d` or `1`-`4`: select an answer choice directly
 * `Space` / `Enter`: submit answer or advance to the next item
 * `x` or `Shift+A`-`D`: toggle strikethrough elimination on a distractor
@@ -110,7 +140,7 @@ Per-question SM-2 state (`ease_factor`, `interval_days`, `repetitions`, `next_re
 * `h`: toggle the ISC2 mindset hint in study, drill, and review modes
 * `n` / `p` and `v`: navigate questions and open the question map in exam mode
 * `r` and `w`: open the review workbench or launch a targeted weak-items drill from the post-session report
-* `?`: toggle the keyboard shortcut reference
+* `?`: toggle the keyboard shortcut reference (`Esc`, `?`, `q`, `Backspace`, or `Ctrl+H` to dismiss)
 * `Esc` / `q`: return home or quit
 
 ## Project layout
@@ -119,6 +149,6 @@ Per-question SM-2 state (`ease_factor`, `interval_days`, `repetitions`, `next_re
 * `data/`: embedded official ISC2 curriculum JSON datasets (`cissp.json`, `ccsp.json`, `csslp.json`, `sscp.json`) and `embed.go`
 * `internal/model/`: exam, domain, question, session report, and progress schema definitions
 * `internal/data/`: embedded dataset loader and canonical exam registry
-* `internal/engine/`: weighted selector, 1PL/Rasch CAT engine, ISC2 scaled scorer, SM-2 scheduler, and XDG progress store
+* `internal/engine/`: weighted selector, 1PL/Rasch CAT engine, ISC2 scaled scorer, SM-2 scheduler, and cross-platform progress store
 * `internal/cli/`: POSIX/GNU flag parser, formatters, Markdown/JSON exporter, and command runner
-* `internal/tui/`: Bubble Tea and Lip Gloss terminal interface
+* `internal/tui/`: Bubble Tea and Lip Gloss terminal interface with adaptive light/dark themes and 256-color fallback
