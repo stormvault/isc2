@@ -117,9 +117,9 @@ func WriteHelp(w io.Writer, version string, color bool) {
 	fmt.Fprintln(w, "  -d, --domain <num>      Filter questions, domain details (-D), or gist sheet to one domain number")
 	fmt.Fprintln(w, "  -n, --count <num>       Number of questions (smart defaults: 15 study/drill, 25 exam/cat)")
 	fmt.Fprintln(w, "      --timed             Enable exam countdown timer in study/drill modes (always on in exam/cat)")
-	fmt.Fprintln(w, "      --no-color          Disable ANSI colors (also honors NO_COLOR environment variable)")
+	fmt.Fprintln(w, "      --no-color          Disable ANSI colors (also honors NO_COLOR, CLICOLOR=0, TERM=dumb)")
 	fmt.Fprintln(w, "      --non-interactive   Never launch the TUI (print text output / exit cleanly)")
-	fmt.Fprintln(w, "      --data-dir <path>   Override local progress directory (default $XDG_DATA_HOME/isc2)")
+	fmt.Fprintln(w, "      --data-dir <path>   Override local progress directory (default: OS-native app data dir)")
 	fmt.Fprintln(w)
 	fmt.Fprintln(w, st.bold("NON-INTERACTIVE UNIX COMMANDS (stdout, pipe-friendly)"))
 	fmt.Fprintln(w, "      --list-exams        List supported ISC2 exams, formats, domains, and bank counts")
@@ -131,6 +131,13 @@ func WriteHelp(w io.Writer, version string, color bool) {
 	fmt.Fprintln(w, "      --json              Output machine-readable JSON for --list-exams, --list-domains, --stats")
 	fmt.Fprintln(w, "  -v, --version           Print version information")
 	fmt.Fprintln(w, "  -h, --help              Show this help message")
+	fmt.Fprintln(w)
+	fmt.Fprintln(w, st.bold("ENVIRONMENT"))
+	fmt.Fprintln(w, "  ISC2_DATA_DIR           Override progress directory (takes precedence over XDG_DATA_HOME)")
+	fmt.Fprintln(w, "  XDG_DATA_HOME           Optional XDG base dir ($XDG_DATA_HOME/isc2); otherwise OS default:")
+	fmt.Fprintln(w, "                          macOS ~/Library/Application Support/isc2, Linux/WSL ~/.local/share/isc2")
+	fmt.Fprintln(w, "  NO_COLOR                Disable ANSI colors when set to any non-empty value")
+	fmt.Fprintln(w, "  CLICOLOR                Set to 0 to disable ANSI colors (macOS/BSD convention)")
 	fmt.Fprintln(w)
 	fmt.Fprintln(w, st.bold("EXAMPLES"))
 	fmt.Fprintln(w, "  isc2                                   Launch the interactive Home & Exam Picker")
@@ -520,6 +527,7 @@ func WriteGistSheet(w io.Writer, exams []*model.Exam, domainFilter int, color bo
 
 // ExportProgress writes full progress and a missed/flagged study guide to outPath (.json or .md).
 func ExportProgress(outPath string, exams []*model.Exam, store *engine.Store, now time.Time) error {
+	outPath = engine.ExpandHomePath(outPath)
 	dir := filepath.Dir(outPath)
 	if dir != "" && dir != "." {
 		if err := os.MkdirAll(dir, 0o755); err != nil {

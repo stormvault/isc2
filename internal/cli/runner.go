@@ -30,13 +30,38 @@ type TUILaunchRequest struct {
 
 // Deps bundles external dependencies for clean unit testing of the CLI layer.
 type Deps struct {
-	Registry *data.Registry
-	Stdout   io.Writer
-	Stderr   io.Writer
-	IsTTY    bool
-	Version  string
-	Now      func() time.Time
-	EnvGet   func(string) string
+	Registry    *data.Registry
+	Stdout      io.Writer
+	Stderr      io.Writer
+	IsTTY       bool // true when both stdin and stdout are attached to an interactive TTY
+	IsStdoutTTY bool // true when stdout is attached to a TTY (enables CLI ANSI output color)
+	Version     string
+	Now         func() time.Time
+	EnvGet      func(string) string
+}
+
+// shouldDisableColor evaluates CLI flag and cross-platform terminal environment variables
+// (NO_COLOR, macOS/BSD CLICOLOR=0 / CLICOLOR_FORCE, and TERM=dumb).
+func shouldDisableColor(flagNoColor bool, envGet func(string) string) bool {
+	if flagNoColor {
+		return true
+	}
+	if envGet == nil {
+		return false
+	}
+	if envGet("NO_COLOR") != "" {
+		return true
+	}
+	if strings.EqualFold(strings.TrimSpace(envGet("TERM")), "dumb") {
+		return true
+	}
+	if strings.TrimSpace(envGet("CLICOLOR")) == "0" {
+		force := strings.TrimSpace(envGet("CLICOLOR_FORCE"))
+		if force == "" || force == "0" {
+			return true
+		}
+	}
+	return false
 }
 
 // Outcome describes what cmd/isc2/main.go should do after Execute finishes.
@@ -69,8 +94,9 @@ func Execute(args []string, deps Deps) Outcome {
 	}
 
 	opts, err := ParseArgs(args)
-	noColor := opts.NoColor || envGet("NO_COLOR") != ""
-	useColor := deps.IsTTY && !noColor
+	stdoutTTY := deps.IsStdoutTTY || deps.IsTTY
+	noColor := shouldDisableColor(opts.NoColor, envGet)
+	useColor := stdoutTTY && !noColor
 
 	if err != nil {
 		var uerr *UsageError
@@ -239,11 +265,12 @@ func Execute(args []string, deps Deps) Outcome {
 	}
 
 	if opts.ExportPath != "" {
-		if err := ExportProgress(opts.ExportPath, targetExams, store, nowFn()); err != nil {
+		resolvedExport := engine.ExpandHomePath(opts.ExportPath)
+		if err := ExportProgress(resolvedExport, targetExams, store, nowFn()); err != nil {
 			fmt.Fprintf(stderr, "error: export progress: %v\n", err)
 			return Outcome{ExitCode: 1}
 		}
-		fmt.Fprintf(stdout, "Exported progress and study guide to %s\n", opts.ExportPath)
+		fmt.Fprintf(stdout, "Exported progress and study guide to %s\n", resolvedExport)
 		return Outcome{ExitCode: 0}
 	}
 
