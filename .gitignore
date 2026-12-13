@@ -1,0 +1,13 @@
+# Build outputs
+bin/
+dist/
+
+# Go test and coverage artifacts
+*.test
+*.out
+coverage.*
+
+# OS metadata (macOS, Windows/WSL)
+.DS_Store
+Thumbs.db
+Desktop.ini
