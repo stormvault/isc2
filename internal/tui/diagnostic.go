@@ -325,7 +325,7 @@ func (d *diagnosticState) renderCalibrationQuadrant(t Theme, width int) string {
 		title  string
 		count  int
 		desc   string
-		color  lipgloss.Color
+		color  lipgloss.TerminalColor
 		symbol string
 	}
 	tiles := []tile{
@@ -439,7 +439,7 @@ func (d *diagnosticState) render() string {
 	footer := t.RenderFooter(hints, innerW)
 
 	view := header + "\n" + subHeader + body + "\n" + footer
-	return lipgloss.NewStyle().Padding(0, 1).Render(view)
+	return t.newStyle().Padding(0, 1).Render(view)
 }
 
 func (d *diagnosticState) renderReviewToolbar(t Theme, width int) string {

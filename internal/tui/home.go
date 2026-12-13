@@ -273,7 +273,7 @@ func (h *homeState) render(width, height int, noColor bool, version string) stri
 	}
 
 	view := body + "\n" + footer
-	return lipgloss.NewStyle().Padding(0, 1).Render(view)
+	return t.newStyle().Padding(0, 1).Render(view)
 }
 
 func (h *homeState) renderBanner(t Theme, width int, compact bool, version string) string {

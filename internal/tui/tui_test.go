@@ -226,6 +226,20 @@ func sendKey(m Model, k string) Model {
 		msg = tea.KeyMsg{Type: tea.KeyEsc}
 	case "tab":
 		msg = tea.KeyMsg{Type: tea.KeyTab}
+	case "shift+tab":
+		msg = tea.KeyMsg{Type: tea.KeyShiftTab}
+	case "backspace":
+		msg = tea.KeyMsg{Type: tea.KeyBackspace}
+	case "ctrl+h":
+		msg = tea.KeyMsg{Type: tea.KeyCtrlH}
+	case "ctrl+b":
+		msg = tea.KeyMsg{Type: tea.KeyCtrlB}
+	case "ctrl+f":
+		msg = tea.KeyMsg{Type: tea.KeyCtrlF}
+	case "home":
+		msg = tea.KeyMsg{Type: tea.KeyHome}
+	case "end":
+		msg = tea.KeyMsg{Type: tea.KeyEnd}
 	case "up":
 		msg = tea.KeyMsg{Type: tea.KeyUp}
 	case "down":
@@ -236,6 +250,8 @@ func sendKey(m Model, k string) Model {
 		msg = tea.KeyMsg{Type: tea.KeyRight}
 	case " ":
 		msg = tea.KeyMsg{Type: tea.KeySpace, Runes: []rune{' '}}
+	case "pgup":
+		msg = tea.KeyMsg{Type: tea.KeyPgUp}
 	case "pgdown":
 		msg = tea.KeyMsg{Type: tea.KeyPgDown}
 	default:
@@ -1010,4 +1026,357 @@ func TestVerifierAuditFixes(t *testing.T) {
 		}
 	}
 	assertFitsTerminal(t, "Diagnostic CTA 120x38", diagView, 120, 38)
+}
+
+func assertNoTrueColorANSI(t *testing.T, label, view string) {
+	t.Helper()
+	if strings.Contains(view, "\x1b[38;2;") || strings.Contains(view, "\x1b[48;2;") {
+		t.Errorf("%s: found raw 24-bit TrueColor ANSI escape under 256-color cap", label)
+	}
+}
+
+func TestAppleTerminalANSI256CapAndTimerGlyph(t *testing.T) {
+	prevProfile := lipgloss.ColorProfile()
+	prevDark := lipgloss.HasDarkBackground()
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	lipgloss.SetHasDarkBackground(true)
+	t.Cleanup(func() {
+		lipgloss.SetColorProfile(prevProfile)
+		lipgloss.SetHasDarkBackground(prevDark)
+	})
+
+	// Simulate macOS Terminal.app even with inherited COLORTERM=truecolor.
+	t.Setenv("NO_COLOR", "")
+	t.Setenv("CLICOLOR", "")
+	t.Setenv("TERM", "xterm-256color")
+	t.Setenv("COLORTERM", "truecolor")
+	t.Setenv("TERM_PROGRAM", "Apple_Terminal")
+
+	store, err := engine.OpenStore(t.TempDir())
+	if err != nil {
+		t.Fatalf("OpenStore: %v", err)
+	}
+	exams := fixtureExams()
+
+	// Home screen & progress bars must downsample to ANSI256 (0 TrueColor sequences).
+	hm := NewModel(Config{Exams: exams, Store: store, Version: "1.0.0"})
+	hm = sendSize(hm, 120, 38)
+	homeView := hm.View()
+	assertNoTrueColorANSI(t, "Apple_Terminal Home", homeView)
+	if !strings.Contains(homeView, "\x1b[38;5;") && !strings.Contains(homeView, "\x1b[48;5;") {
+		t.Errorf("Apple_Terminal Home expected ANSI256 color sequences, got none")
+	}
+	assertFitsTerminal(t, "Apple_Terminal Home 120x38", homeView, 120, 38)
+
+	// Gradient bar directly across all 4 exams must emit zero 24-bit escapes.
+	for _, ex := range exams {
+		th := NewTheme(ex.ID, false)
+		bar := th.RenderProgressBar(0.65, 20)
+		assertNoTrueColorANSI(t, "Apple_Terminal ProgressBar "+ex.ID, bar)
+	}
+
+	// Timed Runner: verify zero TrueColor escapes, ASCII T- timer (no rare U+25F7 glyph), and faint/struck option.
+	rm := NewModel(Config{
+		Exams:         exams,
+		InitialExamID: "cissp",
+		InitialMode:   model.ModeStudy,
+		QuestionCount: 2,
+		Timed:         true,
+		Store:         store,
+	})
+	rm = sendSize(rm, 120, 38)
+	rm = sendKey(rm, "h")
+	rm = sendKey(rm, "x")
+	runView := rm.View()
+	assertNoTrueColorANSI(t, "Apple_Terminal Runner", runView)
+	if strings.Contains(runView, "◷") {
+		t.Errorf("Runner HUD still contains rare U+25F7 glyph '◷'")
+	}
+	if !strings.Contains(runView, "T-") {
+		t.Errorf("Timed Runner HUD missing clean ASCII 'T-' timer prefix")
+	}
+	assertFitsTerminal(t, "Apple_Terminal Runner 120x38", runView, 120, 38)
+
+	// Deep-Dive, Diagnostic, Review, and Gist Explorer under Apple_Terminal cap.
+	rm = sendKey(rm, "down")
+	rm = sendKey(rm, "enter")
+	assertNoTrueColorANSI(t, "Apple_Terminal Deep-Dive", rm.View())
+
+	for rm.screen == screenRunner {
+		rm = sendKey(rm, "enter")
+	}
+	assertNoTrueColorANSI(t, "Apple_Terminal Diagnostic", rm.View())
+	rm = sendKey(rm, "r")
+	assertNoTrueColorANSI(t, "Apple_Terminal Review", rm.View())
+	rm = sendKey(rm, "g")
+	assertNoTrueColorANSI(t, "Apple_Terminal Gist", rm.View())
+}
+
+func TestLightBackgroundAdaptiveTheme(t *testing.T) {
+	prevProfile := lipgloss.ColorProfile()
+	prevDark := lipgloss.HasDarkBackground()
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	lipgloss.SetHasDarkBackground(false) // macOS Terminal.app default Basic white background
+	t.Cleanup(func() {
+		lipgloss.SetColorProfile(prevProfile)
+		lipgloss.SetHasDarkBackground(prevDark)
+	})
+
+	t.Setenv("NO_COLOR", "")
+	t.Setenv("CLICOLOR", "")
+	t.Setenv("TERM", "xterm-256color")
+	t.Setenv("TERM_PROGRAM", "")
+
+	// Light mode must render dark ink (#0F172A) instead of near-white (#F1F5F9),
+	// and light-theme deep sapphire gradient (#1D4ED8) instead of dark-theme #5B8DEF.
+	th := NewTheme("cissp", false)
+	bodyRendered := th.Body.Render("Scenario text")
+	if !strings.Contains(bodyRendered, "\x1b[38;2;15;23;42m") {
+		t.Errorf("light-background Body expected dark ink #0F172A, got %q", bodyRendered)
+	}
+	if strings.Contains(bodyRendered, "\x1b[38;2;241;245;249m") {
+		t.Errorf("light-background Body emitted near-white #F1F5F9 text")
+	}
+	bar := th.RenderProgressBar(1.0, 10)
+	if !strings.Contains(bar, "\x1b[38;2;29;78;216m") {
+		t.Errorf("light-background CISSP progress bar expected light primary #1D4ED8, got %q", bar)
+	}
+
+	store, err := engine.OpenStore(t.TempDir())
+	if err != nil {
+		t.Fatalf("OpenStore: %v", err)
+	}
+	exams := fixtureExams()
+	for _, sz := range [][2]int{{80, 24}, {120, 38}} {
+		w, h := sz[0], sz[1]
+		m := NewModel(Config{Exams: exams, Store: store, Version: "1.0.0"})
+		m = sendSize(m, w, h)
+		assertFitsTerminal(t, fmt.Sprintf("Light Home %dx%d", w, h), m.View(), w, h)
+
+		m = sendKey(m, "1") // Study
+		assertFitsTerminal(t, fmt.Sprintf("Light Runner %dx%d", w, h), m.View(), w, h)
+
+		m = sendKey(m, "enter") // Deep-Dive
+		assertFitsTerminal(t, fmt.Sprintf("Light Deep-Dive %dx%d", w, h), m.View(), w, h)
+
+		for m.screen == screenRunner {
+			m = sendKey(m, "enter")
+		}
+		assertFitsTerminal(t, fmt.Sprintf("Light Diagnostic %dx%d", w, h), m.View(), w, h)
+
+		m = sendKey(m, "g")
+		assertFitsTerminal(t, fmt.Sprintf("Light Gist %dx%d", w, h), m.View(), w, h)
+	}
+}
+
+func TestShouldDisableColorEnvMatrix(t *testing.T) {
+	cases := []struct {
+		name string
+		flag bool
+		env  map[string]string
+		want bool
+	}{
+		{"flag overrides", true, nil, true},
+		{"NO_COLOR wins over CLICOLOR_FORCE", false, map[string]string{"NO_COLOR": "1", "CLICOLOR_FORCE": "1"}, true},
+		{"TERM=dumb", false, map[string]string{"TERM": "dumb"}, true},
+		{"TERM=DUMB uppercase", false, map[string]string{"TERM": "DUMB"}, true},
+		{"CLICOLOR=0", false, map[string]string{"CLICOLOR": "0"}, true},
+		{"CLICOLOR=0 with CLICOLOR_FORCE=0", false, map[string]string{"CLICOLOR": "0", "CLICOLOR_FORCE": "0"}, true},
+		{"CLICOLOR=0 overridden by CLICOLOR_FORCE=1", false, map[string]string{"CLICOLOR": "0", "CLICOLOR_FORCE": "1"}, false},
+		{"default xterm-256color", false, map[string]string{"TERM": "xterm-256color"}, false},
+	}
+	for _, tc := range cases {
+		getenv := func(k string) string { return tc.env[k] }
+		if got := shouldDisableColor(tc.flag, getenv); got != tc.want {
+			t.Errorf("%s: shouldDisableColor() = %v, want %v", tc.name, got, tc.want)
+		}
+	}
+
+	// End-to-end zero-ANSI check under CLICOLOR=0 and TERM=dumb.
+	prevProfile := lipgloss.ColorProfile()
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	t.Cleanup(func() { lipgloss.SetColorProfile(prevProfile) })
+
+	store, err := engine.OpenStore(t.TempDir())
+	if err != nil {
+		t.Fatalf("OpenStore: %v", err)
+	}
+	for _, envCase := range []struct {
+		name string
+		key  string
+		val  string
+	}{
+		{"CLICOLOR=0", "CLICOLOR", "0"},
+		{"TERM=dumb", "TERM", "dumb"},
+	} {
+		t.Run(envCase.name, func(t *testing.T) {
+			t.Setenv("NO_COLOR", "")
+			t.Setenv("CLICOLOR", "")
+			t.Setenv("CLICOLOR_FORCE", "")
+			t.Setenv("TERM", "xterm-256color")
+			t.Setenv(envCase.key, envCase.val)
+
+			m := NewModel(Config{Exams: fixtureExams(), Store: store, Version: "1.0.0"})
+			m = sendSize(m, 100, 30)
+			assertNoANSI(t, envCase.name+" Home", m.View())
+
+			m = sendKey(m, "1")
+			m = sendKey(m, "x")
+			assertNoANSI(t, envCase.name+" Runner", m.View())
+
+			m = sendKey(m, "down")
+			m = sendKey(m, "enter")
+			assertNoANSI(t, envCase.name+" Deep-Dive", m.View())
+		})
+	}
+}
+
+func TestCrossPlatformKeyboardBindingsAndSidebarWidth(t *testing.T) {
+	store, err := engine.OpenStore(t.TempDir())
+	if err != nil {
+		t.Fatalf("OpenStore: %v", err)
+	}
+	reg, err := data.LoadEmbedded()
+	if err != nil {
+		t.Fatalf("LoadEmbedded: %v", err)
+	}
+	exams := reg.All()
+
+	// 1. Help modal dismissed by backspace and ctrl+h (macOS Delete / WSL Backspace).
+	m := NewModel(Config{Exams: exams, Store: store})
+	m = sendSize(m, 120, 38)
+	m = sendKey(m, "?")
+	if !m.helpOpen {
+		t.Fatalf("expected helpOpen=true after '?'")
+	}
+	m = sendKey(m, "backspace")
+	if m.helpOpen {
+		t.Fatalf("expected backspace to close help modal")
+	}
+	m = sendKey(m, "?")
+	m = sendKey(m, "ctrl+h")
+	if m.helpOpen {
+		t.Fatalf("expected ctrl+h to close help modal")
+	}
+
+	// 2. Gist Explorer: home/end, ctrl+f/ctrl+b, shift+tab, and sidebar display-width parity.
+	gm := NewModel(Config{
+		Exams:         exams,
+		InitialExamID: "cissp",
+		InitialMode:   model.ModeGist,
+		Store:         store,
+	})
+	gm = sendSize(gm, 120, 38)
+	gm = sendKey(gm, "end")
+	if gm.gist.vp.YOffset == 0 {
+		t.Errorf("Gist Explorer: 'end' key did not scroll viewport down")
+	}
+	gm = sendKey(gm, "home")
+	if gm.gist.vp.YOffset != 0 {
+		t.Errorf("Gist Explorer: 'home' key did not scroll back to top (YOffset=%d)", gm.gist.vp.YOffset)
+	}
+	gm = sendKey(gm, "ctrl+f")
+	if gm.gist.vp.YOffset == 0 {
+		t.Errorf("Gist Explorer: 'ctrl+f' did not page down")
+	}
+	gm = sendKey(gm, "ctrl+b")
+	if gm.gist.vp.YOffset != 0 {
+		t.Errorf("Gist Explorer: 'ctrl+b' did not page back up (YOffset=%d)", gm.gist.vp.YOffset)
+	}
+	gm = sendKey(gm, "shift+tab")
+	if !gm.gist.showEthics {
+		t.Errorf("Gist Explorer: 'shift+tab' did not toggle Ethics & Mindset tab")
+	}
+	gm = sendKey(gm, "shift+tab")
+	if gm.gist.showEthics {
+		t.Errorf("Gist Explorer: second 'shift+tab' did not return to Domain Guide")
+	}
+
+	// Sidebar display-width check: active domain ("▸ ") must not over-truncate vs inactive ("  ").
+	// Construct a domain whose name fits exactly when prefix is measured as 2 cols (not 4 bytes).
+	sideExam := fixtureExam("cissp", "CISSP", "CISSP", "CAT")
+	sideExam.Domains[0].Code = "D1"
+	sideExam.Domains[0].Name = "Abcdefghijklmnopqrstuv" // 22 chars; innerW=32, 32-2-2-3-2=23 fits!
+	gs := newGistState(sideExam, store, 0, 120, 38, true)
+	sidebar := gs.renderDomainSidebar(NewTheme("cissp", true), 36, 30)
+	if !strings.Contains(sidebar, "Abcdefghijklmnopqrstuv") {
+		t.Errorf("active domain in Gist sidebar was over-truncated due to byte-length vs display-width:\n%s", sidebar)
+	}
+
+	// 3. Active Question Runner (80x24 overflow): home/end, ctrl+f/ctrl+b, shift+tab confidence.
+	longExam := fixtureExam("cissp", "CISSP", "CISSP", "CAT")
+	longExam.Questions = longExam.Questions[:1]
+	longExam.Questions[0].Stem = strings.Repeat("Enterprise risk governance evaluation across cloud and hybrid workloads. ", 7)
+	rm := NewModel(Config{
+		Exams:         []*model.Exam{longExam},
+		InitialExamID: "cissp",
+		InitialMode:   model.ModeStudy,
+		QuestionCount: 1,
+		Store:         store,
+	})
+	rm = sendSize(rm, 80, 24)
+	rm = sendKey(rm, "end")
+	if rm.runner.vp.YOffset == 0 {
+		t.Errorf("Active Runner 80x24: 'end' key did not scroll down")
+	}
+	rm = sendKey(rm, "home")
+	if rm.runner.vp.YOffset != 0 {
+		t.Errorf("Active Runner 80x24: 'home' key did not scroll to top")
+	}
+	rm = sendKey(rm, "ctrl+f")
+	if rm.runner.vp.YOffset == 0 {
+		t.Errorf("Active Runner 80x24: 'ctrl+f' did not page down")
+	}
+	rm = sendKey(rm, "ctrl+b")
+	if rm.runner.vp.YOffset != 0 {
+		t.Errorf("Active Runner 80x24: 'ctrl+b' did not page up")
+	}
+	rm = sendKey(rm, "shift+tab")
+	if rec, _ := rm.runner.session.CurrentRecord(); rec.Confidence != model.ConfidenceHigh {
+		t.Errorf("Active Runner: 'shift+tab' expected High confidence, got %v", rec.Confidence)
+	}
+
+	// 4. Deep-Dive Feedback: end/home/ctrl+f/ctrl+b.
+	rm = sendKey(rm, "enter")
+	if !rm.runner.showingFeed {
+		t.Fatalf("expected Deep-Dive view")
+	}
+	rm = sendKey(rm, "end")
+	if rm.runner.vp.YOffset == 0 {
+		t.Errorf("Deep-Dive 80x24: 'end' did not scroll down")
+	}
+	rm = sendKey(rm, "home")
+	if rm.runner.vp.YOffset != 0 {
+		t.Errorf("Deep-Dive 80x24: 'home' did not scroll to top")
+	}
+
+	// 5. Diagnostic Summary & Review Workbench: end/home/ctrl+f/ctrl+b and shift+tab.
+	rm = sendKey(rm, "enter") // finish 1-question session -> screenDiagnostic
+	if rm.screen != screenDiagnostic {
+		t.Fatalf("expected screenDiagnostic, got %v", rm.screen)
+	}
+	rm = sendKey(rm, "end")
+	if rm.diagnostic.vp.YOffset == 0 {
+		t.Errorf("Diagnostic 80x24: 'end' did not scroll down")
+	}
+	rm = sendKey(rm, "home")
+	if rm.diagnostic.vp.YOffset != 0 {
+		t.Errorf("Diagnostic 80x24: 'home' did not scroll to top")
+	}
+	rm = sendKey(rm, "ctrl+f")
+	if rm.diagnostic.vp.YOffset == 0 {
+		t.Errorf("Diagnostic 80x24: 'ctrl+f' did not page down")
+	}
+	rm = sendKey(rm, "ctrl+b")
+	if rm.diagnostic.vp.YOffset != 0 {
+		t.Errorf("Diagnostic 80x24: 'ctrl+b' did not page up")
+	}
+	rm = sendKey(rm, "shift+tab")
+	if !rm.diagnostic.reviewMode {
+		t.Errorf("Diagnostic: 'shift+tab' did not toggle into Review Workbench")
+	}
+	rm = sendKey(rm, "shift+tab")
+	if rm.diagnostic.reviewMode {
+		t.Errorf("Diagnostic: second 'shift+tab' did not return to Diagnostic Summary")
+	}
 }
