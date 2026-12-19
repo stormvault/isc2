@@ -1,4 +1,5 @@
-# isc2
+# stormvault/ISC2
+![Stormvault ISC2](https://repository-images.githubusercontent.com/1494895578/a2b9eb96-312f-43c0-9e18-8c913fe062fd)
 
 **isc2** is a standalone Go CLI and terminal UI for studying and simulating four ISC2 certification exams: CISSP, CCSP, CSSLP, and SSCP. It runs natively on Linux, macOS (Apple Silicon and Intel), and WSL (Windows Subsystem for Linux).
 
